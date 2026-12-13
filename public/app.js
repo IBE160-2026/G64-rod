@@ -1,16 +1,19 @@
 // PubQuiz v2 – klient. Visningen styres av adressen (EXPERIENCE.md).
 // S2: visning 2 (Oppsett, #/lag) og 3 (Tilgangskode, #/kode/ABC234).
-// S3: visning 1 (Forside med kodefelt) og en minimal spørsmålsvisning (#/quiz/ABC234/7)
-// som lagrer fremdriften i sessionStorage. Endelig quizspiller og fasit kommer i S4.
+// S3: visning 1 (Forside med kodefelt) og fremdrift i sessionStorage.
+// S4: visning 4 (Quizspiller, #/quiz/ABC234/7) og 5 (Fasit, #/fasit/ABC234).
 // Alt innhold settes med textContent, aldri innerHTML (arkitektur, konvensjoner).
 
 import {
-  clampPosition,
+  answerRows,
   codeError,
   createNavigation,
   createQuiz,
+  keyTarget,
   normalizeCode,
+  quizSummary,
   resolveQuestion,
+  sourceLink,
 } from "./quiz-client.js";
 
 const app = document.getElementById("app");
@@ -18,9 +21,6 @@ const MAX_CATEGORIES = 4;
 const CODE_PATTERN = /^[A-HJ-NP-Z2-9]{6}$/;
 const OFFLINE =
   "Får ikke kontakt med PubQuiz. Sjekk at appen kjører, og prøv igjen.";
-
-// Sist opprettede quiz, slik at tilgangskodevisningen kan vise nivå og kategorier.
-let created = null;
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -136,11 +136,28 @@ async function getQuiz(code) {
   return quizzes.get(code);
 }
 
-// Minimal spørsmålsvisning (K05). Viser bare spørsmålet. Svar, fasit, piltaster og
-// endelig stil kommer i S4. Posisjonen lagres per kode i sessionStorage, som er
+// Spørsmål som vises nå, for piltastene. Null når en annen visning er aktiv.
+let player = null;
+
+// Skjermlesere leser fremdriften i et fast element utenfor #app (index.html), siden
+// #app byttes ut ved hvert spørsmål.
+function announce(text) {
+  const live = document.getElementById("announce");
+  if (live && live !== app) live.textContent = text;
+}
+
+// Nivåetikettene fra /api/options, hentet én gang per innlasting.
+let options = null;
+async function getOptions() {
+  options ??= await api("/api/options");
+  return options;
+}
+
+// Visning 4: Quizspiller (K05, K07). Posisjonen lagres per kode i sessionStorage, som er
 // separat per fane, så én deltaker flytter ikke en annen.
 async function showQuestion(code, requested, isCurrent) {
   document.title = `Quiz ${code} – PubQuiz`;
+  player = null;
   render(el("h1", { text: "PubQuiz" }), el("p", { text: "Henter …" }));
   // Et utdatert svar gir null og endrer hverken visning, adresse eller fremdrift.
   const result = await resolveQuestion({
@@ -157,29 +174,111 @@ async function showQuestion(code, requested, isCurrent) {
     history.replaceState(null, "", `#/quiz/${code}/${position}`);
   }
   const question = quiz.questions[position - 1];
-  const go = (n) => () => (location.hash = `#/quiz/${code}/${n}`);
-  render(
-    el("h1", { class: "progress", text: `Spørsmål ${position} av ${total}` }),
-    el("p", { class: "category", text: question.category }),
-    el("p", { class: "question", text: question.question }),
-    el(
-      "div",
-      { class: "actions" },
-      position > 1 &&
-        el("button", {
+  const progress = `Spørsmål ${position} av ${total}`;
+  const go = (hash) => () => (location.hash = hash);
+  // «Forrige» på spørsmål 1 er deaktivert på samme måte som i oppsettet: aria-disabled,
+  // nåbar med Tab, men uten handling.
+  const previous =
+    position > 1
+      ? el("button", {
           type: "button",
           class: "button secondary",
           text: "Forrige",
-          onclick: go(position - 1),
-        }),
-      position < total &&
-        el("button", {
+          onclick: go(`#/quiz/${code}/${position - 1}`),
+        })
+      : el("button", {
+          type: "button",
+          class: "button secondary",
+          text: "Forrige",
+          "aria-disabled": "true",
+        });
+  const next =
+    position < total
+      ? el("button", {
           type: "button",
           class: "button primary",
           text: "Neste",
-          onclick: go(position + 1),
-        }),
+          onclick: go(`#/quiz/${code}/${position + 1}`),
+        })
+      : el("button", {
+          type: "button",
+          class: "button primary",
+          text: "Se fasit",
+          onclick: go(`#/fasit/${code}`),
+        });
+  const questionNode = el("p", {
+    class: "question",
+    tabindex: "-1",
+    text: question.question,
+  });
+  render(
+    el("h1", { class: "progress", text: progress }),
+    el(
+      "div",
+      { class: "bar", "aria-hidden": "true" },
+      el("div", {
+        class: "fill",
+        style: `width: ${Math.round((position / total) * 100)}%`,
+      }),
     ),
+    el("p", { class: "q-category", text: question.category }),
+    questionNode,
+    el("div", { class: "actions" }, previous, next),
+    el("a", { class: "button secondary", href: "#/", text: "Til forsiden" }),
+  );
+  // Fokus til spørsmålsteksten når spørsmålet byttes (EXPERIENCE.md, flyt 4).
+  questionNode.focus();
+  announce(progress);
+  player = { code, position, total };
+}
+
+// Visning 5: Fasit (K08). Alle spørsmål, svar og kilder i lagret rekkefølge.
+async function showAnswers(code, isCurrent) {
+  document.title = `Fasit ${code} – PubQuiz`;
+  player = null;
+  render(el("h1", { text: `Fasit · ${code}` }), el("p", { text: "Henter …" }));
+  let quiz;
+  try {
+    quiz = await getQuiz(code);
+  } catch (error) {
+    if (isCurrent()) showHome(error.message, isCurrent);
+    return;
+  }
+  if (!isCurrent()) return;
+  const items = answerRows(quiz).map((row) => {
+    const source = sourceLink(row.source);
+    return el(
+      "li",
+      { class: "answer-row", value: row.number },
+      el("p", { class: "question", text: row.question }),
+      el("p", { class: "answer", text: `Svar: ${row.answer}` }),
+      el(
+        "p",
+        { class: "source" },
+        "Kilde: ",
+        source.href
+          ? el(
+              "a",
+              {
+                href: source.href,
+                target: "_blank",
+                rel: "noopener noreferrer",
+              },
+              source.label,
+              el("span", { class: "sr-only", text: " (åpnes i ny fane)" }),
+            )
+          : source.label,
+      ),
+    );
+  });
+  render(
+    el("h1", { text: `Fasit · ${code}` }),
+    el("ol", { class: "answers", role: "list" }, ...items),
+    el("a", {
+      class: "button secondary",
+      href: `#/quiz/${code}/${quiz.questions.length}`,
+      text: "Tilbake til spørsmål",
+    }),
     el("a", { class: "button secondary", href: "#/", text: "Til forsiden" }),
   );
 }
@@ -328,10 +427,7 @@ async function showSetup(isCurrent) {
         body,
         data.difficulties,
       );
-      if (isCurrent()) {
-        created = result;
-        location.hash = `#/kode/${result.code}`;
-      }
+      if (isCurrent()) location.hash = `#/kode/${result.code}`;
     } catch (error) {
       if (isCurrent()) {
         status.textContent = "";
@@ -354,9 +450,9 @@ async function showSetup(isCurrent) {
 }
 
 // Visning 3: Tilgangskode (K04).
-function showCode(code) {
+async function showCode(code, isCurrent) {
   document.title = `Kode ${code} – PubQuiz`;
-  const info = created?.code === code ? created : null;
+  player = null;
   const codeText = el("p", {
     class: "code",
     id: "code",
@@ -383,19 +479,34 @@ function showCode(code) {
       }
     },
   });
+  const summary = el("p", { class: "summary" });
   render(
     el("h1", { text: "Quizen er klar" }),
     el("p", { text: "Del koden med gjengen:" }),
     codeText,
     copyButton,
     copyStatus,
-    info &&
-      el("p", {
-        class: "summary",
-        text: `${info.label} · ${info.categories.join(", ")}`,
-      }),
+    summary,
+    el("a", {
+      class: "button primary",
+      href: `#/quiz/${code}`,
+      text: "Start quiz",
+    }),
     el("a", { class: "button secondary", href: "#/", text: "Til forsiden" }),
   );
+  // Nivå og kategorier slås opp, slik at de også vises etter ny innlasting (S2-08).
+  // Feiler oppslaget, vises koden og «Start quiz» uten oppsummering.
+  try {
+    const [quiz, options] = await Promise.all([
+      getQuiz(code),
+      getOptions().catch(() => null),
+    ]);
+    if (isCurrent()) {
+      summary.textContent = quizSummary(quiz, options?.difficulties);
+    }
+  } catch {
+    // «Start quiz» viser feilmeldingen fra oppslaget på forsiden.
+  }
 }
 
 function header(title) {
@@ -416,19 +527,31 @@ function alertBox(text) {
 const navigation = createNavigation(() => location.hash || "#/");
 
 function route() {
+  player = null;
   const isCurrent = navigation.begin();
   const hash = location.hash || "#/";
   const codeMatch = hash.match(/^#\/kode\/([^/]+)$/);
+  const answersMatch = hash.match(/^#\/fasit\/([^/]+)$/);
   const quizMatch = hash.match(/^#\/quiz\/([^/]+)(?:\/(\d+))?$/);
   if (hash === "#/lag") return showSetup(isCurrent);
   if (quizMatch && CODE_PATTERN.test(quizMatch[1])) {
     return showQuestion(quizMatch[1], quizMatch[2], isCurrent);
   }
+  if (answersMatch && CODE_PATTERN.test(answersMatch[1])) {
+    return showAnswers(answersMatch[1], isCurrent);
+  }
   if (codeMatch && CODE_PATTERN.test(codeMatch[1])) {
-    return showCode(codeMatch[1]);
+    return showCode(codeMatch[1], isCurrent);
   }
   return showHome("", isCurrent);
 }
 
 window.addEventListener("hashchange", route);
+window.addEventListener("keydown", (event) => {
+  if (!player) return;
+  const target = keyTarget(event, player.position, player.total);
+  if (target === null) return;
+  event.preventDefault();
+  location.hash = `#/quiz/${player.code}/${target}`;
+});
 route();

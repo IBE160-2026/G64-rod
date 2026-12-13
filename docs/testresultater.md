@@ -337,3 +337,45 @@ Kommando: `npm test`. Resultat:
 `npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
 
 Begrensning: Testene bruker en simulert DOM og en simulert hendelsesrekkefølge, ikke en faktisk nettleser. Nettlesertest gjenstår hos produkteier.
+
+## S4 – Quizspiller og fasit (K07, K08)
+
+Branch `s4-quizspiller` fra `56c2516` (godkjent `main`). Miljø: Node 24.21.0, Linux (WSL2).
+
+### Automatiske tester
+
+Kommando: `npm test`. Resultat:
+
+```text
+ℹ tests 208
+ℹ suites 33
+ℹ pass 208
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+```
+
+Før S4: 177 tester. Nye: 31 (`tests/spiller.test.js` 21, `tests/tilgjengelighet.test.js` 10). `tests/klientflyt.test.js` er uendret i innhold (9 tester), og hjelperen er flyttet til `tests/dom.js` (S4-05). `npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
+
+| K-ID | Akseptansetest | Test | Resultat |
+| --- | --- | --- | --- |
+| K07 | Ett spørsmål, kategori og «Spørsmål x av 20» | `visning 4 … viser ett spørsmål` | Bestått |
+| K07 | «Forrige» deaktivert på 1, «Se fasit» på 20 | `spørsmål 1 …`, `spørsmål 20 …` | Bestått |
+| K07 | Fokus til spørsmålsteksten, piltaster | `fokus flyttes …`, `piltaster …`, `keyTarget …` | Bestått |
+| K07 | Kontrast WCAG 2.1 AA fra DESIGN.md | `tilgjengelighet.test.js`: 7 tekstpar ≥ 4,5:1, fokusring ≥ 3:1, gull mot mørkegrønn ≥ 3:1, gull på krem brukes ikke | Bestått. Målt: mørkegrønn på krem 9,01, dempet på krem 6,59, dempet på hvit 7,05, feil på krem 7,04, gull på mørkegrønn 3,98, gull på krem 2,26 |
+| K08 | Fasit med 20 rader i lagret rekkefølge | `20 rader i lagret rekkefølge …` (simulert DOM) | Bestått |
+| K08 | Spørsmåls-ID, tekst, svar og kilde per posisjon 1–20 mot lagrede data (issue #3, B-22) | `sammenligning med lagrede data …`: ekte server og database, `answerRows` mot `loadQuiz`. Et avvik i ett av de fire feltene på rad 12 gir feil, og byttet rekkefølge gir feil | Bestått |
+| K05/#10 | Individuell fremdrift og utdaterte svar | `fremdriften er individuell …`, `utdatert quizsvar i spilleren …`, `utdatert fasitsvar …`, `utdatert oppsummering …` | Bestått |
+| S2-08 | «Start quiz» og oppsummering etter ny innlasting | tre tester under `visning 3` | Bestått |
+
+### Manuelle kontroller (Claude Code, 13.12.2026)
+
+| Kontroll | Resultat |
+| --- | --- |
+| `node src/server.js`, `/` og `/styles.css` inneholder `#announce` og `.sr-only`. `POST /api/quizzes` `{"difficulty":1,"mixed":true}` | 201, kode `ALSXLD` |
+
+### Ikke kjørt
+
+- **Nettleser.** Miljøet har ingen nettleser. Ikke kontrollert av Claude Code: 360 px og desktop uten vannrett rulling med lange spørsmål og URL-er i alle fem visninger (K07, manuelt), bare tastatur fra forside til fasit med synlig fokus (K07, manuelt), skjermleseroppleselse av `#announce`, 200 % forstørrelse, og utseendet (fremdriftslinje, fasitkort). Visningene er testet mot en simulert DOM, ikke ekte layout. Må kontrolleres av Mads eller Codex.
+- **README med skjermbilde (FR-10).** Ikke laget, fordi skjermbilde krever nettleser. Ikke del av denne arbeidsordren, og K09 kontrolleres i sluttkontrollen.
+- Kontrasten er beregnet fra fargekodene, ikke målt på rendret skjerm.
