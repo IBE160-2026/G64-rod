@@ -8,6 +8,7 @@
 - [x] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Mads bekrefter eller korrigerer S1-04, S1-05 og S1-06 i docs/beslutninger.md (løst 2026-12-13)
 - [x] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Kjør npm ci og npm start fra ren klon med den faktiske banken (tidlig K09) (løst 2026-12-13)
 - [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Legg full eksport av Claude Code-økten for S1 i docs/ki-okter/
-- [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Samlet Codex-kontroll av S1 etter import av endelig P1-bank og kjøring av alle S1-tester
+- [x] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Samlet Codex-kontroll av S1 etter import av endelig P1-bank og kjøring av alle S1-tester (løst 2026-12-13)
 - [x] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Legg ChatGPTs rapport om faglig kildekontroll ordrett i docs/p1-kildekontroll.md (K01, faglig del) – blokkerer lukking av S1 (løst 2026-12-13)
 - [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Mads avgjør om delvis verifisert faglig kildekontroll (117 kilder ikke åpnet) og manglende oversikt over KI-tillagte spørsmål holder for K01
+- [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Avgrenset etterkontroll fra Codex av rettingene for issue #6 og lyttefeilen
