@@ -411,7 +411,9 @@ function alertBox(text) {
   return el("p", { class: "error", role: "alert", text });
 }
 
-const navigation = createNavigation();
+// Adressen leses på samme måte som i route(), slik at utdaterte svar også forkastes
+// i tiden mellom at adressen endres og at hashchange behandles.
+const navigation = createNavigation(() => location.hash || "#/");
 
 function route() {
   const isCurrent = navigation.begin();

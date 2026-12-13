@@ -305,3 +305,35 @@ Kommando: `npm test`. Resultat:
 `npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
 
 Ikke kjørt: rettingen er ikke prøvd i nettleser av Claude Code (ingen nettleser i miljøet). Testen kjører logikken uten DOM. Produkteiers lokale kontroll av `ca9fd94` (162 av 162 automatiske og 13 av 13 manuelle) gjelder koden før rettingen.
+
+### Etter Codex' etterkontroll av `34d4787` (issue #10, 13.12.2026)
+
+**Avvik:** Mellom at `location.hash` endres og at `hashchange` behandles, var navigasjonsnummeret ikke oppdatert. Et utdatert quizsvar kunne da vise quizen, lagre `pubquiz:ABC234=1` og sette adressen til `#/quiz/ABC234/1`.
+
+**Retting:** `createNavigation(currentHash)` i `public/quiz-client.js` husker adressen ved start og krever at den er uendret, i tillegg til at ingen nyere navigasjon er startet. `public/app.js` sender inn `() => location.hash || "#/"`. Ingen øvrige funksjonsendringer.
+
+**Regresjonstester (`tests/klientflyt.test.js`, 9 tester):** Testene importerer de faktiske `public/app.js` og `public/quiz-client.js` i en minimal simulert DOM (egne `document`, `location`, `history`, `sessionStorage` og `fetch`). Fetch-svar holdes tilbake, adressen endres uten at `hashchange` leveres, og hendelsen leveres for hånd etterpå. Dekket:
+
+- quizsvar og feilsvar (404) på spørsmålsvisningen etter endret adresse, før `hashchange`
+- kodefeltet på forsiden: suksess og feil etter endret adresse
+- oppsettet: `/api/options`, og suksess og feil ved opprettelse
+- motsatt svarrekkefølge med behandlet `hashchange`
+- en kontrolltest uten navigasjon
+
+Kontroll: med `createNavigation()` uten adressefunksjon feilet 7 av 9 tester. Med rettingen består alle.
+
+Kommando: `npm test`. Resultat:
+
+```text
+ℹ tests 177
+ℹ suites 28
+ℹ pass 177
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+`npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
+
+Begrensning: Testene bruker en simulert DOM og en simulert hendelsesrekkefølge, ikke en faktisk nettleser. Nettlesertest gjenstår hos produkteier.

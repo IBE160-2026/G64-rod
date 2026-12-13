@@ -59,15 +59,18 @@ export function savePosition(storage, code, position) {
 
 // ---- Issue #10: utdaterte asynkrone svar ----
 
-// Hver navigasjon får et nytt nummer. En operasjon som startet ved en tidligere
-// navigasjon, ser at den ikke lenger er gjeldende og må la visning, adresse og
-// fremdrift være i fred.
-export function createNavigation() {
+// Hver navigasjon får et nytt nummer og husker adressen den startet på. En operasjon
+// er bare gjeldende hvis ingen nyere navigasjon er startet OG adressen fortsatt er den
+// samme. Adressen kontrolleres fordi nettleseren behandler `hashchange` først etter at
+// adressen er endret: i mellomtiden er nummeret ikke oppdatert ennå (issue #10).
+// `currentHash` gir adressen akkurat nå, for eksempel () => location.hash.
+export function createNavigation(currentHash = () => undefined) {
   let current = 0;
   return {
     begin() {
       const id = (current += 1);
-      return () => id === current;
+      const hash = currentHash();
+      return () => id === current && currentHash() === hash;
     },
   };
 }
