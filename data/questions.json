@@ -1,0 +1,962 @@
+[
+  {
+    "id": "Q001",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "I hvilken by står Eiffeltårnet?",
+    "answer": "Paris",
+    "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+  },
+  {
+    "id": "Q002",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "I hvilket land står Frihetsgudinnen?",
+    "answer": "USA",
+    "source_url": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+  },
+  {
+    "id": "Q003",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "I hvilken australsk by ligger operahuset tegnet av Jørn Utzon?",
+    "answer": "Sydney",
+    "source_url": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  },
+  {
+    "id": "Q004",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "I hvilket land ligger øya Bali?",
+    "answer": "Indonesia",
+    "source_url": "https://en.wikipedia.org/wiki/Bali"
+  },
+  {
+    "id": "Q005",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "I hvilken by ligger Den forbudte by?",
+    "answer": "Beijing",
+    "source_url": "https://en.wikipedia.org/wiki/Forbidden_City"
+  },
+  {
+    "id": "Q006",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "I hvilket land ligger Uluru?",
+    "answer": "Australia",
+    "source_url": "https://en.wikipedia.org/wiki/Uluru"
+  },
+  {
+    "id": "Q007",
+    "category": "Geografi",
+    "difficulty": 1,
+    "question": "Hvilken bro forbinder San Francisco med Marin County?",
+    "answer": "Golden Gate-broen",
+    "source_url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+  },
+  {
+    "id": "Q008",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hva heter inkabyen høyt oppe i Andesfjellene i Peru?",
+    "answer": "Machu Picchu",
+    "source_url": "https://en.wikipedia.org/wiki/Machu_Picchu"
+  },
+  {
+    "id": "Q009",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hva heter steinmonumentet på Salisbury Plain i England?",
+    "answer": "Stonehenge",
+    "source_url": "https://en.wikipedia.org/wiki/Stonehenge"
+  },
+  {
+    "id": "Q010",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hva heter fossefallene på grensen mellom Ontario og delstaten New York?",
+    "answer": "Niagarafallene",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls"
+  },
+  {
+    "id": "Q011",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hvilken nasjonalpark i USA har geysiren Old Faithful?",
+    "answer": "Yellowstone",
+    "source_url": "https://en.wikipedia.org/wiki/Yellowstone_National_Park"
+  },
+  {
+    "id": "Q012",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hvilken by i Sør-Afrika ligger ved Taffelberget?",
+    "answer": "Cape Town",
+    "source_url": "https://en.wikipedia.org/wiki/Table_Mountain"
+  },
+  {
+    "id": "Q013",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hva heter øygruppen utenfor Ecuador som Darwin besøkte i 1835?",
+    "answer": "Galápagosøyene",
+    "source_url": "https://en.wikipedia.org/wiki/Gal%C3%A1pagos_Islands"
+  },
+  {
+    "id": "Q014",
+    "category": "Geografi",
+    "difficulty": 2,
+    "question": "Hva heter den gamle nabateiske byen i Jordan som er kjent for bygninger hugget ut i fjellet?",
+    "answer": "Petra",
+    "source_url": "https://en.wikipedia.org/wiki/Petra"
+  },
+  {
+    "id": "Q015",
+    "category": "Geografi",
+    "difficulty": 3,
+    "question": "I hvilken indisk by ligger Taj Mahal?",
+    "answer": "Agra",
+    "source_url": "https://en.wikipedia.org/wiki/Taj_Mahal"
+  },
+  {
+    "id": "Q016",
+    "category": "Geografi",
+    "difficulty": 3,
+    "question": "Hvilken japansk by er kjent for sin årlige snøfestival?",
+    "answer": "Sapporo",
+    "source_url": "https://en.wikipedia.org/wiki/Sapporo_Snow_Festival"
+  },
+  {
+    "id": "Q017",
+    "category": "Geografi",
+    "difficulty": 3,
+    "question": "Hvilken marokkansk by er kjent for sine blåmalte bygninger?",
+    "answer": "Chefchaouen",
+    "source_url": "https://en.wikipedia.org/wiki/Chefchaouen"
+  },
+  {
+    "id": "Q018",
+    "category": "Geografi",
+    "difficulty": 3,
+    "question": "Hvilken indisk by kalles Den rosa byen?",
+    "answer": "Jaipur",
+    "source_url": "https://en.wikipedia.org/wiki/Jaipur"
+  },
+  {
+    "id": "Q019",
+    "category": "Geografi",
+    "difficulty": 3,
+    "question": "Hvilken belgisk by har et historisk sentrum med kanaler og Belfort-tårnet?",
+    "answer": "Brugge",
+    "source_url": "https://en.wikipedia.org/wiki/Bruges"
+  },
+  {
+    "id": "Q020",
+    "category": "Geografi",
+    "difficulty": 3,
+    "question": "Hva heter hovedmagasinet for Ulla-Førre-kraftverkene?",
+    "answer": "Blåsjø",
+    "source_url": "https://snl.no/Bl%C3%A5sj%C3%B8"
+  },
+  {
+    "id": "Q021",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "I hvilket år begynte andre verdenskrig i Europa?",
+    "answer": "1939",
+    "source_url": "https://en.wikipedia.org/wiki/World_War_II"
+  },
+  {
+    "id": "Q022",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "Hvilket land invaderte Tyskland 1. september 1939?",
+    "answer": "Polen",
+    "source_url": "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+  },
+  {
+    "id": "Q023",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "Hva kalles vikingenes skrifttegn?",
+    "answer": "Runer",
+    "source_url": "https://en.wikipedia.org/wiki/Runes"
+  },
+  {
+    "id": "Q024",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "Hva kalles vikingenes lange, smale krigsskip?",
+    "answer": "Langskip",
+    "source_url": "https://en.wikipedia.org/wiki/Longship"
+  },
+  {
+    "id": "Q025",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "Hvem ble britisk statsminister i mai 1940?",
+    "answer": "Winston Churchill",
+    "source_url": "https://en.wikipedia.org/wiki/Winston_Churchill"
+  },
+  {
+    "id": "Q026",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "Hvilken norsk konge forbindes tradisjonelt med rikssamlingen ved Hafrsfjord?",
+    "answer": "Harald Hårfagre",
+    "source_url": "https://en.wikipedia.org/wiki/Harald_Fairhair"
+  },
+  {
+    "id": "Q027",
+    "category": "Historie",
+    "difficulty": 1,
+    "question": "I hvilket år ble Berlinmuren reist?",
+    "answer": "1961",
+    "source_url": "https://en.wikipedia.org/wiki/Berlin_Wall"
+  },
+  {
+    "id": "Q028",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "I hvilken av dagens europeiske hovedsteder etablerte vikinger en base (longphort) i 841?",
+    "answer": "Dublin",
+    "source_url": "https://www.vikingeskibsmuseet.dk/en/professions/education/the-viking-age-geography/the-vikings-in-the-west/ireland/the-city-of-dublin"
+  },
+  {
+    "id": "Q029",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "Hvilken viking etablerte en norrøn bosetning på Grønland rundt 985?",
+    "answer": "Erik Raude",
+    "source_url": "https://en.wikipedia.org/wiki/Erik_the_Red"
+  },
+  {
+    "id": "Q030",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "Hvilken krig er Florence Nightingale særlig kjent for sitt sykepleiearbeid under?",
+    "answer": "Krimkrigen",
+    "source_url": "https://en.wikipedia.org/wiki/Florence_Nightingale"
+  },
+  {
+    "id": "Q031",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "Hvilket land styrte Idi Amin fra 1971 til 1979?",
+    "answer": "Uganda",
+    "source_url": "https://en.wikipedia.org/wiki/Idi_Amin"
+  },
+  {
+    "id": "Q032",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "Hvilken by var Japans keiserlige hovedstad før Tokyo, fra 794?",
+    "answer": "Kyoto",
+    "source_url": "https://en.wikipedia.org/wiki/Kyoto"
+  },
+  {
+    "id": "Q033",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "Hva het den tyske krypteringsmaskinen som de allierte arbeidet med å dekryptere meldinger fra under andre verdenskrig?",
+    "answer": "Enigma",
+    "source_url": "https://en.wikipedia.org/wiki/Enigma_machine"
+  },
+  {
+    "id": "Q034",
+    "category": "Historie",
+    "difficulty": 2,
+    "question": "Hvilket land opplevde Nellikrevolusjonen i 1974?",
+    "answer": "Portugal",
+    "source_url": "https://en.wikipedia.org/wiki/Carnation_Revolution"
+  },
+  {
+    "id": "Q035",
+    "category": "Historie",
+    "difficulty": 3,
+    "question": "Hvilken konge av Wessex beseiret vikingene ved Edington i 878?",
+    "answer": "Alfred den store",
+    "source_url": "https://en.wikipedia.org/wiki/Alfred_the_Great"
+  },
+  {
+    "id": "Q036",
+    "category": "Historie",
+    "difficulty": 3,
+    "question": "Hva heter det arkeologiske funnstedet på Newfoundland med norrøne bygninger?",
+    "answer": "L’Anse aux Meadows",
+    "source_url": "https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows"
+  },
+  {
+    "id": "Q037",
+    "category": "Historie",
+    "difficulty": 3,
+    "question": "Hva kalles området i England der dansk lov gjaldt i middelalderen?",
+    "answer": "Danelagen",
+    "source_url": "https://en.wikipedia.org/wiki/Danelaw"
+  },
+  {
+    "id": "Q038",
+    "category": "Historie",
+    "difficulty": 3,
+    "question": "Hvilket slag i England i 1066 forbindes ofte med slutten på vikingtiden?",
+    "answer": "Slaget ved Stamford Bridge",
+    "source_url": "https://en.wikipedia.org/wiki/Battle_of_Stamford_Bridge"
+  },
+  {
+    "id": "Q039",
+    "category": "Historie",
+    "difficulty": 3,
+    "question": "Hvem var Norges statsminister 9. april 1940?",
+    "answer": "Johan Nygaardsvold",
+    "source_url": "https://en.wikipedia.org/wiki/Johan_Nygaardsvold"
+  },
+  {
+    "id": "Q040",
+    "category": "Historie",
+    "difficulty": 3,
+    "question": "Hva het samarbeidet mellom Storbritannia, Frankrike og Russland før første verdenskrig?",
+    "answer": "Trippelententen",
+    "source_url": "https://en.wikipedia.org/wiki/Triple_Entente"
+  },
+  {
+    "id": "Q041",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvem var vokalist i Queen fra bandets gjennombrudd til sin død i 1991?",
+    "answer": "Freddie Mercury",
+    "source_url": "https://en.wikipedia.org/wiki/Freddie_Mercury"
+  },
+  {
+    "id": "Q042",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvilken artist ble kjent som kongen av rock and roll?",
+    "answer": "Elvis Presley",
+    "source_url": "https://en.wikipedia.org/wiki/Elvis_Presley"
+  },
+  {
+    "id": "Q043",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvilket band hadde Mick Jagger som vokalist ved utgivelsen av albumet Sticky Fingers?",
+    "answer": "The Rolling Stones",
+    "source_url": "https://en.wikipedia.org/wiki/The_Rolling_Stones"
+  },
+  {
+    "id": "Q044",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvilken jentegruppe bestod av Beyoncé, Kelly Rowland og Michelle Williams etter at Farrah Franklin sluttet i 2000?",
+    "answer": "Destiny’s Child",
+    "source_url": "https://en.wikipedia.org/wiki/Destiny%27s_Child"
+  },
+  {
+    "id": "Q045",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvilken artist debuterte med singelen Pon de Replay i 2005?",
+    "answer": "Rihanna",
+    "source_url": "https://en.wikipedia.org/wiki/Pon_de_Replay"
+  },
+  {
+    "id": "Q046",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvilken artist ga ut albumet Back to Black i 2006?",
+    "answer": "Amy Winehouse",
+    "source_url": "https://en.wikipedia.org/wiki/Back_to_Black"
+  },
+  {
+    "id": "Q047",
+    "category": "Musikk",
+    "difficulty": 1,
+    "question": "Hvilket band ga ut In the End og Numb?",
+    "answer": "Linkin Park",
+    "source_url": "https://en.wikipedia.org/wiki/Linkin_Park"
+  },
+  {
+    "id": "Q048",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hvilket band ga ut The Dark Side of the Moon i 1973?",
+    "answer": "Pink Floyd",
+    "source_url": "https://en.wikipedia.org/wiki/The_Dark_Side_of_the_Moon"
+  },
+  {
+    "id": "Q049",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hvilket band ga ut Stairway to Heaven?",
+    "answer": "Led Zeppelin",
+    "source_url": "https://en.wikipedia.org/wiki/Stairway_to_Heaven"
+  },
+  {
+    "id": "Q050",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hvilket band ga ut albumet Hotel California?",
+    "answer": "Eagles",
+    "source_url": "https://en.wikipedia.org/wiki/Hotel_California_(Eagles_album)"
+  },
+  {
+    "id": "Q051",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hvilken artist vant Eurovision for Sveits i 1988?",
+    "answer": "Céline Dion",
+    "source_url": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest_1988"
+  },
+  {
+    "id": "Q052",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hvem ga ut debutalbumet Back to Bedlam?",
+    "answer": "James Blunt",
+    "source_url": "https://en.wikipedia.org/wiki/Back_to_Bedlam"
+  },
+  {
+    "id": "Q053",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hva heter Nirvanas hitsingel fra 1991 som åpner albumet Nevermind?",
+    "answer": "Smells Like Teen Spirit",
+    "source_url": "https://en.wikipedia.org/wiki/Nevermind"
+  },
+  {
+    "id": "Q054",
+    "category": "Musikk",
+    "difficulty": 2,
+    "question": "Hvilket band ga ut Teenage Dirtbag?",
+    "answer": "Wheatus",
+    "source_url": "https://en.wikipedia.org/wiki/Teenage_Dirtbag"
+  },
+  {
+    "id": "Q055",
+    "category": "Musikk",
+    "difficulty": 3,
+    "question": "Hvilket band spilte inn Rock Around the Clock i 1954?",
+    "answer": "Bill Haley & His Comets",
+    "source_url": "https://en.wikipedia.org/wiki/Rock_Around_the_Clock"
+  },
+  {
+    "id": "Q056",
+    "category": "Musikk",
+    "difficulty": 3,
+    "question": "Hvilket band ga ut Summer in the City i 1966?",
+    "answer": "The Lovin’ Spoonful",
+    "source_url": "https://en.wikipedia.org/wiki/Summer_in_the_City_(song)"
+  },
+  {
+    "id": "Q057",
+    "category": "Musikk",
+    "difficulty": 3,
+    "question": "Hvilken britisk gruppe ga ut originalversjonen av In the Summertime i 1970?",
+    "answer": "Mungo Jerry",
+    "source_url": "https://en.wikipedia.org/wiki/In_the_Summertime"
+  },
+  {
+    "id": "Q058",
+    "category": "Musikk",
+    "difficulty": 3,
+    "question": "Hva heter Terry Jacks' hit fra 1974 basert på Jacques Brels Le Moribond?",
+    "answer": "Seasons in the Sun",
+    "source_url": "https://en.wikipedia.org/wiki/Seasons_in_the_Sun"
+  },
+  {
+    "id": "Q059",
+    "category": "Musikk",
+    "difficulty": 3,
+    "question": "Hvilken duo ga ut Summertime i 1991?",
+    "answer": "DJ Jazzy Jeff & The Fresh Prince",
+    "source_url": "https://en.wikipedia.org/wiki/Summertime_(DJ_Jazzy_Jeff_%26_The_Fresh_Prince_song)"
+  },
+  {
+    "id": "Q060",
+    "category": "Musikk",
+    "difficulty": 3,
+    "question": "Hva heter Harold Faltermeyers instrumentaltema fra Beverly Hills Cop?",
+    "answer": "Axel F",
+    "source_url": "https://en.wikipedia.org/wiki/Axel_F"
+  },
+  {
+    "id": "Q061",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hva kalles omstarten i fotball når ballen har passert sidelinjen?",
+    "answer": "Innkast",
+    "source_url": "https://en.wikipedia.org/wiki/Throw-in"
+  },
+  {
+    "id": "Q062",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hvor mange poeng gir et vellykket skudd fra utenfor trepoengslinjen i basketball?",
+    "answer": "3",
+    "source_url": "https://en.wikipedia.org/wiki/Three-point_field_goal"
+  },
+  {
+    "id": "Q063",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hvem vant førermesterskapet i Formel 1 både i 2021 og 2022?",
+    "answer": "Max Verstappen",
+    "source_url": "https://en.wikipedia.org/wiki/Max_Verstappen"
+  },
+  {
+    "id": "Q064",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hvilken farge har sentrum av en standard olympisk bueskytterskive?",
+    "answer": "Gul",
+    "source_url": "https://en.wikipedia.org/wiki/Target_archery"
+  },
+  {
+    "id": "Q065",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hvilken idrett forbindes med Greåker, Sveiva og Tunet?",
+    "answer": "Innebandy",
+    "source_url": "https://bandyforbundet.no/innebandy/?page_id=3772"
+  },
+  {
+    "id": "Q066",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hvilken idrett tok Tarzan-skuespilleren Johnny Weissmuller olympiske gull i?",
+    "answer": "Svømming",
+    "source_url": "https://en.wikipedia.org/wiki/Johnny_Weissmuller"
+  },
+  {
+    "id": "Q067",
+    "category": "Sport",
+    "difficulty": 1,
+    "question": "Hvilket land er den tradisjonelle idretten hurling særlig knyttet til?",
+    "answer": "Irland",
+    "source_url": "https://en.wikipedia.org/wiki/Hurling"
+  },
+  {
+    "id": "Q068",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "Hva kalles stillingen 40–40 i tennis?",
+    "answer": "Deuce",
+    "source_url": "https://en.wikipedia.org/wiki/Tennis_scoring_system"
+  },
+  {
+    "id": "Q069",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "Hvor mange downs får et lag i amerikansk fotball normalt for å vinne ti yards?",
+    "answer": "4",
+    "source_url": "https://en.wikipedia.org/wiki/Down_(gridiron_football)"
+  },
+  {
+    "id": "Q070",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "Hvilken klubb spilte Zlatan Ibrahimović for fra 2012 til 2016?",
+    "answer": "Paris Saint-Germain",
+    "source_url": "https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87"
+  },
+  {
+    "id": "Q071",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "I hvilken friidrettsøvelse var Mette Bergmann norsk mester en rekke ganger?",
+    "answer": "Diskos",
+    "source_url": "https://snl.no/Mette_Bergmann"
+  },
+  {
+    "id": "Q072",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "I hvilken idrett ble Jomar Blekkan kjent som kusk?",
+    "answer": "Trav",
+    "source_url": "https://old.travsport.no/Leangen/Nyheter/2014/Januar/Jomar-Blekkan-rundet-4000-seire/"
+  },
+  {
+    "id": "Q073",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "Hva kalles sparket mot mål etter et try i rugby union?",
+    "answer": "Conversion",
+    "source_url": "https://en.wikipedia.org/wiki/Rugby_union"
+  },
+  {
+    "id": "Q074",
+    "category": "Sport",
+    "difficulty": 2,
+    "question": "Hvilken norsk håndballmålvakt debuterte på landslaget i 2002 og hadde spilt 309 landskamper per 5. juli 2021?",
+    "answer": "Katrine Lunde",
+    "source_url": "https://www.handball.no/nyheter/2021/06/lunde---mitt-fjerde-ol---og-det-blir-det-siste/"
+  },
+  {
+    "id": "Q075",
+    "category": "Sport",
+    "difficulty": 3,
+    "question": "Hva kalles et golfhull spilt tre slag under par?",
+    "answer": "Albatross",
+    "source_url": "https://en.wikipedia.org/wiki/Par_(score)"
+  },
+  {
+    "id": "Q076",
+    "category": "Sport",
+    "difficulty": 3,
+    "question": "Hvilket sykkelritt innførte rød ledertrøye for sammenlagtlederen i 2010?",
+    "answer": "Vuelta a España",
+    "source_url": "https://en.wikipedia.org/wiki/Vuelta_a_Espa%C3%B1a"
+  },
+  {
+    "id": "Q077",
+    "category": "Sport",
+    "difficulty": 3,
+    "question": "Hvilke to engelske klubber vant serievinnercupen i 1979, 1980 og 1982?",
+    "answer": "Nottingham Forest og Aston Villa",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals"
+  },
+  {
+    "id": "Q078",
+    "category": "Sport",
+    "difficulty": 3,
+    "question": "Hvilken sjakkvariant har 960 mulige startstillinger?",
+    "answer": "Fischersjakk (Chess960)",
+    "source_url": "https://en.wikipedia.org/wiki/Fischer_random_chess"
+  },
+  {
+    "id": "Q079",
+    "category": "Sport",
+    "difficulty": 3,
+    "question": "Hvem var norsk skip da kvinnelaget vant curling-VM i 1990 og 1991?",
+    "answer": "Dordi Nordby",
+    "source_url": "https://en.wikipedia.org/wiki/Dordi_Nordby"
+  },
+  {
+    "id": "Q080",
+    "category": "Sport",
+    "difficulty": 3,
+    "question": "Hvilke to norske svømmere vant medaljer i sommer-OL 2008?",
+    "answer": "Alexander Dale Oen og Sara Nordenstam",
+    "source_url": "https://en.wikipedia.org/wiki/Norway_at_the_2008_Summer_Olympics"
+  },
+  {
+    "id": "Q081",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvem skrev Klatremus og de andre dyrene i Hakkebakkeskogen?",
+    "answer": "Thorbjørn Egner",
+    "source_url": "https://en.wikipedia.org/wiki/Thorbj%C3%B8rn_Egner"
+  },
+  {
+    "id": "Q082",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvem skrev teksten til Ja, vi elsker dette landet?",
+    "answer": "Bjørnstjerne Bjørnson",
+    "source_url": "https://en.wikipedia.org/wiki/Ja,_vi_elsker_dette_landet"
+  },
+  {
+    "id": "Q083",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvem skrev romanen Markens grøde?",
+    "answer": "Knut Hamsun",
+    "source_url": "https://en.wikipedia.org/wiki/Growth_of_the_Soil"
+  },
+  {
+    "id": "Q084",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvilket Ibsen-stykke handler om Nora Helmer som forlater mann og barn?",
+    "answer": "Et dukkehjem",
+    "source_url": "https://en.wikipedia.org/wiki/A_Doll%27s_House"
+  },
+  {
+    "id": "Q085",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvem skrev romantrilogien Kristin Lavransdatter?",
+    "answer": "Sigrid Undset",
+    "source_url": "https://en.wikipedia.org/wiki/Kristin_Lavransdatter"
+  },
+  {
+    "id": "Q086",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvem skrev romanen 1984?",
+    "answer": "George Orwell",
+    "source_url": "https://en.wikipedia.org/wiki/Nineteen_Eighty-Four"
+  },
+  {
+    "id": "Q087",
+    "category": "Litteratur",
+    "difficulty": 1,
+    "question": "Hvilken Shakespeare-tragedie handler om en skotsk adelsmann som dreper kong Duncan?",
+    "answer": "Macbeth",
+    "source_url": "https://en.wikipedia.org/wiki/Macbeth"
+  },
+  {
+    "id": "Q088",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "I hvilken by foregår Knut Hamsuns roman Sult?",
+    "answer": "Kristiania (Oslo)",
+    "source_url": "https://snl.no/Sult_-_roman"
+  },
+  {
+    "id": "Q089",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "Hvem skrev romanen Fuglane?",
+    "answer": "Tarjei Vesaas",
+    "source_url": "https://en.wikipedia.org/wiki/The_Birds_(novel)"
+  },
+  {
+    "id": "Q090",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "Hvem skrev romanen Naiv. Super.?",
+    "answer": "Erlend Loe",
+    "source_url": "https://en.wikipedia.org/wiki/Na%C3%AFve._Super"
+  },
+  {
+    "id": "Q091",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "Hvem skrev diktet Det er den draumen?",
+    "answer": "Olav H. Hauge",
+    "source_url": "https://snl.no/Olav_H._Hauge"
+  },
+  {
+    "id": "Q092",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "Hvem regnes som forfatteren av Heimskringla?",
+    "answer": "Snorre Sturlason",
+    "source_url": "https://en.wikipedia.org/wiki/Heimskringla"
+  },
+  {
+    "id": "Q093",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "Hvilken roman av Salman Rushdie førte til en fatwa i 1989?",
+    "answer": "Sataniske vers",
+    "source_url": "https://en.wikipedia.org/wiki/The_Satanic_Verses"
+  },
+  {
+    "id": "Q094",
+    "category": "Litteratur",
+    "difficulty": 2,
+    "question": "Hvem skrev romanen Lillelord fra 1955?",
+    "answer": "Johan Borgen",
+    "source_url": "https://en.wikipedia.org/wiki/Johan_Borgen"
+  },
+  {
+    "id": "Q095",
+    "category": "Litteratur",
+    "difficulty": 3,
+    "question": "Hvem skrev Alberte og Jakob?",
+    "answer": "Cora Sandel",
+    "source_url": "https://en.wikipedia.org/wiki/Cora_Sandel"
+  },
+  {
+    "id": "Q096",
+    "category": "Litteratur",
+    "difficulty": 3,
+    "question": "Hvem skrev verket Lajla, opprinnelig utgitt som Fra Finmarken. Skildringer i 1881?",
+    "answer": "J.A. Friis",
+    "source_url": "https://snl.no/Jens_Andreas_Friis"
+  },
+  {
+    "id": "Q097",
+    "category": "Litteratur",
+    "difficulty": 3,
+    "question": "Hva heter Amalie Skrams roman fra 1895 om et opphold på psykiatrisk sykehus, med en lege i tittelen?",
+    "answer": "Professor Hieronimus",
+    "source_url": "https://en.wikipedia.org/wiki/Amalie_Skram"
+  },
+  {
+    "id": "Q098",
+    "category": "Litteratur",
+    "difficulty": 3,
+    "question": "Hvilken norsk forfatter skrev romanserien Hellemyrsfolket, som består av fire bind?",
+    "answer": "Amalie Skram",
+    "source_url": "https://snl.no/Hellemyrsfolket"
+  },
+  {
+    "id": "Q099",
+    "category": "Litteratur",
+    "difficulty": 3,
+    "question": "Hvilken norsk poet debuterte i 1933 med diktsamlingen Jord og jern?",
+    "answer": "Rolf Jacobsen",
+    "source_url": "https://en.wikipedia.org/wiki/Rolf_Jacobsen_(poet)"
+  },
+  {
+    "id": "Q100",
+    "category": "Litteratur",
+    "difficulty": 3,
+    "question": "Hvilken norsk forfatter skrev romanen Is-slottet?",
+    "answer": "Tarjei Vesaas",
+    "source_url": "https://en.wikipedia.org/wiki/The_Ice_Palace_(novel)"
+  },
+  {
+    "id": "Q101",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte E.T. fra 1982?",
+    "answer": "Steven Spielberg",
+    "source_url": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial"
+  },
+  {
+    "id": "Q102",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte Ringenes herre-trilogien fra 2001–2003?",
+    "answer": "Peter Jackson",
+    "source_url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)"
+  },
+  {
+    "id": "Q103",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte Pulp Fiction fra 1994?",
+    "answer": "Quentin Tarantino",
+    "source_url": "https://en.wikipedia.org/wiki/Pulp_Fiction"
+  },
+  {
+    "id": "Q104",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte Inception fra 2010?",
+    "answer": "Christopher Nolan",
+    "source_url": "https://en.wikipedia.org/wiki/Inception"
+  },
+  {
+    "id": "Q105",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte den første Star Wars-filmen, utgitt i 1977?",
+    "answer": "George Lucas",
+    "source_url": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+  },
+  {
+    "id": "Q106",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte Psycho fra 1960?",
+    "answer": "Alfred Hitchcock",
+    "source_url": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+  },
+  {
+    "id": "Q107",
+    "category": "Filmregissører",
+    "difficulty": 1,
+    "question": "Hvem regisserte Schindlers liste fra 1993?",
+    "answer": "Steven Spielberg",
+    "source_url": "https://en.wikipedia.org/wiki/Schindler%27s_List"
+  },
+  {
+    "id": "Q108",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte 2001: En romodyssé fra 1968?",
+    "answer": "Stanley Kubrick",
+    "source_url": "https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey"
+  },
+  {
+    "id": "Q109",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte Parasite fra 2019?",
+    "answer": "Bong Joon-ho",
+    "source_url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
+  },
+  {
+    "id": "Q110",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte La La Land fra 2016?",
+    "answer": "Damien Chazelle",
+    "source_url": "https://en.wikipedia.org/wiki/La_La_Land"
+  },
+  {
+    "id": "Q111",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte The Grand Budapest Hotel?",
+    "answer": "Wes Anderson",
+    "source_url": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+  },
+  {
+    "id": "Q112",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte Blade Runner 2049?",
+    "answer": "Denis Villeneuve",
+    "source_url": "https://en.wikipedia.org/wiki/Blade_Runner_2049"
+  },
+  {
+    "id": "Q113",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte Interstellar fra 2014?",
+    "answer": "Christopher Nolan",
+    "source_url": "https://en.wikipedia.org/wiki/Interstellar_(film)"
+  },
+  {
+    "id": "Q114",
+    "category": "Filmregissører",
+    "difficulty": 2,
+    "question": "Hvem regisserte Reservoir Dogs fra 1992?",
+    "answer": "Quentin Tarantino",
+    "source_url": "https://en.wikipedia.org/wiki/Reservoir_Dogs"
+  },
+  {
+    "id": "Q115",
+    "category": "Filmregissører",
+    "difficulty": 3,
+    "question": "Hvem regisserte Birdman fra 2014?",
+    "answer": "Alejandro González Iñárritu",
+    "source_url": "https://en.wikipedia.org/wiki/Birdman_(film)"
+  },
+  {
+    "id": "Q116",
+    "category": "Filmregissører",
+    "difficulty": 3,
+    "question": "Hvem regisserte Roma fra 2018?",
+    "answer": "Alfonso Cuarón",
+    "source_url": "https://en.wikipedia.org/wiki/Roma_(2018_film)"
+  },
+  {
+    "id": "Q117",
+    "category": "Filmregissører",
+    "difficulty": 3,
+    "question": "Hvem regisserte 12 Years a Slave fra 2013?",
+    "answer": "Steve McQueen",
+    "source_url": "https://en.wikipedia.org/wiki/12_Years_a_Slave_(film)"
+  },
+  {
+    "id": "Q118",
+    "category": "Filmregissører",
+    "difficulty": 3,
+    "question": "Hvem regisserte Mulholland Drive fra 2001?",
+    "answer": "David Lynch",
+    "source_url": "https://en.wikipedia.org/wiki/Mulholland_Drive_(film)"
+  },
+  {
+    "id": "Q119",
+    "category": "Filmregissører",
+    "difficulty": 3,
+    "question": "Hvem regisserte den danske filmen Druk fra 2020?",
+    "answer": "Thomas Vinterberg",
+    "source_url": "https://en.wikipedia.org/wiki/Another_Round_(film)"
+  },
+  {
+    "id": "Q120",
+    "category": "Filmregissører",
+    "difficulty": 3,
+    "question": "Hvem regisserte den franske filmen À bout de souffle fra 1960?",
+    "answer": "Jean-Luc Godard",
+    "source_url": "https://en.wikipedia.org/wiki/Breathless_(1960_film)"
+  }
+]

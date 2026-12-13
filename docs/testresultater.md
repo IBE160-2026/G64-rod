@@ -1,0 +1,168 @@
+# Testresultater
+
+Faktiske resultater per K-ID. Kommandoer og utfall er kopiert fra kjøringene. Manuelle tester står med dato og hvem som utførte dem.
+
+## S1 – Spørsmålsbank, database og import
+
+Branch `s1-sporsmalsbank`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `tests/fixtures/questions-valid.json` (75 testspørsmål, fem testkategorier, kilder på `example.org`). Produksjonsbank: `data/questions.json` (godkjent P1-bank, 120 spørsmål, lagt inn i `84716c0` og korrigert etter K01-kontrollen i `da4c957`).
+
+### Automatiske tester
+
+Kommando: `npm test` (`node --test "tests/**/*.test.js"`).
+
+Resultat 13.12.2026 etter rettingen av issue #6 (`fda72d5`):
+
+```text
+ℹ tests 90
+ℹ suites 12
+ℹ pass 90
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+Tidligere kjøringer: 65 bestått og 1 hoppet over med bare fixture (`45980a8`), 75 bestått og 1 hoppet over etter S1-05 (`4f1b992`), og 77 av 77 med den godkjente banken (`b6205db`).
+
+| K-ID / FR | Akseptansetest i `epics.md` | Testfil | Resultat |
+| --- | --- | --- | --- |
+| K01, FR-1 | Manglende felt (alle seks), tom streng, feil type, `difficulty` 0, 4, `"2"`, 1.5 og `null`, ugyldig URL (fire varianter), dobbel `id`, samme normaliserte tekst, ugyldig JSON, toppnivå som ikke er array. Meldingen viser spørsmålets nummer, `id` og felt. | `tests/validate.test.js` | Bestått |
+| K01, FR-1 | Samme feil ved import: filen avvises, og ingen rader lagres i `questions` eller `categories`. Feil midt i lagringen gir ROLLBACK. | `tests/database.test.js` | Bestått |
+| K01, FR-1 (S1-05) | Konservativ normalisering: tegnsetting rundt ord fjernes, meningsbærende tegn bevares (`C++`, `C#`, `2+2`, `3.5`, `AC/DC`, `e-post`, `50 %`, `Don't`). «C++», «C#» og «C» godtas som ulike spørsmål. | `tests/validate.test.js` | Bestått |
+| K01, FR-1 (B-18) | Ekstra felt avviser ikke filen og lagres ikke. | `tests/validate.test.js`, `tests/database.test.js` | Bestått |
+| K02, FR-2 | Fire spørsmål gir ikke valgbar kategori, fem og seks gir valgbar. Tre valgbare kategorier gir ikke brukbart nivå, fire gir brukbart. | `tests/quiz.test.js` | Bestått |
+| K02, FR-2 (issue #6) | Kategorinavn som kolliderer med innebygde JavaScript-egenskaper (`__proto__`, `constructor`, `toString`, `hasOwnProperty`, `valueOf`, `prototype`, `isPrototypeOf`, `__defineGetter__`) telles, er valgbare med fem spørsmål og ikke med fire, gir brukbart nivå og vises i matrisen. Beregningen endrer ikke `Object` eller `Object.prototype`. Import av `__proto__` og `constructor` lagrer og teller begge. | `tests/quiz.test.js`, `tests/database.test.js` | Bestått |
+| K02, FR-2 | Dekningsmatrisen skrives til loggen ved oppstart og markerer celler og nivåer som ikke er valgbare. | `tests/quiz.test.js`, `tests/server.test.js` | Bestått |
+| FR-3 | Uten databasefil: databasen opprettes, alle 75 spørsmål importeres, og matrisen logges. | `tests/server.test.js` | Bestått |
+| FR-3 | Med lagret quiz (lagt inn med SQL, siden opprettelse kommer i S2): etter ny oppstart er quizen, de 20 posisjonene og banken uendret, og filen leses ikke. | `tests/database.test.js`, `tests/server.test.js` | Bestått |
+| Tidlig K09 | Standardkonfigurasjon uten `.env`. `npm start` serverer `public/`. | `tests/server.test.js` | Bestått |
+| Tidlig K09 | Opptatt port gir forståelig melding og avslutningskode 1, uten `TypeError`. | `tests/server.test.js` | Bestått |
+| K01 automatisk, K02 | Den godkjente `data/questions.json` består valideringen, og alle tre nivåene har minst fire valgbare kategorier. | `tests/data.test.js` | Bestått. 6 valgbare kategorier på hvert nivå. |
+| K01, FR-3 | Alle spørsmålene i banken importeres og er like med filen felt for felt (120 av 120). | `tests/data.test.js` | Bestått |
+
+Formatering: `npm run format` kjørt uten feil.
+
+### Manuelle kontroller
+
+| Dato | Utført av | Kontroll | Resultat |
+| --- | --- | --- | --- |
+| 13.12.2026 | Claude Code | `npm start` uten `data/questions.json` | Stopper med «Fant ikke spørsmålsbanken … Se README, avsnittet om spørsmålsbanken.» |
+| 13.12.2026 | Claude Code | `npm start` med `PUBQUIZ_QUESTIONS` satt til fixture | Database opprettet, 75 spørsmål importert, dekningsmatrise logget (nivå 1: 5, nivå 2: 4, nivå 3: 4 valgbare kategorier), appen svarer på oppgitt port. |
+| 13.12.2026 | Claude Code | Ren klon av branchen (`45980a8`, før banken): `git clone`, `npm ci`, `npm test` | `npm ci` uten feil og 0 sårbarheter. `npm test`: 65 bestått, 0 feilet, 1 hoppet over (datatesten). |
+| 13.12.2026 | Claude Code | Ren klon av branchen (`b6205db`, med banken), uten `.env`: `git clone`, `npm ci`, `npm test`, `npm start` | `npm ci`: 0 sårbarheter. `npm test`: 77 bestått, 0 feilet, 0 hoppet over. `npm start`: `var/pubquiz.db` opprettet, «Importerte 120 spørsmål», dekningsmatrise logget, `GET /` svarte HTTP 200. Kontroll i databasen: 120 spørsmål, 6 kategorier, 42 på nivå 1, 42 på nivå 2 og 36 på nivå 3. |
+| 13.12.2026 | Claude Code | Ny oppstart i samme klon | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
+
+### Etter Codex' kontroll av `5562b03` (13.12.2026)
+
+Codex' rapport står som kommentar på PR #5. Funnene er delt i programfeil og begrensninger i kontrollmiljøet.
+
+#### Programfeil (rettet)
+
+| Funn | Årsak | Retting | Regresjonstest |
+| --- | --- | --- | --- |
+| Issue #6 (K02): kategorien `__proto__` forsvant fra dekningen | `coverage` brukte kategorinavn som egenskaper i et vanlig objekt. Claude Code reproduserte feilen og fant at den også rammet `constructor`, `toString`, `hasOwnProperty` og `valueOf`. For `constructor` ble tellingene skrevet til den globale `Object`-funksjonen. | `837a727`: tellingene ligger i en `Map` med kategorinavnet som nøkkel. Bare nivåene 1–3 telles. | 12 nye tester. Alle 12 feilet på `5562b03` og består på `837a727`. |
+| `TypeError` ved `server.address().port` når porten ikke kan åpnes (nevnt under tidlig K09) | Express 5 sender lyttefeilen til callbacken, som forutsatte at serveren lyttet. | `fda72d5`: feilen gir meldingen «Kunne ikke starte webserveren på port … (kode)», databasen lukkes, og prosessen avslutter med kode 1. | «opptatt port …» i `tests/server.test.js`. Feilet på `5562b03`, består på `fda72d5`. |
+
+Den nåværende produksjonsbanken var ikke berørt av issue #6. Dekningen er uendret med seks valgbare kategorier per nivå.
+
+#### Begrensning i kontrollmiljøet (ikke en programfeil)
+
+Codex' sandbox tillot ikke lokal lytting: `net.createServer().listen(0, '127.0.0.1')` ga `EPERM`. Derfor kunne Codex ikke kjøre tre portavhengige tester i `tests/server.test.js`, og heller ikke HTTP-oppstarten. Codex verifiserte 74 av 77 tester. Hindringen gjelder miljøet. Med rettingen i `fda72d5` gir samme situasjon en tydelig melding i stedet for `TypeError`.
+
+#### Ren klon og HTTP-oppstart i miljø som tillater lokal lytting
+
+Kjørt av Claude Code 13.12.2026 på ren klon av `fda72d57265914ca700fcb18683e6669129f5b1e`. Miljø: Node v24.21.0, npm 12.2.3, Linux (WSL2), ingen `.env`.
+
+| Steg | Resultat |
+| --- | --- |
+| `node -e "net.createServer().listen(0, '127.0.0.1')"` | OK, lokal lytting er tillatt |
+| `npm ci` | 66 pakker, 0 sårbarheter |
+| `npm test` | 90 tester, 90 bestått, 0 feilet, 0 hoppet over |
+| Portavhengig: «uten databasefil: oppretter database, importerer og logger dekningsmatrisen» | Bestått |
+| Portavhengig: «med eksisterende database: ingen ny import» | Bestått |
+| Portavhengig: «ugyldig bank: avslutter med feilkode, peker på felt og lagrer ingenting» | Bestått |
+| Ny: «opptatt port: avslutter med feilkode og forståelig melding, uten TypeError» | Bestått |
+| `PORT=3941 npm start` | `var/pubquiz.db` opprettet, «Importerte 120 spørsmål», dekningsmatrise med 6/6/6 valgbare kategorier, «PubQuiz kjører på http://localhost:3941» |
+| `curl http://localhost:3941/` | HTTP 200, `text/html; charset=utf-8`, `<title>PubQuiz</title>` |
+| Ny oppstart på samme database | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
+
+### Godkjent spørsmålsbank (K01, K02)
+
+Avsnittet beskriver banken slik den ble lagt inn i `84716c0`. Korrigeringen etter K01-kontrollen står i neste avsnitt.
+
+**Fil:** `data/questions.json` er en kopi byte for byte av «questions final.json», som Mads godkjente 13.12.2026 (S1-09). sha256 `7099d1f9af7b5ff0922cb118465cadbcd78f2f883a94500e0805fe4051a9c11f`, både lokalt og i commit `84716c0`. Prettier formaterer ikke `data/` (S1-07).
+
+**Kontroll mot forrige versjon (S1-10):** Claude Code sammenlignet filen med den eldre «questions.json» felt for felt per ID. Begge har 120 spørsmål med samme ID-er i samme rekkefølge. `id`, `category` og `difficulty` er uendret for alle 120. Det er nøyaktig fire feltendringer:
+
+| ID | Felt | Før | Etter |
+| --- | --- | --- | --- |
+| Q065 | `source_url` | `https://en.wikipedia.org/wiki/Floorball` | `https://bandyforbundet.no/innebandy/?page_id=3772` |
+| Q072 | `source_url` | `https://en.wikipedia.org/wiki/Harness_racing` | `https://old.travsport.no/Leangen/Nyheter/2014/Januar/Jomar-Blekkan-rundet-4000-seire/` |
+| Q098 | `question` | Hvilken norsk forfatter skrev romanen Hellemyrsfolket, en romansyklus i fire bind? | Hvilken norsk forfatter skrev romanserien Hellemyrsfolket, som består av fire bind? |
+| Q098 | `source_url` | `https://en.wikipedia.org/wiki/Hellemyrsfolket` | `https://snl.no/Hellemyrsfolket` |
+
+**Automatisk kontroll (K01, automatisk del):** Alle seks felt finnes og har riktig type, ingen tomme tekstfelt, `difficulty` er 1, 2 eller 3, alle kilder er gyldige `https`-URL-er, ingen doble ID-er og ingen like spørsmål etter konservativ normalisering (S1-05). Ingen ekstra felt, ingen BOM og ingen tekst med mellomrom foran eller bak.
+
+**Dekning (K02):** Seks kategorier, 120 spørsmål. Alle kategorier er valgbare på alle nivåer, og alle tre nivåene er brukbare.
+
+```text
+Kategori            | 1 Lett | 2 Middels | 3 Vanskelig
+--------------------|--------|-----------|------------
+Filmregissører      | 7      | 7         | 6
+Geografi            | 7      | 7         | 6
+Historie            | 7      | 7         | 6
+Litteratur          | 7      | 7         | 6
+Musikk              | 7      | 7         | 6
+Sport               | 7      | 7         | 6
+--------------------|--------|-----------|------------
+Valgbare kategorier | 6      | 6         | 6
+```
+
+**Kildefordeling:** 117 kilder på `en.wikipedia.org`, én på `bandyforbundet.no`, én på `old.travsport.no` og én på `snl.no`. Appen henter ikke kildene. Den kontrollerer bare URL-formatet.
+
+**Faglig kildekontroll (K01, faglig del):** ChatGPTs kontrollrapport fra P1 ligger ordrett i [p1-kildekontroll.md](p1-kildekontroll.md). Konklusjonen der er: teknisk datakvalitet bestått, faglig kildekontroll **delvis verifisert** og datadekning bestått. De tre korrigerte kildene (Q065, Q072 og Q098) er åpnet og bestått. De øvrige 117 kildene er ikke åpnet individuelt, og opphavet til KI-genererte tillegg er ikke verifisert. Endelig faglig godkjenning av K01 ligger hos Mads.
+
+### K01-korrigering og full faglig kontroll (13.12.2026)
+
+**Grunnlag:** ChatGPT kontrollerte alle 120 spørsmål faglig i seks kategorirapporter, og prosjektlederchatten sammenstilte dem i en samlet sluttrapport. Rapportene ligger i [p1-kontroll/](p1-kontroll/README.md). Mads godkjente de ti nødvendige korrigeringene og den valgfrie presiseringen HIS-03 (S1-11).
+
+**Filidentitet før endring:** sha256 for `data/questions.json` i PR #5 (`418b2a6`) var `7099d1f9af7b5ff0922cb118465cadbcd78f2f883a94500e0805fe4051a9c11f`. Den er lik kontrollgrunnlaget i alle seks rapporter, så det var ikke nødvendig å stoppe.
+
+**Korrigering:** commit `da4c957`. Ny sha256 er `120ca113936e9b0101f3405216535f28c268082ca59ee354ad0925f6233cdd95`. Den semantiske diffen står i [p1-kontroll/korrigering-2026-12-13.md](p1-kontroll/korrigering-2026-12-13.md). Felt-for-felt-sammenligningen av alle 120 spørsmål viste dette:
+
+| Kontroll | Resultat |
+| --- | --- |
+| Antall spørsmål og ID-rekkefølge | Uendret (120) |
+| `id`, `category`, `difficulty`, `answer` | Uendret for alle 120 |
+| Feltnavn og feltrekkefølge | Uendret |
+| Endrede felt | 15 (8 `question`, 7 `source_url`) i 11 ID-er: Q020, Q028, Q033, Q035, Q044, Q057, Q071, Q074, Q088, Q091, Q096 |
+| Samsvar med godkjent liste | Eksakt |
+| Andre spørsmål endret | Ingen |
+
+**Kontroll av arkiveringen:** Spørsmålsteksten og den oppgitte kilden i alle 120 rader i de arkiverte kategorirapportene ble sammenlignet maskinelt med banken rapportene ble skrevet mot. Det var 0 avvik.
+
+**Ren klon av `da4c957`** (Claude Code 13.12.2026 kl. 19.28, Node v24.21.0, ingen `.env`):
+
+| Steg | Resultat |
+| --- | --- |
+| sha256 for `data/questions.json` i klonen | `120ca113…cdd95` |
+| `npm ci` | 66 pakker, 0 sårbarheter |
+| `npm test` | 90 tester, 90 bestått, 0 feilet, 0 hoppet over (12 suiter) |
+| Portavhengige servertester (4) | Alle bestått |
+| `PORT=3951 npm start` | «Importerte 120 spørsmål», dekningsmatrise 7/7/6 i alle seks kategorier, 6 valgbare kategorier per nivå |
+| `GET /` | HTTP 200 |
+| Importkontroll i `var/pubquiz.db` | 120 spørsmål og 6 kategorier. Databasen er lik filen felt for felt for alle 120, og de korrigerte verdiene i blant annet Q020, Q074 og Q096 er importert. |
+| Kategorier × nivå i databasen | Filmregissører, Geografi, Historie, Litteratur, Musikk og Sport har hver 7/7/6 |
+| Ny oppstart | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
+
+**Kildefordeling etter korrigering:** 110 `en.wikipedia.org`, 6 `snl.no`, og én hver på `www.vikingeskibsmuseet.dk`, `bandyforbundet.no`, `old.travsport.no` og `www.handball.no`.
+
+**Faglig status ifølge sluttrapporten:** 120 av 120 tiltenkte fasiter er bekreftet. 118 av 120 opprinnelige URL-er er åpnet, og 113 var tilstrekkelige alene. Utilgjengelige og utilstrekkelige kilder er erstattet gjennom korrigeringene. Opphav: 117 spørsmål er sporbare til originalbanken, og tre er rapporterte KI-tillegg (Q098–Q100). Begrensninger: underliggende Wikipedia-referanser er ikke revidert, vanskelighetsgraden er ikke testet empirisk, og genereringshistorikken til Q098–Q100 er ikke verifisert. Claude Code har ikke åpnet kildene og bekrefter ikke det faglige innholdet.
+
+**Produkteierens lokale kontroll:** dokumentert i [p1-kontroll/produkteier-kontrollbevis.md](p1-kontroll/produkteier-kontrollbevis.md). Skjermbildene er ikke tilgjengelige for Claude Code og er ikke arkivert.
+
+### Gjenstår før S1 kan lukkes
+
+- Uavhengig etterkontroll fra Codex av `da4c957` og dokumentasjonen.
+- Mads' endelige godkjenning av datasettet (K01, faglig del) og merge.
+- Valgfritt: skjermbildene fra produkteierens lokale kontroll arkiveres i `docs/p1-kontroll/bevis/`.

@@ -29,7 +29,7 @@ FR-1 til FR-11 i [PRD-en](prds/prd-PubQuiz-2026-12-13/prd.md#4-funksjoner).
 
 ### Krav fra arkitektur og UX
 
-AD-1 til AD-10 i [arkitekturen](architecture/architecture-PubQuiz-2026-12-13/architecture.md). Fem visninger, tilstander og tekster står i [EXPERIENCE.md](ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md).
+AD-1 til AD-11 i [arkitekturen](architecture/architecture-PubQuiz-2026-12-13/architecture.md). Fem visninger, tilstander og tekster står i [EXPERIENCE.md](ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md).
 
 ### Dekning av krav
 

@@ -62,3 +62,56 @@ Berørte dokumenter er oppdatert i PR #2: PRD (FR-5, FR-10, §8 og §9), arkitek
 
 - **B-09 (13.12.2026):** Claude Code foreslo å gruppere quizen per kategori. Mads valgte i stedet å stokke alle 20 spørsmålene etter trekningen og lagre den rekkefølgen.
 - **Codex-kontroll av `c180910` (13.12.2026):** Codex fant at Claude Code hadde markert en antakelse som godkjent (PRD §9), viste til feil beslutning (B-14), skrevet en stokketest som kunne feile på lovlige utfall, lagt inn ambisjoner som så ut som krav («under ett minutt», deling av lenke), formulert datakontrakten strengere enn kilden, og spesifisert fasittesten og nettverksformuleringen uklart. Alt er rettet etter B-17–B-22. Funn fra Codex og korrigeringer fra Mads føres her.
+
+## S1 – Spørsmålsbank, database og import (påbegynt 13.12.2026)
+
+### Implementeringsvalg fra Claude Code innenfor godkjent arkitektur
+
+Valgene under endrer ikke datakontrakten, K01–K10 eller arkitekturen. De presiserer det kontrakten ikke sier noe om. Mads avgjorde S1-04 til S1-06 13.12.2026.
+
+| ID | Valg | Begrunnelse | Status |
+| --- | --- | --- | --- |
+| S1-01 | Express 5.3.0 og Prettier 3.10.2 låses med eksakte versjoner i `package.json` og `package-lock.json`. Ingen andre avhengigheter. | AD-1 og stack-tabellen i arkitekturen. Eksakte versjoner gir lik installasjon for sensor med `npm ci`. | Innenfor AD-1 |
+| S1-02 | `npm start` stopper med en tydelig melding og feilkode hvis `data/questions.json` mangler eller er ugyldig. Den starter ikke med tom bank. | En app uten spørsmål kan ikke oppfylle K02–K08, og AD-10 forbyr at `npm start` faller tilbake på testdata. | Innenfor AD-2 og AD-10 |
+| S1-03 | Datatesten mot `data/questions.json` (`tests/data.test.js`) ble hoppet over med synlig begrunnelse så lenge filen manglet. Etter at banken ble lagt inn (`84716c0`), kjører testen alltid og feiler hvis filen mangler (`b6205db`). | `npm test` skulle bestå under utviklingen med fixture (B-05), samtidig som kravet i FR-2 og K02 sto i koden. Nå kan en slettet bank ikke skjules bak en hoppet test. | Innenfor B-05 og FR-2 |
+| S1-04 | Tekstfeltene trimmes før lagring. `id` må også være en ikke-tom streng. | FR-1 krever ikke-tomme felt «etter trimming». Uten trimming ville «Geografi» og «Geografi » bli to kategorier. | **Godkjent av Mads** 13.12.2026 |
+| S1-05 | Ved duplikatkontroll fjernes både tegnsetting og symboler (Unicode-klassene P og S, for eksempel `?`, `«»` og `+`). | FR-1 sier «fjernet tegnsetting» uten å definere den. Strengere normalisering fanger flere duplikater. Faglig kontroll av nærduplikater skjer uansett i P1. | **Godkjent av Mads med justering** 13.12.2026: meningsbærende symboler skal bevares, for eksempel `+` i C++. Normaliseringen skal være konservativ. Se gjennomføringen under. |
+| S1-06 | En tom array avvises. | En tom bank kan aldri gi en quiz. Kontrakten sier ikke noe om dette. | **Godkjent av Mads** 13.12.2026 |
+| S1-07 | Prettier kjøres bare på `src/`, `tests/` og `public/`. | Godkjente BMAD-dokumenter og `data/questions.json` skal ikke endres av formatering (banken skal ligge ordrett). | Innenfor CLAUDE.md |
+| S1-08 | Oppstartstesten kjører `node src/server.js` som egen prosess med `PORT=0`, slik `npm start` gjør. | Tester hele oppstarten, inkludert loggen med dekningsmatrisen og feilkode ved ugyldig bank, uten ekstra testbibliotek (B-13). | Innenfor B-13 |
+
+### S1-05 etter Mads' justering: konservativ normalisering
+
+Normaliseringen av spørsmålsteksten før duplikatkontrollen (FR-1) gjør dette:
+
+1. Små bokstaver.
+2. Fjerner bare setningstegnsetting: `. , ; : ! ? ¡ ¿ …`, anførselstegn (`" ' « » “ ” „ ‘ ’`) og parenteser (`( ) [ ] { }`).
+3. Et slikt tegn fjernes ikke hvis det står mellom to bokstaver eller sifre. Da er det en del av ordet eller tallet, som i `3.5`, `U.S.A` og `Don't`.
+4. Slår sammen mellomrom og trimmer.
+
+Alle andre tegn bevares, blant annet `+`, `#`, `-`, `/`, `%`, `&`, `*`, `=` og valutategn. Dermed er «Hvem laget C++?», «Hvem laget C#?» og «Hvem laget C?» tre ulike spørsmål, og det samme gjelder «2+2» og «22» og «3.5» og «35». Tegnsetting rundt ord, som i «Hva heter hovedstaden (i Norge)?», gir fortsatt treff mot samme spørsmål uten tegnsetting.
+
+Konsekvens: Den automatiske kontrollen fanger færre duplikater enn i Claude Codes opprinnelige forslag. Det er i tråd med Mads' krav om konservativ normalisering. En falsk avvisning ville dessuten stoppe hele importen. Faglig kontroll av nærduplikater skjer i P1 (FR-1, «Utenfor»). Testene står i `tests/validate.test.js` («konservativ normalisering (S1-05)»).
+
+### Retting fra Mads' arbeidsordre
+
+- `epics.md` viste til «AD-1 til AD-10». Arkitekturen har AD-1 til AD-11 etter B-21. Rettet.
+
+### Godkjent spørsmålsbank fra P1 (13.12.2026)
+
+| ID | Beslutning | Grunnlag |
+| --- | --- | --- |
+| S1-09 | Mads godkjente P1-banken og valgte filen «questions final.json» som `data/questions.json`. | Notion hadde ingen godkjent JSON-blokk, og to ulike filer lå lokalt. Claude Code stoppet og meldte avviket i stedet for å velge selv (CLAUDE.md). |
+| S1-10 | Forutsetning fra Mads: forskjellene fra den eldre «questions.json» skulle bare være tre kildejusteringer og omformuleringen av Hellemyrsfolket, og ID-er, kategorier og vanskelighetsgrader skulle være uendret. | Claude Code sammenlignet filene felt for felt per ID. Resultat: nøyaktig fire feltendringer, ellers identisk (se `docs/testresultater.md`). Kontrollen besto, og filen ble lagt inn byte for byte (`84716c0`). |
+
+### K01-korrigering (13.12.2026)
+
+| ID | Beslutning | Grunnlag |
+| --- | --- | --- |
+| S1-11 | Mads godkjente de ti nødvendige korrigeringene (GEO-01, HIS-01, HIS-02, MUS-01, MUS-02, SPO-01, SPO-02, LIT-01, LIT-02, LIT-03) og den valgfrie presiseringen HIS-03. ID-er, fasiter, kategorier og vanskelighetsgrader beholdes, og ingen andre innholdsendringer gjøres. | Samlet K01-sluttrapport fra P1 ([p1-kontroll/00-samlet-sluttrapport.md](p1-kontroll/00-samlet-sluttrapport.md)). Gjennomført i `da4c957`. |
+| S1-12 | Lenken til det private Google-regnearket med originalbanken er sladdet i de arkiverte rapportene. Fane- og radreferansene er beholdt. | Valg av Claude Code etter regelen i CLAUDE.md om sensitiv informasjon. Regnearket er Mads' private dokument. **Til bekreftelse hos Mads.** Lenken kan settes inn igjen hvis han ønsker det. |
+
+### Korrigerte KI-forslag i S1
+
+- **S1-05 (13.12.2026):** Claude Code foreslo å fjerne både tegnsetting og symboler ved duplikatkontroll. Mads godkjente med justering: meningsbærende symboler som `+` i C++ skal bevares, og normaliseringen skal være konservativ. Rettet i S1.
+- **Codex-kontroll av `5562b03` (13.12.2026):** Codex fant at Claude Codes `coverage` mistet gyldige kategorinavn som `__proto__` (issue #6), og at serveren kastet `TypeError` når porten ikke kunne åpnes. Mads ba om retting. Begge er rettet med regresjonstester (`837a727`, `fda72d5`). K01, faglig del, er fortsatt åpent kontrollpunkt for Mads.
