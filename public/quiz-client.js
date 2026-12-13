@@ -56,3 +56,44 @@ export function savePosition(storage, code, position) {
     // Uten lagring starter en ny innlasting på spørsmål 1. Quizen virker likevel.
   }
 }
+
+// ---- Issue #10: utdaterte asynkrone svar ----
+
+// Hver navigasjon får et nytt nummer. En operasjon som startet ved en tidligere
+// navigasjon, ser at den ikke lenger er gjeldende og må la visning, adresse og
+// fremdrift være i fred.
+export function createNavigation() {
+  let current = 0;
+  return {
+    begin() {
+      const id = (current += 1);
+      return () => id === current;
+    },
+  };
+}
+
+// Oppslag og fremdrift for spørsmålsvisningen. Gir null hvis navigasjonen er utdatert
+// etter at oppslaget kom, uten at fremdriften er lagret. Ellers { quiz, position } eller
+// { error } hvis oppslaget feilet.
+export async function resolveQuestion({
+  isCurrent,
+  fetchQuiz,
+  storage,
+  code,
+  requested,
+}) {
+  let quiz;
+  try {
+    quiz = await fetchQuiz(code);
+  } catch (error) {
+    return isCurrent() ? { error } : null;
+  }
+  if (!isCurrent()) return null;
+  const total = quiz.questions.length || TOTAL_QUESTIONS;
+  const position =
+    requested === undefined
+      ? loadPosition(storage, code, total)
+      : clampPosition(requested, total);
+  savePosition(storage, code, position);
+  return { quiz, position, total };
+}

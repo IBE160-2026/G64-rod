@@ -7,11 +7,10 @@
 import {
   clampPosition,
   codeError,
+  createNavigation,
   createQuiz,
-  loadPosition,
   normalizeCode,
-  savePosition,
-  TOTAL_QUESTIONS,
+  resolveQuestion,
 } from "./quiz-client.js";
 
 const app = document.getElementById("app");
@@ -58,7 +57,7 @@ async function api(path, options) {
 
 // Visning 1: Forside med kodefelt (K06, S2-08). Koden valideres her før oppslag, og
 // serveren validerer på nytt. Etter en feil får feltet fokus og teksten markeres.
-function showHome(notice = "") {
+function showHome(notice = "", isCurrent = () => true) {
   document.title = "PubQuiz";
   const input = el("input", {
     id: "code-input",
@@ -98,9 +97,9 @@ function showHome(notice = "") {
     status.textContent = "Henter …";
     try {
       await getQuiz(code);
-      location.hash = `#/quiz/${code}`;
+      if (isCurrent()) location.hash = `#/quiz/${code}`;
     } catch (error) {
-      fail(error.message);
+      if (isCurrent()) fail(error.message);
     } finally {
       busy = false;
     }
@@ -140,21 +139,20 @@ async function getQuiz(code) {
 // Minimal spørsmålsvisning (K05). Viser bare spørsmålet. Svar, fasit, piltaster og
 // endelig stil kommer i S4. Posisjonen lagres per kode i sessionStorage, som er
 // separat per fane, så én deltaker flytter ikke en annen.
-async function showQuestion(code, requested) {
+async function showQuestion(code, requested, isCurrent) {
   document.title = `Quiz ${code} – PubQuiz`;
   render(el("h1", { text: "PubQuiz" }), el("p", { text: "Henter …" }));
-  let quiz;
-  try {
-    quiz = await getQuiz(code);
-  } catch (error) {
-    return showHome(error.message);
-  }
-  const total = quiz.questions.length || TOTAL_QUESTIONS;
-  const position =
-    requested === undefined
-      ? loadPosition(sessionStorage, code, total)
-      : clampPosition(requested, total);
-  savePosition(sessionStorage, code, position);
+  // Et utdatert svar gir null og endrer hverken visning, adresse eller fremdrift.
+  const result = await resolveQuestion({
+    isCurrent,
+    fetchQuiz: getQuiz,
+    storage: sessionStorage,
+    code,
+    requested,
+  });
+  if (result === null) return;
+  if (result.error) return showHome(result.error.message, isCurrent);
+  const { quiz, position, total } = result;
   if (String(position) !== requested) {
     history.replaceState(null, "", `#/quiz/${code}/${position}`);
   }
@@ -187,16 +185,17 @@ async function showQuestion(code, requested) {
 }
 
 // Visning 2: Oppsett (K03, K02).
-async function showSetup() {
+async function showSetup(isCurrent) {
   document.title = "Lag quiz – PubQuiz";
   render(header("Lag quiz"), el("p", { text: "Henter …" }));
   let data;
   try {
     data = await api("/api/options");
   } catch (error) {
-    render(header("Lag quiz"), alertBox(error.message));
+    if (isCurrent()) render(header("Lag quiz"), alertBox(error.message));
     return;
   }
+  if (!isCurrent()) return;
   const usable = data.difficulties.filter((d) => d.usable);
   if (usable.length === 0) {
     render(
@@ -319,7 +318,7 @@ async function showSetup() {
     message.textContent = "";
     status.textContent = "Henter …";
     try {
-      created = await createQuiz(
+      const result = await createQuiz(
         (payload) =>
           api("/api/quizzes", {
             method: "POST",
@@ -329,10 +328,15 @@ async function showSetup() {
         body,
         data.difficulties,
       );
-      location.hash = `#/kode/${created.code}`;
+      if (isCurrent()) {
+        created = result;
+        location.hash = `#/kode/${result.code}`;
+      }
     } catch (error) {
-      status.textContent = "";
-      message.textContent = error.message;
+      if (isCurrent()) {
+        status.textContent = "";
+        message.textContent = error.message;
+      }
     } finally {
       busy = false;
     }
@@ -407,18 +411,21 @@ function alertBox(text) {
   return el("p", { class: "error", role: "alert", text });
 }
 
+const navigation = createNavigation();
+
 function route() {
+  const isCurrent = navigation.begin();
   const hash = location.hash || "#/";
   const codeMatch = hash.match(/^#\/kode\/([^/]+)$/);
   const quizMatch = hash.match(/^#\/quiz\/([^/]+)(?:\/(\d+))?$/);
-  if (hash === "#/lag") return showSetup();
+  if (hash === "#/lag") return showSetup(isCurrent);
   if (quizMatch && CODE_PATTERN.test(quizMatch[1])) {
-    return showQuestion(quizMatch[1], quizMatch[2]);
+    return showQuestion(quizMatch[1], quizMatch[2], isCurrent);
   }
   if (codeMatch && CODE_PATTERN.test(codeMatch[1])) {
     return showCode(codeMatch[1]);
   }
-  return showHome();
+  return showHome("", isCurrent);
 }
 
 window.addEventListener("hashchange", route);

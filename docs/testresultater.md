@@ -279,3 +279,29 @@ Kommando: `npm test`. Resultat på `ca9fd94`:
 
 - **Visning 1 og spørsmålsvisningen i nettleser.** Miljøet til Claude Code har ingen nettleser, og ingen ny avhengighet er lagt til for å simulere DOM. Må kontrolleres manuelt av Mads eller Codex: fokus og markert tekst i kodefeltet etter feil, meldingene på skjermen, at gyldig kode etter en feil åpner quizen, tilbakeknappen, og **K05 manuell test**: to nettlesere (eller vanlig og privat fane), A til spørsmål 5, B står på spørsmål 1.
 - Fremdriften i `sessionStorage` er testet bare mot en simulert lagring (`fakeStorage`), ikke mot ekte `sessionStorage`.
+
+### Etter Codex' kontroll av `89f5876` (issue #10, 13.12.2026)
+
+**Avvik:** Et utdatert svar på `GET /api/quizzes/:code` kunne tegne skjermen og lagre fremdrift etter en nyere navigasjon (`#/quiz/ABC234/1` til `#/quiz/XYZ789/1`).
+
+**Retting:** `createNavigation` og `resolveQuestion` i `public/quiz-client.js`. `route()` i `public/app.js` gir hver visning en `isCurrent`-funksjon, som sjekkes etter hvert `await` (spørsmålsvisning, kodefelt på forsiden, `/api/options` og opprettelse i oppsettet).
+
+**Regresjonstest (`tests/navigasjon.test.js`, 6 tester):** To oppslag holdes tilbake. Det nyeste fullføres først og det gamle etterpå. Testen krever at bare det nyeste vises og lagres og at fremdriften for den gamle koden ikke er lagret. Samme krav gjelder utdatert feil og fremdrift for samme kode. Kontroll: med sjekken fjernet fra `resolveQuestion` feilet to av testene. Med sjekken består alle.
+
+**Dokumentasjon:** S3-05 i `docs/beslutninger.md` er presisert: ugyldig kodeformat i adressen gir forsiden uten melding, mens ukjent gyldig kode gir forsiden med melding.
+
+Kommando: `npm test`. Resultat:
+
+```text
+ℹ tests 168
+ℹ suites 27
+ℹ pass 168
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+`npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
+
+Ikke kjørt: rettingen er ikke prøvd i nettleser av Claude Code (ingen nettleser i miljøet). Testen kjører logikken uten DOM. Produkteiers lokale kontroll av `ca9fd94` (162 av 162 automatiske og 13 av 13 manuelle) gjelder koden før rettingen.
