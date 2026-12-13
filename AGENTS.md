@@ -45,4 +45,4 @@ Du er **Codex, controller**.
 
 ## Logg
 
-Følg sesjonslogg-reglene i `.claude/skills/sesjonslogg/SKILL.md` ved øktslutt, slik at bruken av Codex også dokumenteres i `.logs/`.
+Codex leverer sesjonslogg som tekst i kontrollrapporten (oppgave, plan, resultat, åpne punkter, SHA). Ikke kjør sesjonslogg-skill som automatisk committer; ikke endre versjonerte filer, committe eller pushe. Claude Code arkiverer ved behov autentisk logg med Codex som opphav, uten å endre konklusjonen, etter sensitivitetssjekk.

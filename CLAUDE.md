@@ -49,6 +49,8 @@ Ved slutten av hver story, før pull requesten overleveres:
 - **BMAD:** hvis implementeringen avviker fra godkjent PRD eller arkitektur, foreslå oppdatering av dokumentet i samme pull request. Avviket må godkjennes av Mads.
 - **Notion:** legg en kort rapport i 09 med branch, SHA, lenke til pull requesten og åpne punkter. Notion oppdateres alltid etter GitHub, aldri i stedet for.
 
+**Arkivering av Codex-logger:** Codex committer ikke og leverer sesjonsloggen som tekst i kontrollrapporten (se `AGENTS.md`). Ved behov arkiverer du loggen i `.logs/` eller `docs/ki-okter/` ordrett med Codex som opphav, uten å endre konklusjonen, og etter kontroll for hemmeligheter og sensitiv informasjon. Merk eventuell sladding.
+
 **Kontroll før commit:** Gå gjennom alle KI-logger og eksporterte økter for hemmeligheter (nøkler, tokens, passord) og sensitiv informasjon (personopplysninger, private forhold, jobbrelatert informasjon). Fjern eller sladd før commit, og merk sladdingen. Er du i tvil: spør Mads.
 
 ## Tekniske rammer
