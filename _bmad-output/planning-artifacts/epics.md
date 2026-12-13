@@ -22,7 +22,7 @@ FR-1 til FR-11 i [PRD-en](prds/prd-PubQuiz-2026-12-13/prd.md#4-funksjoner).
 
 ### Ikke-funksjonelle krav
 
-- NFR-1: Kjøres lokalt med Node 24, `npm ci` og `npm start`, uten nøkler, Docker eller nettverk (K09).
+- NFR-1: Kjøres lokalt med Node 24, `npm ci` og `npm start`, uten nøkler, Docker, internettavhengighet eller eksterne tjenester under kjøring. Sensor tester to nettleserøkter mot samme lokale instans. Flere fysiske enheter forutsetter lokal nettverkstilgang til maskinen (K09, issue #4, B-21).
 - NFR-2: Tilgjengelighet etter WCAG 2.1 AA for kontrast, tastatur, fokus og etiketter (K07).
 - NFR-3: Ingen hemmeligheter i repo eller historikk (K09).
 - NFR-4: Sporbarhet og autentisk dokumentasjon av KI-bruk (K10).
@@ -99,7 +99,8 @@ slik at jeg kan dele quizen med gjengen.
 - **Gitt** en ikke-valgbar kategori på valgt nivå **når** den sendes inn, **så** svarer serveren 400 (K03 og K02).
 - **Gitt** «Godt og blandet» **når** 200 quizer lages med en fixture som har mer enn fire valgbare kategorier, **så** har alle fire ulike valgbare kategorier, og minst to ulike kombinasjoner forekommer (K03, randomisering).
 - **Gitt** et gyldig valg **når** quizen lages, **så** har den 20 unike spørsmål, fem per kategori, alle på valgt nivå, og posisjonene 1–20 er lagret (K04).
-- **Gitt** en deterministisk tilfeldighetsgenerator **når** en quiz lages, **så** er de 20 spørsmålene stokket på tvers av kategoriene og ikke gruppert. Den lagrede rekkefølgen er lik den `buildQuiz` returnerte (K04, B-09).
+- **Gitt** en fast fixture med 20 kjente spørsmåls-ID-er (fem per kategori) og en deterministisk generator med kjent sekvens **når** `buildQuiz` stokker, **så** er resultatet nøyaktig lik en forhåndsberegnet forventet permutasjon for Fisher–Yates med den sekvensen. Testen kontrollerer algoritmen og forbyr ikke at en tilfeldig stokking kan bli gruppert (K04, B-09).
+- **Gitt** en quiz som er laget **når** den lagres, **så** er den lagrede rekkefølgen (posisjon 1–20) lik rekkefølgen `buildQuiz` returnerte (K04, B-09).
 - **Gitt** en lagret quiz **når** koden slås opp flere ganger, **så** er rekkefølgen den samme hver gang (K04, B-09; se også K05 i S3).
 - **Gitt** en hvilken som helst ny kode **når** den kontrolleres, **så** samsvarer den med `^[A-HJ-NP-Z2-9]{6}$` (K04).
 - **Gitt** en kodegenerator som først returnerer en kode som finnes fra før **når** en quiz lages, **så** får quizen en annen kode. Gitt at alle forsøk kolliderer, **så** feiler opprettelsen uten at noe lagres (K04).
@@ -138,7 +139,7 @@ slik at gjengen kan avgjøre svarene på en troverdig måte.
 - **Gitt** 360 px bredde **når** alle fem visningene åpnes med lange spørsmål og URL-er, **så** er det ingen vannrett rulling. Dette kontrolleres også i desktopbredde (K07, manuelt).
 - **Gitt** bare tastatur **når** hele flyten gjennomføres fra forside til fasit, **så** kan alt nås, og fokus er alltid synlig (K07, manuelt).
 - **Gitt** fargene i DESIGN.md **når** kontrasten måles, **så** oppfyller tekst og fokus WCAG 2.1 AA (K07).
-- **Gitt** en lagret quiz **når** fasiten vises, **så** har den 20 rader med spørsmål, svar og kilde i samme rekkefølge som i databasen. Testen sammenligner automatisk (K08).
+- **Gitt** en lagret quiz **når** fasiten hentes og vises, **så** har den 20 rader i lagret rekkefølge. En automatisk test sammenligner for hver posisjon 1–20 spørsmåls-ID, spørsmålstekst, svar og kilde med de lagrede dataene. Ett avvik i ett felt gjør at testen feiler (K08, issue #3, B-22). Faglig korrekthet kontrolleres under K01.
 - **Gitt** en ren klon **når** README følges, **så** kan hele brukerreisen UJ-1 til UJ-3 gjennomføres (K09, sluttkontroll).
 
 ## Rekkefølge og parallellitet

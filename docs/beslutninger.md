@@ -37,8 +37,28 @@ Mads godkjente B-07, B-08 og B-10–B-15 som foreslått. B-09 ble endret, og B-1
 | --- | --- | --- |
 | B-16 | S2 starter først når S1 er godkjent med den faktiske spørsmålsbanken. S1 kan utvikles med fixture mens P1 pågår. | Mads' avgjørelse av det åpne spørsmålet fra P2. |
 
+### Vedtak fra Mads etter Codex-kontrollen av `c180910` (13.12.2026)
+
+Codex' kontrollrapport står som kommentar på PR #2. Vesentlige funn er registrert som issue #3 og #4. Mads godkjente funnene og avgjorde punktene nedenfor. K01–K10 og produktomfanget er ikke endret.
+
+| ID | Beslutning | Utløst av | Berørte dokumenter |
+| --- | --- | --- | --- |
+| B-17 | «Godt og blandet» velger fire tilfeldige valgbare kategorier. Brukeren kan ikke låse enkeltkategorier. | Codex: PRD §9 hevdet godkjenning som ikke var dokumentert. | PRD §9 |
+| B-18 | JSON har seks obligatoriske felt. Ekstra felt avviser ikke filen, men ignoreres ved import. | Codex: «nøyaktig seks felt» var strengere enn kilden. | Datakontrakt, PRD FR-1, arkitektur AD-2 |
+| B-19 | Opprettelse på under ett minutt er en designambisjon, ikke et bindende krav. | Codex: ny konkret ambisjon utover K01–K10. | Brief, PRD §1 og §9 |
+| B-20 | Deling av nettadresse er ikke obligatorisk funksjonalitet. Quizen deles med tilgangskoden. | Codex: UX-en lovet deling av lenke. | EXPERIENCE.md |
+| B-21 | Appen har ingen internettavhengighet under kjøring. Sensor tester to nettleserøkter mot samme lokale instans. Flere fysiske enheter forutsetter lokal nettverkstilgang. | Issue #4 | Brief, PRD §1 og FR-10, arkitektur AD-1 og ny AD-11, `epics.md` NFR-1 |
+| B-22 | Fasittesten sammenligner automatisk ID, spørsmål, svar, kilde og rekkefølge for alle 20 spørsmål mot lagret quiz. | Issue #3 | PRD FR-9, `epics.md` S4 |
+
+I tillegg er disse rettet etter Codex-funn, uten nytt vedtak:
+
+- S2-testen for stokking bruker nå en fast fixture, en deterministisk generator og en forhåndsberegnet forventet permutasjon. Den forbyr ikke lenger lovlige utfall som tilfeldigvis er gruppert (`epics.md`, B-09).
+- PRD §9 viste feilaktig til B-14 for normalisering av koden. Normaliseringen er nå merket som implementeringsvalg i AD-7.
+- PR-beskrivelsen er oppdatert med gjeldende beslutningsstatus.
+
 Berørte dokumenter er oppdatert i PR #2: PRD (FR-5, FR-10, §8 og §9), arkitektur (AD-3 og AD-4), `epics.md` (S1, S2 og rekkefølgen) og brief (merknaden om B-08).
 
 ## Avviste eller korrigerte KI-forslag
 
-- **B-09 (13.12.2026):** Claude Code foreslo å gruppere quizen per kategori. Mads valgte i stedet å stokke alle 20 spørsmålene etter trekningen og lagre den rekkefølgen. Funn fra Codex og korrigeringer fra Mads føres her.
+- **B-09 (13.12.2026):** Claude Code foreslo å gruppere quizen per kategori. Mads valgte i stedet å stokke alle 20 spørsmålene etter trekningen og lagre den rekkefølgen.
+- **Codex-kontroll av `c180910` (13.12.2026):** Codex fant at Claude Code hadde markert en antakelse som godkjent (PRD §9), viste til feil beslutning (B-14), skrevet en stokketest som kunne feile på lovlige utfall, lagt inn ambisjoner som så ut som krav («under ett minutt», deling av lenke), formulert datakontrakten strengere enn kilden, og spesifisert fasittesten og nettverksformuleringen uklart. Alt er rettet etter B-17–B-22. Funn fra Codex og korrigeringer fra Mads føres her.

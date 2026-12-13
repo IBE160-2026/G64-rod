@@ -42,6 +42,24 @@ Prompt 3 (Mads' avgjørelser etter at PR #2 ble opprettet):
 >
 > Registrer kort status i Notion 09 og 04. Rapporter endelig SHA og stopp for Codex-kontroll. Ikke start S1 ennå.
 
+Prompt 4 (etter Codex-kontrollen av `c180910`):
+
+> Rett funnene fra Codex i eksisterende PR #2.
+>
+> - Issue #3: Godkjent. Presiser automatisk sammenligning av ID, spørsmål, svar, kilde og rekkefølge for alle 20 spørsmål.
+> - Issue #4: Godkjent. Appen skal fungere uten internettavhengighet under kjøring. Sensor tester to nettleserøkter mot samme lokale instans. Flere fysiske enheter forutsetter lokal nettverkstilgang.
+> - Godt og blandet velger fire tilfeldige kategorier uten låsing av enkeltkategorier.
+> - JSON har seks obligatoriske felt. Eventuelle ekstra felt kan ignoreres.
+> - Opprettelse på under ett minutt er en designambisjon, ikke et bindende krav.
+> - Deling av nettadresse er ikke obligatorisk funksjonalitet.
+> - Korriger testen av stokking med deterministisk generator og forventet permutasjon.
+> - Rett beslutningsreferanser, antakelser og utdatert PR-beskrivelse.
+> - Bevar dokumentert begrensning om manglende fullstendig KI-eksport.
+>
+> Oppdater berørte dokumenter og beslutningsloggen. Ikke utvid produktomfanget eller endre K01–K10.
+>
+> Push korrigeringene til eksisterende PR #2 og rapporter ny SHA. Stopp for etterkontroll. Ikke start S1.
+
 ## Hva Claude Code gjorde
 
 Oppsummeringen er skrevet av Claude Code. Den er ikke en eksport av økten.
@@ -57,6 +75,8 @@ Oppsummeringen er skrevet av Claude Code. Den er ikke en eksport av økten.
 
 9. Etter prompt 3: oppdaterte `docs/beslutninger.md` (status for B-07–B-15, ny B-16, B-09 som korrigert KI-forslag), PRD, arkitektur, `epics.md` og brief, med `.memlog.md`-oppføringer. README-kravet i B-12 er lagt inn som akseptansekrav i S1, fordi README for appen skrives i S1. Skrev kort status i Notion 09 og 04.
 
+10. Etter prompt 4: leste Codex' kontrollrapport (kommentar på PR #2) og issue #3 og #4. Rettet PRD, arkitektur (ny AD-11), `epics.md`, UX, brief og datakontrakt etter B-17–B-22. Førte vedtakene og de korrigerte KI-feilene i `docs/beslutninger.md` og oppdaterte PR-beskrivelsen. K01–K10 og produktomfanget er ikke endret.
+
 ## Avvik fra BMAD-flyten
 
 - Skillene er laget for dialog. Arbeidsordren ba om selvstendig gjennomføring, så de ble kjørt headless. Spørsmål som ellers ville gått til Mads, er ført som `[ANTAKELSE]` i PRD-en og som forslag B-07–B-15 i `docs/beslutninger.md`.
@@ -66,4 +86,4 @@ Oppsummeringen er skrevet av Claude Code. Den er ikke en eksport av økten.
 
 - Ingen appkode, ingen tester og ingen `package.json`. Det kommer i S1 etter godkjenning.
 - Claude Code har ikke produsert eller hentet spørsmål. Det er P1.
-- Full eksport av Claude Code-økten er ikke lagt ved. Mads kan eksportere den med `/export` og legge den i denne mappen.
+- Full eksport av Claude Code-økten er ikke lagt ved. Mads kan eksportere den med `/export` og legge den i denne mappen. Inntil da kan ordlyden i promptene over ikke bekreftes uavhengig mot en originalkilde, slik Codex påpekte (K10).

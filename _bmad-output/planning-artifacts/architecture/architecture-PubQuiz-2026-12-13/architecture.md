@@ -45,13 +45,13 @@ flowchart TD
 
 - **Gjelder:** alle
 - **Hindrer:** ekstra rammeverk, byggesteg og tjenester som sensor ikke kan kjøre
-- **Regel:** Node 24, Express 5, `node:sqlite`, vanlig HTML/CSS/JS, `node:test` og Prettier som devDependency. Ingen andre runtime-avhengigheter uten begrunnelse i `docs/beslutninger.md` og godkjenning av Mads. Ingen CDN, eksterne fonter eller nettverkskall ut.
+- **Regel:** Node 24, Express 5, `node:sqlite`, vanlig HTML/CSS/JS, `node:test` og Prettier som devDependency. Ingen andre runtime-avhengigheter uten begrunnelse i `docs/beslutninger.md` og godkjenning av Mads. Ingen CDN, eksterne fonter eller andre internettavhengigheter under kjøring (B-21).
 
 ### AD-2 — Datakontrakten er eneste kilde til spørsmål
 
 - **Gjelder:** FR-1, FR-2, FR-3
 - **Hindrer:** at kategorier eller spørsmål hardkodes, eller at delvis gyldige data importeres
-- **Regel:** Spørsmål kommer bare fra JSON-filen som følger [datakontrakten](../../../../docs/datakontrakt.md). `validate.js` validerer hele filen og returnerer alle feil. Importen skriver ingenting hvis det finnes én feil. Kategorier opprettes fra de unike `category`-verdiene i filen.
+- **Regel:** Spørsmål kommer bare fra JSON-filen som følger [datakontrakten](../../../../docs/datakontrakt.md). `validate.js` validerer hele filen og returnerer alle feil. Importen skriver ingenting hvis det finnes én feil. Kategorier opprettes fra de unike `category`-verdiene i filen. Ekstra felt utover de seks obligatoriske ignoreres og lagres ikke (B-18).
 
 ### AD-3 — Import bare ved tom bank, og quizer bevares
 
@@ -92,6 +92,12 @@ flowchart TD
 
 - **Gjelder:** FR-10
 - **Regel:** Tre valgfrie miljøvariabler har standardverdier: `PORT` (3000), `PUBQUIZ_DB` (`var/pubquiz.db`) og `PUBQUIZ_QUESTIONS` (`data/questions.json`). Stiene er relative til prosjektroten. Tester setter egne verdier for egen database og fixture. `.env.example` dokumenterer variablene uten hemmeligheter.
+
+### AD-11 — Lokal instans, ingen internettavhengighet
+
+- **Gjelder:** FR-6, FR-10
+- **Hindrer:** at «lokal kjøring» tolkes som forbud mot lokal tilkobling, eller at appen får skjulte avhengigheter til internett
+- **Regel:** Appen kjører som én lokal instans og gjør ingen kall til internett eller eksterne tjenester. Klienter kobler seg til instansen over HTTP. Sensor tester med to nettleserøkter mot `http://localhost:<PORT>` på samme maskin. Andre fysiske enheter kan bare bruke appen hvis de har lokal nettverkstilgang til maskinen. Det dokumenteres som forutsetning i README, uten egen konfigurasjon og uten publisering (B-21).
 
 ### AD-10 — Testdata holdes adskilt
 
@@ -203,7 +209,7 @@ _bmad-output/                    # BMAD-planlegging (brief, PRD, UX, arkitektur,
 | FR-6 (K05) | `database.js`, `public/app.js` | AD-3, AD-8 |
 | FR-7 (K06) | `server.js`, `public/app.js` | AD-5, AD-7 |
 | FR-8, FR-9 (K07, K08) | `public/` | UX-spinen, AD-8 |
-| FR-10 (K09) | `package.json`, README, `.gitignore` | AD-1, AD-9 |
+| FR-10 (K09) | `package.json`, README, `.gitignore` | AD-1, AD-9, AD-11 |
 
 ## Utsatt
 

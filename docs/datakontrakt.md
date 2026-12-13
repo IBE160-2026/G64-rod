@@ -5,7 +5,7 @@ Mads godkjente og låste denne kontrakten 13.12.2026. Den er hentet ordrett fra 
 ## Fil og format
 
 - Én UTF-8-kodet JSON-fil, `data/questions.json`, med en array på toppnivå.
-- Hvert spørsmål er et objekt med nøyaktig disse seks feltene. Alle er obligatoriske.
+- Hvert spørsmål er et objekt med de seks feltene nedenfor. Alle er obligatoriske. Ekstra felt avviser ikke filen, men de ignoreres ved import og lagres ikke (presisert av Mads etter Codex-kontrollen, B-18).
 
 ```json
 [

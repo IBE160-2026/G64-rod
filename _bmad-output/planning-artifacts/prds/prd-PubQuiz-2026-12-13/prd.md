@@ -20,7 +20,7 @@ Relaterte dokumenter: [UX](../../ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md)
 
 ## 1. Visjon for v2
 
-En vennegjeng skal kunne lage en egen quiz med kontrollerte spørsmål på under ett minutt, dele den med en kode og spille den på hver sin telefon. Etterpå skal fasit med kilde avgjøre diskusjonen. Appen kjører lokalt og krever verken konto, nøkler eller nettjenester.
+En vennegjeng skal raskt kunne lage en egen quiz med kontrollerte spørsmål, dele den med en kode og spille den på hver sin skjerm. Under ett minutt er en designambisjon, ikke et bindende krav (B-19). Etterpå skal fasit med kilde avgjøre diskusjonen. Appen kjører lokalt og krever verken konto, nøkler, internett eller eksterne tjenester. Deltakerne kobler seg til den samme lokale instansen (se FR-10).
 
 ## 2. Målbruker
 
@@ -68,7 +68,8 @@ Quizmastere som vil styre en felles skjerm, arrangører av store quizkvelder og 
 Systemet avviser en spørsmålsbank som bryter datakontrakten. Ingen spørsmål importeres da.
 
 **Konsekvenser (testbare):**
-- Mangler et av de seks feltene, eller har det feil type, avvises filen. Feilmeldingen viser spørsmålets `id` eller indeks og feltnavnet.
+- Mangler et av de seks obligatoriske feltene, eller har det feil type, avvises filen. Feilmeldingen viser spørsmålets `id` eller indeks og feltnavnet.
+- Ekstra felt utover de seks avviser ikke filen. De ignoreres ved import og lagres ikke (B-18).
 - `category`, `question`, `answer` og `source_url` må være ikke-tomme strenger etter trimming.
 - `difficulty` må være heltallet 1, 2 eller 3.
 - `source_url` må kunne tolkes som en URL med `http:` eller `https:`.
@@ -158,7 +159,8 @@ Mads avgjorde 13.12 (B-09) at alle 20 stokkes. Forslaget om å gruppere per kate
 
 **Konsekvenser (testbare):**
 - Fasiten viser 20 rader med spørsmål, svar og kilde som lenke, ordnet etter posisjon.
-- En automatisk test sammenligner fasiten med den lagrede quizen (ID-er og rekkefølge).
+- En automatisk test sammenligner fasiten med den lagrede quizen for alle 20 posisjoner: spørsmåls-ID, spørsmålstekst, svar, kilde og rekkefølge skal være identiske med de lagrede dataene. Det er ikke nok å sjekke at feltene finnes (issue #3, B-22).
+- Faglig korrekthet i svar og kilde kontrolleres under K01, ikke her.
 - Kildelenker åpnes i ny fane med `rel="noopener"`.
 
 ### 4.5 Leveranse (gjennomgående)
@@ -167,7 +169,8 @@ Mads avgjorde 13.12 (B-09) at alle 20 stokkes. Forslaget om å gruppere per kate
 
 - README beskriver Node 24, `npm ci`, `npm start`, lokal URL og `npm test`. Ingen `.env` er nødvendig.
 - README sier at ny import av spørsmålsbanken krever at den lokale databasefilen slettes, og at det også sletter alle tidligere opprettede quizer og koder (B-12).
-- Appen kjører i én prosess på én port, uten byggesteg, Docker, nøkler eller nettverkskall ut.
+- Appen kjører i én prosess på én port, uten byggesteg, Docker eller nøkler. Den har ingen internettavhengighet og gjør ingen kall til eksterne tjenester under kjøring (issue #4, B-21).
+- Sensor tester K05 med to nettleserøkter mot samme lokale instans på samme maskin. Flere fysiske enheter forutsetter at de har lokal nettverkstilgang til maskinen som kjører appen. Dette er en forutsetning og ikke et testkrav, og appen publiseres ikke.
 - Repo og Git-historikk inneholder ingen hemmeligheter. Databasefil, `node_modules` og `.env` er ignorert.
 
 #### FR-11: Sporbarhet (K10)
@@ -210,6 +213,7 @@ Avklart 13.12: rekkefølgen stokkes (B-09). Ny import skjer ved å slette databa
 Mads tok stilling til antakelsene 13.12.2026. Se `docs/beslutninger.md`.
 
 - FR-5: alle 20 stokkes etter trekningen, og rekkefølgen lagres (B-09, **endret** av Mads fra forslaget om gruppering).
-- §3 og FR-4: «Godt og blandet» trekker fire tilfeldige valgbare kategorier, og brukeren kan ikke låse enkeltkategorier (godkjent som en del av P2).
+- §3 og FR-4: «Godt og blandet» trekker fire tilfeldige valgbare kategorier, og brukeren kan ikke låse enkeltkategorier (vedtatt av Mads etter Codex-kontrollen, B-17).
 - FR-6: fremdriften lagres i nettleserens `sessionStorage` og ikke på serveren (B-10, godkjent).
-- FR-7: koden normaliseres til store bokstaver uten mellomrom (B-14, godkjent).
+- §1 og brief: under ett minutt er en designambisjon, ikke et krav (B-19).
+- FR-7: koden normaliseres til store bokstaver uten mellomrom rundt. Dette er et implementeringsvalg i AD-7 og ikke et eget vedtak. B-14 gjelder bare alfabet, generering og kollisjon.

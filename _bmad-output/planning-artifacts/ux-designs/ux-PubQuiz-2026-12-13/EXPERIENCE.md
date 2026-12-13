@@ -13,7 +13,7 @@ Status: utkast til godkjenning av Mads (P2). Visuelle valg står i [DESIGN.md](D
 
 ## Grunnlag
 
-Én nettside (`public/index.html`) med fem visninger. Ingen rammeverk og ingen byggesteg. Mobil er hovedflaten, og desktop bruker samme layout sentrert. Visningen styres av adressen (`#/`, `#/lag`, `#/kode/ABC234`, `#/quiz/ABC234/7`, `#/fasit/ABC234`), slik at tilbakeknappen i nettleseren og deling av lenke fungerer.
+Én nettside (`public/index.html`) med fem visninger. Ingen rammeverk og ingen byggesteg. Mobil er hovedflaten, og desktop bruker samme layout sentrert. Visningen styres av adressen (`#/`, `#/lag`, `#/kode/ABC234`, `#/quiz/ABC234/7`, `#/fasit/ABC234`), slik at tilbakeknappen i nettleseren fungerer. Quizen deles med tilgangskoden. Deling av nettadressen er ikke obligatorisk funksjonalitet og testes ikke (B-20).
 
 ## Informasjonsarkitektur
 
@@ -33,7 +33,7 @@ Skissene viser 360 px bredde. Desktop har samme innhold i en sentrert kolonne.
 1 FORSIDE                         2 OPPSETT
 ┌──────────────────────────┐      ┌──────────────────────────┐
 │ PubQuiz                  │      │ ‹ Tilbake    Lag quiz    │
-│ Lag en quiz på et minutt │      │                          │
+│ Lag quiz, del koden      │      │                          │
 │                          │      │ Nivå                     │
 │ [      Lag quiz       ]  │      │ (•) Lett ( ) Middels     │
 │                          │      │ ( ) Vanskelig            │

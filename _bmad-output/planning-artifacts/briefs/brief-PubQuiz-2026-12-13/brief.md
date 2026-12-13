@@ -12,7 +12,7 @@ Status: utkast til godkjenning av Mads (P2). Briefen erstatter [briefen fra 27.0
 
 ## Sammendrag
 
-PubQuiz v2 er en lokal, mobilvennlig quizapp. En liten vennegjeng kan lage sin egen quiz på under ett minutt. Brukeren velger ett nivå og fire kategorier, eller trykker på «Godt og blandet». Appen henter da 20 kontrollerte spørsmål fra en ferdig spørsmålsbank, fem per kategori. Quizen får en seks tegns tilgangskode. Alle som har koden, åpner den samme quizen på sin egen telefon og blar i sitt eget tempo. Etter siste spørsmål vises fasit med svar og kilde.
+PubQuiz v2 er en lokal, mobilvennlig quizapp. En liten vennegjeng kan raskt lage sin egen quiz. Målet er at det skal ta under ett minutt, men det er en designambisjon og ikke et bindende krav (B-19). Brukeren velger ett nivå og fire kategorier, eller trykker på «Godt og blandet». Appen henter da 20 kontrollerte spørsmål fra en ferdig spørsmålsbank, fem per kategori. Quizen får en seks tegns tilgangskode. Alle som har koden, åpner den samme quizen på sin egen telefon og blar i sitt eget tempo. Etter siste spørsmål vises fasit med svar og kilde.
 
 Dette er en versjon for emnet IBE160, ikke en kommersiell lansering. Den skal kjøres lokalt av sensor etter README, uten nøkler, kontoer eller betalte tjenester. Visjonen fra september med pubrunder, betaling og KI-genererte spørsmål ligger fast som retning, men hører ikke til denne versjonen.
 
@@ -83,7 +83,7 @@ Kriteriene er den godkjente K01–K10-listen fra 13.12.2026. De er gjengitt ordr
 - **Spørsmålsbanken produseres parallelt (P1).** ChatGPT leverer `questions.json` etter den låste datakontrakten, og Mads godkjenner datasettet. Appen må tåle at kategorinavn og antall først er kjent etter P1. Derfor hardkodes ingen kategorier.
 - **Dekning styrer valgene.** Har en kategori færre enn fem godkjente spørsmål på et nivå, kan den ikke velges på det nivået. Har et nivå færre enn fire valgbare kategorier, kan det ikke brukes. Appen lager aldri en ufullstendig quiz.
 - **Kort tid.** Intern frist er 14.12 og endelig push 15.12 kl. 12. Fire små stories med én PR hver holder risikoen nede.
-- **Deling krever samme appinstans.** Uten hosting kan koden bare deles mellom nettlesere som når den samme lokale serveren.
+- **Deling krever samme appinstans.** Uten hosting kan koden bare deles mellom nettlesere som når den samme lokale serveren. Appen bruker ikke internett eller eksterne tjenester mens den kjører. Sensor tester med to nettleserøkter mot samme lokale instans. Skal flere fysiske enheter spille sammen, må de ha lokal nettverkstilgang til maskinen som kjører appen (B-21).
 
 ## Visjon
 
