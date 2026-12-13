@@ -120,7 +120,8 @@ Korte, hele setninger på bokmål. Ingen utropstegn og ingen tekniske feilkoder 
 
 Mads godkjente 13.12.2026 at S2 leveres med to midlertidige avvik fra skissene. De lukkes slik:
 
-- Startvisningen (`#/`) har bare «Lag quiz». Kodefeltet og feiltilstandene i visning 1 kommer i **S3**.
+- ~~Startvisningen (`#/`) har bare «Lag quiz». Kodefeltet og feiltilstandene i visning 1 kommer i **S3**.~~ **Lukket i S3** (13.12.2026): `#/` er visning 1 med kodefelt og feiltilstander.
+- S3 leverer også en minimal spørsmålsvisning (spørsmål, «Forrige» og «Neste», ingen fasit) slik at K05 kan testes. S4 erstatter den med visning 4. Se S3-04 i `docs/beslutninger.md` (til godkjenning).
 - Visning 3 har «Til forsiden» i stedet for «Start quiz». Nivå og kategorier vises bare rett etter opprettelsen. «Start quiz» kommer i **S4**, når quizspilleren finnes. Visningen henter da nivå og kategorier med oppslaget fra **S3**, slik at de også vises etter ny innlasting.
 
 ## Kontroll i S4

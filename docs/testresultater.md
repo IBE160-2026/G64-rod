@@ -236,3 +236,46 @@ Kommando: `npm test`. Resultat på `772a20a`:
 ```
 
 `npm run format:check`: «All matched files use Prettier code style!». `/quiz-client.js` serveres med 200 og `text/javascript`.
+
+## S3 – Del og åpne quiz (K05, K06)
+
+Branch `s3-deling` fra `df12d36`. Miljø: Node 24.21.0, Linux (WSL2).
+
+### Automatiske tester
+
+Kommando: `npm test`. Resultat på `ca9fd94`:
+
+```text
+ℹ tests 162
+ℹ suites 26
+ℹ pass 162
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+147 eksisterende tester er uendret og består, og 15 nye ligger i `tests/deling.test.js`. `npm run format:check`: «All matched files use Prettier code style!».
+
+| Akseptansetest | Test | Resultat |
+| --- | --- | --- |
+| K05: to oppslag gir samme 20 ID-er i samme rekkefølge, lik lagret rekkefølge | `GET /api/quizzes/:code` – «to oppslag …» | Bestått |
+| K05: samme quiz etter omstart av serveren (ny databasetilkobling til samme fil) | «samme quiz etter omstart …» | Bestått |
+| K05: A på spørsmål 5, B uberørt (automatisk del: separat lager per fane, separat per kode) | «ny fane starter på spørsmål 1 …», «separat per kode» | Bestått |
+| K06: tom kode, `ABC`, `ABC12O`, ukjent gyldig kode gir riktig melding | «feil kode gir riktig melding …» | Bestått |
+| K06: gyldig kode etter en feil åpner quizen | «en feil stopper ikke neste oppslag …» | Bestått |
+| FR-7: ` abc234 ` behandles som `ABC234` | «koden normaliseres …», klient- og servernormalisering er like | Bestått |
+
+### Manuelle kontroller (Claude Code, 13.12.2026)
+
+| Kontroll | Resultat |
+| --- | --- |
+| `npm start` med den godkjente banken, `POST /api/quizzes` `{"difficulty":2,"mixed":true}`, deretter `GET` med koden. Serveren stoppes og startes på nytt mot samme databasefil, og `GET` gjentas med koden skrevet som `" rxcajl "`. | Kode `RXCAJL`. 20 ID-er i identisk rekkefølge før og etter omstart (`cmp` uten avvik). |
+| `GET` med `%20`, `ABC`, `ABC12O`, `ZZZZZ2` mot kjørende server | 400 `EMPTY_CODE`, 400 `INVALID_CODE`, 400 `INVALID_CODE`, 404 `UNKNOWN_CODE`, alle med meldingen fra EXPERIENCE.md |
+| `/` og `/quiz-client.js` | 200, `text/javascript` |
+| `node --check public/app.js` | OK |
+
+### Ikke kjørt
+
+- **Visning 1 og spørsmålsvisningen i nettleser.** Miljøet til Claude Code har ingen nettleser, og ingen ny avhengighet er lagt til for å simulere DOM. Må kontrolleres manuelt av Mads eller Codex: fokus og markert tekst i kodefeltet etter feil, meldingene på skjermen, at gyldig kode etter en feil åpner quizen, tilbakeknappen, og **K05 manuell test**: to nettlesere (eller vanlig og privat fane), A til spørsmål 5, B står på spørsmål 1.
+- Fremdriften i `sessionStorage` er testet bare mot en simulert lagring (`fakeStorage`), ikke mot ekte `sessionStorage`.

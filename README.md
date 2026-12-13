@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon, PubQuiz v2, og dokumentasjon av utviklin
 
 En lokal quizapp der en vennegjeng lager en quiz med 20 kontrollerte spørsmål, deler den med en kode og ser fasit med kilder. Appen kjører lokalt og krever verken konto, nøkler, Docker, internett eller eksterne tjenester.
 
-Status: S1 (spørsmålsbank, database og import) er godkjent. Den godkjente spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier på tre nivåer. S2 (opprett quiz) er til kontroll: velg nivå og fire kategorier, eller «Godt og blandet», på <http://localhost:3000/#/lag> og få en tilgangskode på seks tegn. Åpning med kode, spill og fasit kommer i S3 og S4.
+Status: S1 (spørsmålsbank, database og import) er godkjent. Den godkjente spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier på tre nivåer. S2 (opprett quiz) er godkjent: velg nivå og fire kategorier, eller «Godt og blandet», på <http://localhost:3000/#/lag> og få en tilgangskode på seks tegn. S3 (åpne quiz med koden på forsiden) er til kontroll. Quizspiller og fasit kommer i S4.
 
 ### Krav
 
