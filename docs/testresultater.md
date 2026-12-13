@@ -497,4 +497,3 @@ Utgangspunkt `d60e45b`, 260/260. Node v24.21.0, ingen filtrering.
 Ingen produktkode, design eller funksjon er endret. Fem skjermbilder av den kjørende appen er lagret i `docs/skjermbilder/` og vist i README (relative filbaner). Fire er tatt av Claude Code med Edge (headless) mot appen på port 3000 (en `npm start` som produkteier allerede kjørte på denne arbeidskopien, med den godkjente banken, 120 spørsmål). Spilleren er produkteiers eget skjermbilde, lagt inn uendret. Detaljer i `docs/skjermbilder/README.md`. Quizen FGHFB9 ble laget i den lokale databasen `var/pubquiz.db`, som er git-ignorert.
 
 `npm run format:check`: OK. Observasjon (ikke endret, design låst): ikonene for Sport og Geografi ligner hverandre (begge sirkel med linjer).
-
