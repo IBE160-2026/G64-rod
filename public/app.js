@@ -249,7 +249,7 @@ async function showAnswers(code, isCurrent) {
     const source = sourceLink(row.source);
     return el(
       "li",
-      { class: "answer-row", value: row.number },
+      { class: "answer-row", value: row.number, "data-id": row.id },
       el("p", { class: "question", text: row.question }),
       el("p", { class: "answer", text: `Svar: ${row.answer}` }),
       el(

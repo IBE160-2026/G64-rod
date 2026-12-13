@@ -379,3 +379,37 @@ Før S4: 177 tester. Nye: 31 (`tests/spiller.test.js` 21, `tests/tilgjengelighet
 - **Nettleser.** Miljøet har ingen nettleser. Ikke kontrollert av Claude Code: 360 px og desktop uten vannrett rulling med lange spørsmål og URL-er i alle fem visninger (K07, manuelt), bare tastatur fra forside til fasit med synlig fokus (K07, manuelt), skjermleseroppleselse av `#announce`, 200 % forstørrelse, og utseendet (fremdriftslinje, fasitkort). Visningene er testet mot en simulert DOM, ikke ekte layout. Må kontrolleres av Mads eller Codex.
 - **README med skjermbilde (FR-10).** Ikke laget, fordi skjermbilde krever nettleser. Ikke del av denne arbeidsordren, og K09 kontrolleres i sluttkontrollen.
 - Kontrasten er beregnet fra fargekodene, ikke målt på rendret skjerm.
+
+### Etter Codex' kontroll av `313d80e` (issue #12, 13.12.2026)
+
+**Avvik:** Visningstesten for fasiten brukte `assert.match` uten sluttanker, så et feil vist svar («svar + FEIL») passerte. Databasetesten sammenlignet `answerRows`, ikke rendret tekst.
+
+**Retting (bare tester, pluss et skjult `data-id` på hver fasitrad):** Ny `tests/fasit.test.js` leser de 20 rendrerte radene ut av DOM-treet og sammenligner dem eksakt (`===`) med forventede verdier fra egen SQL mot SQLite (ikke `loadQuiz` eller `answerRows`), per posisjon: posisjon, ID, spørsmål, svar (`Svar: …`), kildelenke og synlig kildetekst. Den svake visningstesten i `tests/spiller.test.js` er fjernet. HTTP-testen mot lagrede data er beholdt. Den nye testen binder ingen port.
+
+**Mutasjonstester (faktisk resultat, alle oppdaget):**
+
+| Mutasjon | Antall | Resultat |
+| --- | --- | --- |
+| Data: ID, spørsmål, svar og kilde, hvert felt på hver posisjon 1–20 | 80 | 80 av 80 oppdaget, og avviket peker på riktig posisjon |
+| Data: bytte av nabopar (1/2 … 19/20) | 19 | 19 av 19 oppdaget |
+| Data: omvendt rekkefølge | 1 | Oppdaget |
+| Visningskode (`public/app.js` i midlertidig kopi): svar + « FEIL» (issuets mutasjon), svar uten prefiks, spørsmål + « FEIL», ID endret, kildelenke endret, kilde fra feil verdi, rad 1 og 2 byttet, omvendt rekkefølge, siste rad utelatt | 9 | 9 av 9 oppdaget, hver med avvik i forventet felt |
+| Kontroll: umutert kopi av visningskoden | 1 | Ingen avvik |
+
+Hver kodemutasjon må treffe nøyaktig ett sted i `app.js`, ellers feiler testen.
+
+Kommando: `npm test`. Resultat:
+
+```text
+ℹ tests 221
+ℹ suites 34
+ℹ pass 221
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+```
+
+`npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
+
+Begrensning: Testen kjører i simulert DOM, ikke i nettleser. Ingen designendring. README-skjermbilde og manuelle nettleserkontroller gjenstår som før.
+

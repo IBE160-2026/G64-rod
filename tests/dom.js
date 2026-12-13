@@ -64,7 +64,7 @@ const saved = Object.fromEntries(
 );
 
 // Gir en frisk app: globaler, et første fetch-oppslag som holdes tilbake, og hjelpere.
-export async function startClient(t, initialHash) {
+export async function startClient(t, initialHash, { appUrl } = {}) {
   t.after(() => {
     for (const name of NAMES) {
       if (saved[name]) Object.defineProperty(globalThis, name, saved[name]);
@@ -126,7 +126,9 @@ export async function startClient(t, initialHash) {
       }),
   );
 
-  await import(`../public/app.js?klient=${Math.random()}`);
+  await import(
+    `${appUrl ?? new URL("../public/app.js", import.meta.url).href}?klient=${Math.random()}`
+  );
   const flush = () => new Promise((r) => setImmediate(r));
   return {
     root,

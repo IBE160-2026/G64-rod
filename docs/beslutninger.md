@@ -172,3 +172,10 @@ Ingen nye avhengigheter. Ingen endring i `src/schema.sql`.
 | S4-06 | Kontrasten er en automatisk test (`tests/tilgjengelighet.test.js`) som regner WCAG 2.1-forholdet fra fargene i DESIGN.md og sjekker at `styles.css` bruker de samme verdiene. Gull brukes bare i fremdriftsfyll og valgt-markering. | K07 krever at kontrasten måles. Testen hindrer at dokument og kode driver fra hverandre. | Implementert. |
 
 Ingen nye avhengigheter. Ingen endring i API, `src/` eller `src/schema.sql`. Ingen endring i godkjente krav. **Ikke gjort:** README med skjermbilde (FR-10, K09), se testresultater og åpne punkter.
+
+### Etter Codex' kontroll av `313d80e` (issue #12)
+
+| ID | Valg | Begrunnelse | Status |
+| --- | --- | --- | --- |
+| S4-07 | Hver fasitrad har et skjult `data-id` med spørsmålets interne ID. Ingenting nytt vises for brukeren. Fasittesten sammenligner rendrerte rader eksakt mot egen SQL, med mutasjonstester (se `docs/testresultater.md`). | Issue #12: ID-en må kunne kontrolleres per posisjon i det som faktisk rendres, uten å eksponere den. Mads (arbeidsordren): «Intern ID trenger ikke vises til brukeren.» | Implementert etter arbeidsordre fra Mads. |
+

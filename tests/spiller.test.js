@@ -207,32 +207,6 @@ describe("visning 4: quizspiller (K07)", () => {
 });
 
 describe("visning 5: fasit (K08)", () => {
-  test("20 rader i lagret rekkefølge med spørsmål, svar og kilde", async (t) => {
-    const c = await startClient(t, "#/fasit/ABC234");
-    c.requests[0].respond(200, quizBody());
-    await c.flush();
-    const rows = c.root.find((n) => n.tag === "ol").children;
-    assert.equal(rows.length, 20);
-    rows.forEach((row, i) => {
-      assert.match(row.text, new RegExp(`Spørsmål ${i + 1}\\?`));
-      assert.match(row.text, new RegExp(`Svar: Svar ${i + 1}\\b`));
-      const link = row.find((n) => n.tag === "a");
-      assert.equal(
-        link.attrs.get("href"),
-        `https://www.eksempel.no/kilde/${i + 1}`,
-      );
-      assert.equal(link.attrs.get("target"), "_blank");
-      assert.match(link.attrs.get("rel"), /noopener/);
-      assert.match(link.text.trim(), /^eksempel\.no/);
-    });
-    assert.match(c.root.text, /Fasit · ABC234/);
-    assert.equal(
-      byText(c, "Tilbake til spørsmål").attrs.get("href"),
-      "#/quiz/ABC234/20",
-    );
-    assert.equal(byText(c, "Til forsiden").attrs.get("href"), "#/");
-  });
-
   test("ukjent kode gir feilmeldingen på forsiden", async (t) => {
     const c = await startClient(t, "#/fasit/ABC234");
     c.requests[0].respond(404, {
