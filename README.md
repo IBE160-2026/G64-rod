@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon, PubQuiz v2, og dokumentasjon av utviklin
 
 En lokal quizapp der en vennegjeng lager en quiz med 20 kontrollerte spørsmål, deler den med en kode og ser fasit med kilder. Appen kjører lokalt og krever verken konto, nøkler, Docker, internett eller eksterne tjenester.
 
-Status: S1 (spørsmålsbank, database og import) er under arbeid. Opprettelse, deling, spill og fasit kommer i S2–S4.
+Status: S1 (spørsmålsbank, database og import) er klar for kontroll. Den godkjente spørsmålsbanken har 120 spørsmål i seks kategorier på tre nivåer. Opprettelse, deling, spill og fasit kommer i S2–S4.
 
 ### Krav
 
@@ -36,7 +36,7 @@ Stopp appen med `Ctrl+C`.
 npm test
 ```
 
-Testene bruker egne testdata i `tests/fixtures/` og egne midlertidige databaser. De rører ikke `var/pubquiz.db` eller `data/questions.json`. Datatesten mot den faktiske spørsmålsbanken (`tests/data.test.js`) hoppes over til `data/questions.json` finnes.
+Testene bruker egne testdata i `tests/fixtures/` og egne midlertidige databaser. De rører ikke `var/pubquiz.db`. Datatesten (`tests/data.test.js`) leser den faktiske spørsmålsbanken `data/questions.json`, kontrollerer at den følger datakontrakten og at alle tre nivåene har minst fire valgbare kategorier, og importerer den i en midlertidig database.
 
 Formatering: `npm run format` (Prettier).
 
@@ -48,7 +48,7 @@ Importen skjer bare når databasen er tom. Senere oppstarter leser ikke filen og
 
 **Ny import:** Stopp appen, slett den lokale databasefilen (`var/pubquiz.db`) og start appen igjen. **Dette sletter også alle tidligere opprettede quizer og tilgangskoder.**
 
-Den godkjente spørsmålsbanken fra P1 er ikke lagt inn ennå. Til da stopper `npm start` med meldingen «Fant ikke spørsmålsbanken». For å prøve appen lokalt med testdata i mellomtiden:
+Banken er laget i P1 og godkjent av Mads. Den faglige kildekontrollen er dokumentert i [docs/testresultater.md](docs/testresultater.md). For å prøve appen med testdata i stedet for den ekte banken:
 
 ```sh
 PUBQUIZ_QUESTIONS=tests/fixtures/questions-valid.json PUBQUIZ_DB=var/test.db npm start

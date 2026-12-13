@@ -73,7 +73,7 @@ Valgene under endrer ikke datakontrakten, K01–K10 eller arkitekturen. De presi
 | --- | --- | --- | --- |
 | S1-01 | Express 5.3.0 og Prettier 3.10.2 låses med eksakte versjoner i `package.json` og `package-lock.json`. Ingen andre avhengigheter. | AD-1 og stack-tabellen i arkitekturen. Eksakte versjoner gir lik installasjon for sensor med `npm ci`. | Innenfor AD-1 |
 | S1-02 | `npm start` stopper med en tydelig melding og feilkode hvis `data/questions.json` mangler eller er ugyldig. Den starter ikke med tom bank. | En app uten spørsmål kan ikke oppfylle K02–K08, og AD-10 forbyr at `npm start` faller tilbake på testdata. | Innenfor AD-2 og AD-10 |
-| S1-03 | Datatesten mot `data/questions.json` (`tests/data.test.js`) hoppes over med synlig begrunnelse så lenge filen mangler. Når filen finnes, må den bestå. | `npm test` skal bestå under utviklingen med fixture (B-05), samtidig som kravet i FR-2 og K02 står i koden. S1 lukkes ikke før testen kjører og består. | Innenfor B-05 og FR-2 |
+| S1-03 | Datatesten mot `data/questions.json` (`tests/data.test.js`) ble hoppet over med synlig begrunnelse så lenge filen manglet. Etter at banken ble lagt inn (`84716c0`), kjører testen alltid og feiler hvis filen mangler (`b6205db`). | `npm test` skulle bestå under utviklingen med fixture (B-05), samtidig som kravet i FR-2 og K02 sto i koden. Nå kan en slettet bank ikke skjules bak en hoppet test. | Innenfor B-05 og FR-2 |
 | S1-04 | Tekstfeltene trimmes før lagring. `id` må også være en ikke-tom streng. | FR-1 krever ikke-tomme felt «etter trimming». Uten trimming ville «Geografi» og «Geografi » bli to kategorier. | **Godkjent av Mads** 13.12.2026 |
 | S1-05 | Ved duplikatkontroll fjernes både tegnsetting og symboler (Unicode-klassene P og S, for eksempel `?`, `«»` og `+`). | FR-1 sier «fjernet tegnsetting» uten å definere den. Strengere normalisering fanger flere duplikater. Faglig kontroll av nærduplikater skjer uansett i P1. | **Godkjent av Mads med justering** 13.12.2026: meningsbærende symboler skal bevares, for eksempel `+` i C++. Normaliseringen skal være konservativ. Se gjennomføringen under. |
 | S1-06 | En tom array avvises. | En tom bank kan aldri gi en quiz. Kontrakten sier ikke noe om dette. | **Godkjent av Mads** 13.12.2026 |
@@ -96,6 +96,13 @@ Konsekvens: Den automatiske kontrollen fanger færre duplikater enn i Claude Cod
 ### Retting fra Mads' arbeidsordre
 
 - `epics.md` viste til «AD-1 til AD-10». Arkitekturen har AD-1 til AD-11 etter B-21. Rettet.
+
+### Godkjent spørsmålsbank fra P1 (13.12.2026)
+
+| ID | Beslutning | Grunnlag |
+| --- | --- | --- |
+| S1-09 | Mads godkjente P1-banken og valgte filen «questions final.json» som `data/questions.json`. | Notion hadde ingen godkjent JSON-blokk, og to ulike filer lå lokalt. Claude Code stoppet og meldte avviket i stedet for å velge selv (CLAUDE.md). |
+| S1-10 | Forutsetning fra Mads: forskjellene fra den eldre «questions.json» skulle bare være tre kildejusteringer og omformuleringen av Hellemyrsfolket, og ID-er, kategorier og vanskelighetsgrader skulle være uendret. | Claude Code sammenlignet filene felt for felt per ID. Resultat: nøyaktig fire feltendringer, ellers identisk (se `docs/testresultater.md`). Kontrollen besto, og filen ble lagt inn byte for byte (`84716c0`). |
 
 ### Korrigerte KI-forslag i S1
 

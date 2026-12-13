@@ -4,25 +4,25 @@ Faktiske resultater per K-ID. Kommandoer og utfall er kopiert fra kjøringene. M
 
 ## S1 – Spørsmålsbank, database og import
 
-Branch `s1-sporsmalsbank`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `tests/fixtures/questions-valid.json` (75 testspørsmål, fem testkategorier, kilder på `example.org`).
+Branch `s1-sporsmalsbank`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `tests/fixtures/questions-valid.json` (75 testspørsmål, fem testkategorier, kilder på `example.org`). Produksjonsbank: `data/questions.json` (godkjent P1-bank, 120 spørsmål, lagt inn i `84716c0`).
 
 ### Automatiske tester
 
 Kommando: `npm test` (`node --test "tests/**/*.test.js"`).
 
-Resultat 13.12.2026 etter justeringen av S1-05:
+Resultat 13.12.2026 med den godkjente banken (`b6205db`):
 
 ```text
-ℹ tests 76
+ℹ tests 77
 ℹ suites 11
-ℹ pass 75
+ℹ pass 77
 ℹ fail 0
 ℹ cancelled 0
-ℹ skipped 1
+ℹ skipped 0
 ℹ todo 0
 ```
 
-Testen som hoppes over, er datatesten mot den faktiske banken. Den venter på godkjent P1-bank (se K01 og K02 under).
+Tidligere kjøringer med bare fixture: 65 bestått og 1 hoppet over (`45980a8`), deretter 75 bestått og 1 hoppet over etter S1-05 (`4f1b992`).
 
 | K-ID / FR | Akseptansetest i `epics.md` | Testfil | Resultat |
 | --- | --- | --- | --- |
@@ -35,7 +35,8 @@ Testen som hoppes over, er datatesten mot den faktiske banken. Den venter på go
 | FR-3 | Uten databasefil: databasen opprettes, alle 75 spørsmål importeres, og matrisen logges. | `tests/server.test.js` | Bestått |
 | FR-3 | Med lagret quiz (lagt inn med SQL, siden opprettelse kommer i S2): etter ny oppstart er quizen, de 20 posisjonene og banken uendret, og filen leses ikke. | `tests/database.test.js`, `tests/server.test.js` | Bestått |
 | Tidlig K09 | Standardkonfigurasjon uten `.env`. `npm start` serverer `public/`. | `tests/server.test.js` | Bestått |
-| K01 automatisk, K02 | Den godkjente `data/questions.json` består valideringen, og alle tre nivåene har minst fire valgbare kategorier. | `tests/data.test.js` | **Hoppet over.** Filen finnes ikke ennå. |
+| K01 automatisk, K02 | Den godkjente `data/questions.json` består valideringen, og alle tre nivåene har minst fire valgbare kategorier. | `tests/data.test.js` | Bestått. 6 valgbare kategorier på hvert nivå. |
+| K01, FR-3 | Alle spørsmålene i banken importeres og er like med filen felt for felt (120 av 120). | `tests/data.test.js` | Bestått |
 
 Formatering: `npm run format` kjørt uten feil.
 
@@ -45,10 +46,45 @@ Formatering: `npm run format` kjørt uten feil.
 | --- | --- | --- | --- |
 | 13.12.2026 | Claude Code | `npm start` uten `data/questions.json` | Stopper med «Fant ikke spørsmålsbanken … Se README, avsnittet om spørsmålsbanken.» |
 | 13.12.2026 | Claude Code | `npm start` med `PUBQUIZ_QUESTIONS` satt til fixture | Database opprettet, 75 spørsmål importert, dekningsmatrise logget (nivå 1: 5, nivå 2: 4, nivå 3: 4 valgbare kategorier), appen svarer på oppgitt port. |
-| 13.12.2026 | Claude Code | Ren klon av branchen (`45980a8`): `git clone`, `npm ci`, `npm test` | `npm ci` uten feil og 0 sårbarheter. `npm test`: 65 bestått, 0 feilet, 1 hoppet over (datatesten). Ingen `.env` eller nøkler brukt. Kjøres på nytt før Codex-kontrollen. |
+| 13.12.2026 | Claude Code | Ren klon av branchen (`45980a8`, før banken): `git clone`, `npm ci`, `npm test` | `npm ci` uten feil og 0 sårbarheter. `npm test`: 65 bestått, 0 feilet, 1 hoppet over (datatesten). |
+| 13.12.2026 | Claude Code | Ren klon av branchen (`b6205db`, med banken), uten `.env`: `git clone`, `npm ci`, `npm test`, `npm start` | `npm ci`: 0 sårbarheter. `npm test`: 77 bestått, 0 feilet, 0 hoppet over. `npm start`: `var/pubquiz.db` opprettet, «Importerte 120 spørsmål», dekningsmatrise logget, `GET /` svarte HTTP 200. Kontroll i databasen: 120 spørsmål, 6 kategorier, 42 på nivå 1, 42 på nivå 2 og 36 på nivå 3. |
+| 13.12.2026 | Claude Code | Ny oppstart i samme klon | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
+
+### Godkjent spørsmålsbank (K01, K02)
+
+**Fil:** `data/questions.json` er en kopi byte for byte av «questions final.json», som Mads godkjente 13.12.2026 (S1-09). sha256 `7099d1f9af7b5ff0922cb118465cadbcd78f2f883a94500e0805fe4051a9c11f`, både lokalt og i commit `84716c0`. Prettier formaterer ikke `data/` (S1-07).
+
+**Kontroll mot forrige versjon (S1-10):** Claude Code sammenlignet filen med den eldre «questions.json» felt for felt per ID. Begge har 120 spørsmål med samme ID-er i samme rekkefølge. `id`, `category` og `difficulty` er uendret for alle 120. Det er nøyaktig fire feltendringer:
+
+| ID | Felt | Før | Etter |
+| --- | --- | --- | --- |
+| Q065 | `source_url` | `https://en.wikipedia.org/wiki/Floorball` | `https://bandyforbundet.no/innebandy/?page_id=3772` |
+| Q072 | `source_url` | `https://en.wikipedia.org/wiki/Harness_racing` | `https://old.travsport.no/Leangen/Nyheter/2014/Januar/Jomar-Blekkan-rundet-4000-seire/` |
+| Q098 | `question` | Hvilken norsk forfatter skrev romanen Hellemyrsfolket, en romansyklus i fire bind? | Hvilken norsk forfatter skrev romanserien Hellemyrsfolket, som består av fire bind? |
+| Q098 | `source_url` | `https://en.wikipedia.org/wiki/Hellemyrsfolket` | `https://snl.no/Hellemyrsfolket` |
+
+**Automatisk kontroll (K01, automatisk del):** Alle seks felt finnes og har riktig type, ingen tomme tekstfelt, `difficulty` er 1, 2 eller 3, alle kilder er gyldige `https`-URL-er, ingen doble ID-er og ingen like spørsmål etter konservativ normalisering (S1-05). Ingen ekstra felt, ingen BOM og ingen tekst med mellomrom foran eller bak.
+
+**Dekning (K02):** Seks kategorier, 120 spørsmål. Alle kategorier er valgbare på alle nivåer, og alle tre nivåene er brukbare.
+
+```text
+Kategori            | 1 Lett | 2 Middels | 3 Vanskelig
+--------------------|--------|-----------|------------
+Filmregissører      | 7      | 7         | 6
+Geografi            | 7      | 7         | 6
+Historie            | 7      | 7         | 6
+Litteratur          | 7      | 7         | 6
+Musikk              | 7      | 7         | 6
+Sport               | 7      | 7         | 6
+--------------------|--------|-----------|------------
+Valgbare kategorier | 6      | 6         | 6
+```
+
+**Kildefordeling:** 117 kilder på `en.wikipedia.org`, én på `bandyforbundet.no`, én på `old.travsport.no` og én på `snl.no`. Appen henter ikke kildene. Den kontrollerer bare URL-formatet.
+
+**Faglig kildekontroll (K01, faglig del):** Gjøres i P1 og dokumenteres av ChatGPT. Rapporten legges inn ordrett med ChatGPT som opphav i `docs/p1-kildekontroll.md`. **Mangler ennå.** Mads leverer den.
 
 ### Gjenstår før S1 kan lukkes
 
-- K01: Den godkjente P1-banken legges ordrett i `data/questions.json`, datatesten kjøres og består, og den faglige kontrollen fra P1 dokumenteres.
-- K02: Datatesten viser at alle tre nivåene er brukbare med den faktiske banken.
-- Tidlig K09: `npm ci` og `npm start` fra ren klon med den faktiske banken.
+- K01, faglig del: ChatGPTs rapport om kildekontroll, avvik, begrensninger og KI-tillagte spørsmål legges inn i `docs/p1-kildekontroll.md`.
+- Samlet Codex-kontroll og merge av Mads.
