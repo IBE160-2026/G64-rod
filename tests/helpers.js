@@ -36,3 +36,16 @@ export function makeQuestions(category, difficulty, n, prefix = category) {
     source_url: "https://example.org/kilde",
   }));
 }
+
+// Deterministisk generator (AD-4): rng(max) gir neste tall i sekvensen modulo max.
+// Sekvensen gjentas når den er brukt opp. calls() gir antall kall.
+export function sequenceRng(sequence) {
+  let k = 0;
+  const rng = (max) => sequence[k++ % sequence.length] % max;
+  rng.calls = () => k;
+  return rng;
+}
+
+export function countRows(db, table) {
+  return db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
+}
