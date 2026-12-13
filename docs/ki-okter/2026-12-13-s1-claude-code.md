@@ -78,6 +78,40 @@ Prompt 5 (etter Codex-kontrollen, ordrett):
 >
 > Rapporter ny SHA og testresultater. Stopp for avgrenset etterkontroll. Ikke start S2.
 
+Prompt 6 (arbeidsordre for K01-korrigering, ordrett):
+
+> **Arbeidsordre: Ferdigstilling av P1 og S1 – K01**
+>
+> Produkteier godkjenner de ti nødvendige korrigeringene og den valgfrie presiseringen HIS-03.
+>
+> Fortsett på eksisterende branch og PR #5.
+>
+> Les samlet korrigeringsgrunnlag i Notion:
+> https://app.notion.com/p/435ec2d0e1258106a69ed222d438ae72
+>
+> 1. Verifiser SHA256 for faktisk `data/questions.json` mot kontrollgrunnlaget:
+>    `7099d1f9af7b5ff0922cb118465cadbcd78f2f883a94500e0805fe4051a9c11f`
+>
+>    Stopp og rapporter dersom kontrollsummen avviker.
+>
+> 2. Implementer nøyaktig de elleve godkjente korrigeringene. Behold alle ID-er, fasiter, kategorier og vanskelighetsgrader. Ingen øvrige innholdsendringer.
+>
+> 3. Dokumenter gammel og ny SHA256 samt semantisk diff. Kontroller at ingen andre spørsmål er endret.
+>
+> 4. Arkiver alle seks kategorirapportene og samlet K01-sluttrapport i Git. Behold autentisk attribusjon, opphavsoversikt og dokumenterte begrensninger.
+>
+> 5. Arkiver produkteierens tidligere lokale kontrollbevis. Ikke tilskriv skjermbildene en SHA som ikke fremgår av beviset.
+>
+> 6. Gjennomfør full testkjøring, ren oppstart, importkontroll og kontroll av kategorier og vanskelighetsgrader.
+>
+> 7. Commit og push til eksisterende PR #5. Rapporter ny commit-SHA, testresultater, filhash, endringer, eventuelle avvik og lenker til dokumentasjon.
+>
+> Lagre rapporten under Notion 09 etter etablert rapporteringsstandard.
+>
+> Ikke merge. Ikke start S2. Avvent uavhengig etterkontroll fra Codex og produkteierens endelige godkjenning.
+
+Mellom prompt 5 og 6 sendte Mads ved en feil en arbeidsordre ment for Codex og ba Claude Code stryke den. Claude Code utførte den ikke. Meldingen er utelatt her etter Mads' ønske.
+
 ## Hva Claude Code gjorde
 
 1. Synkroniserte `main` (fast-forward til `8d947e4`) og opprettet `s1-sporsmalsbank`.
@@ -90,6 +124,7 @@ Prompt 5 (etter Codex-kontrollen, ordrett):
 8. Etter prompt 3: lette etter banken i Notion (fant ingen JSON) og lokalt (fant to filer), validerte begge uten å endre repoet og stoppet for Mads' valg. Sammenlignet filene felt for felt (nøyaktig fire endringer i Q065, Q072 og Q098), la inn «questions final.json» byte for byte, gjorde datatesten obligatorisk med en ekstra importsammenligning, kjørte alle tester og ren klon med `npm ci`, `npm test` og `npm start`, og dokumenterte resultatet. Skrev ikke kildekontrollen selv.
 9. Etter prompt 4: la ChatGPTs rapport ordrett i `docs/p1-kildekontroll.md` med opphav og sensitivitetskontroll, med egne merknader i en merket seksjon. Meldte at rapporten konkluderer med «delvis verifisert» faglig kildekontroll, og at oversikten over KI-tillagte spørsmål mangler. Dette er avgjørelser for Mads. Markerte PR #5 som klar for Codex-kontroll.
 10. Etter prompt 5: reproduserte issue #6 og fant at også `constructor`, `toString`, `hasOwnProperty` og `valueOf` var rammet. Byttet til `Map` i `coverage` og la til 12 regresjonstester, som alle feilet på den gamle koden. Rettet også `TypeError` ved lyttefeil, som Codex nevnte under K09, med en regresjonstest. Kjørte ren klon med 90 av 90 tester, `npm start` og HTTP 200, og dokumenterte miljøbegrensningen adskilt fra programfeilene.
+11. Etter prompt 6: verifiserte sha256 (lik kontrollgrunnlaget) og hentet sluttrapporten og de seks kategorirapportene fra Notion. Gjennomførte de elleve korrigeringene som eksakte verdierstatninger i råteksten (`da4c957`) og kontrollerte felt for felt at bare de 15 godkjente feltene var endret. Arkiverte rapportene ordrett med attribusjon og sladdet lenken til det private regnearket (S1-12, til bekreftelse). Kontrollerte avskriften maskinelt mot banken. Dokumenterte produkteierens kontroll uten å tilskrive skjermbildene en SHA. Skjermbildene ble ikke funnet. Kjørte ren klon med 90 av 90 tester, `npm start`, HTTP 200 og importkontroll i databasen.
 
 ## Commits
 
@@ -108,6 +143,9 @@ Prompt 5 (etter Codex-kontrollen, ordrett):
 | `837a727` | fix: dekningsmatrisen bruker Map, så alle gyldige kategorinavn telles (closes #6) |
 | `fda72d5` | fix: forståelig feil og feilkode når porten ikke kan åpnes (S1, K09) |
 | `b7d5165` | docs: testresultater etter Codex-kontroll, issue #6 og ren klon med HTTP (S1) |
+| `da4c957` | fix: elleve godkjente K01-korrigeringer i spørsmålsbanken (S1, K01) |
+| `11558a8` | docs: arkiver K01-kontrollrapporter, korrigeringsdiff og produkteierens kontrollbevis (S1, K01) |
+| `781eb9c` | docs: K01-korrigering, ren klon og S1-11/S1-12 i testresultater, beslutninger og README (S1) |
 
 Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullstendig liste.
 
@@ -115,6 +153,7 @@ Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullste
 
 - Implementeringsvalg S1-01–S1-08 i `docs/beslutninger.md`. Mads godkjente S1-04 og S1-06.
 - S1-05 ble korrigert av Mads: meningsbærende symboler skal bevares, og normaliseringen skal være konservativ.
+- Mads godkjente de elleve K01-korrigeringene (S1-11). Sladdingen av regnearklenken (S1-12) er Claude Codes valg og er til bekreftelse.
 - Mads valgte «questions final.json» som godkjent bank, med kontrollkravet i S1-10.
 - Mads avgjorde at Codex kontrollerer S1 samlet etter at den endelige P1-banken er importert og alle S1-tester er kjørt.
 
