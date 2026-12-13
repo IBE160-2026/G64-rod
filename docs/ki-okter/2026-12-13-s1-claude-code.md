@@ -39,6 +39,28 @@ Prompt 2 (avgjørelser, ordrett):
 >
 > Behold eksisterende branch og PR #5. Ikke start S2.
 
+Prompt 3 (godkjent bank, ordrett):
+
+> P1-banken er godkjent.
+>
+> - Legg godkjent questions.json ordrett inn i data/questions.json.
+> - Dokumenter gjennomført faglig kildekontroll og eventuelle begrensninger.
+> - Kjør samtlige S1-tester.
+> - Gjennomfør ren klon med npm ci, npm test og npm start.
+> - Bekreft korrekt import av alle 120 spørsmål og datadekning.
+> - Oppdater testresultater, beslutningslogg og PR #5.
+> - Gjør PR #5 klar for Codex-kontroll dersom alle tester består.
+>
+> Rapporter SHA, testresultater og eventuelle avvik. Ikke start S2.
+
+Claude Code fant ingen godkjent JSON i Notion, men to ulike filer lokalt, og stoppet med to spørsmål. Spørsmålet om filvalg viste feilaktig til «Q087», «Q096» og «Q131-området». De riktige ID-ene er Q065, Q072 og Q098, og de ble rettet i den påfølgende kontrollen. Svarene fra Mads (ordrett):
+
+> Bruk questions final.json. Kontroller at forskjellene mellom filene er begrenset til de tre kildejusteringene og omformuleringen av Hellemyrsfolket. Bekreft at ID-er, kategorier og vanskelighetsgrader er uendret.Fortsett deretter med S1 dersom kontrollen består.
+
+> Jeg limer den inn
+
+(Svar på spørsmålet om hvor ChatGPTs rapport om kildekontrollen finnes.)
+
 ## Hva Claude Code gjorde
 
 1. Synkroniserte `main` (fast-forward til `8d947e4`) og opprettet `s1-sporsmalsbank`.
@@ -48,6 +70,7 @@ Prompt 2 (avgjørelser, ordrett):
 5. Skrev tester for alle akseptansetestene i S1 som kan kjøres uten den faktiske banken, kjørte `npm run format` og `npm test`, og kontrollerte en ren klon.
 6. Skrev README, rettet AD-referansen i `epics.md` og dokumenterte implementeringsvalg (S1-01–S1-08) og testresultater.
 7. Etter prompt 2: endret normaliseringen til konservativ (fjerner bare setningstegnsetting rundt ord, bevarer `+`, `#`, `-`, `/`, `%` og tegn inne i ord og tall), la til tester for C++, C#, 2+2, 3.5 med flere og førte Mads' avgjørelser i `docs/beslutninger.md`.
+8. Etter prompt 3: lette etter banken i Notion (fant ingen JSON) og lokalt (fant to filer), validerte begge uten å endre repoet og stoppet for Mads' valg. Sammenlignet filene felt for felt (nøyaktig fire endringer i Q065, Q072 og Q098), la inn «questions final.json» byte for byte, gjorde datatesten obligatorisk med en ekstra importsammenligning, kjørte alle tester og ren klon med `npm ci`, `npm test` og `npm start`, og dokumenterte resultatet. Skrev ikke kildekontrollen selv. Den venter på ChatGPTs rapport.
 
 ## Commits
 
@@ -59,6 +82,9 @@ Prompt 2 (avgjørelser, ordrett):
 | `400d6ed` | docs: README for lokal oppstart, beslutninger og testresultater for S1, rett AD-referanse i epics |
 | `c7febbd` | fix: konservativ normalisering ved duplikatkontroll, bevar meningsbærende tegn (S1-05, K01) |
 | `4f1b992` | docs: Mads' avgjørelser av S1-04–S1-06 og konservativ normalisering |
+| `84716c0` | feat: godkjent P1-spørsmålsbank lagt inn ordrett (S1, K01, K02) |
+| `b6205db` | test: datatesten kjører alltid og sammenligner importen med banken felt for felt (S1, K01, K02) |
+| `68ad019` | docs: godkjent bank, importkontroll, ren klon og dekning i README, beslutninger og testresultater (S1) |
 
 Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullstendig liste.
 
@@ -66,6 +92,7 @@ Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullste
 
 - Implementeringsvalg S1-01–S1-08 i `docs/beslutninger.md`. Mads godkjente S1-04 og S1-06.
 - S1-05 ble korrigert av Mads: meningsbærende symboler skal bevares, og normaliseringen skal være konservativ.
+- Mads valgte «questions final.json» som godkjent bank, med kontrollkravet i S1-10.
 - Mads avgjorde at Codex kontrollerer S1 samlet etter at den endelige P1-banken er importert og alle S1-tester er kjørt.
 
 ## Mangler
