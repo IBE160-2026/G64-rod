@@ -67,19 +67,36 @@ Berørte dokumenter er oppdatert i PR #2: PRD (FR-5, FR-10, §8 og §9), arkitek
 
 ### Implementeringsvalg fra Claude Code innenfor godkjent arkitektur
 
-Valgene under endrer ikke datakontrakten, K01–K10 eller arkitekturen. De presiserer det kontrakten ikke sier noe om. Punkt S1-04 til S1-06 bør bekreftes eller korrigeres av Mads.
+Valgene under endrer ikke datakontrakten, K01–K10 eller arkitekturen. De presiserer det kontrakten ikke sier noe om. Mads avgjorde S1-04 til S1-06 13.12.2026.
 
 | ID | Valg | Begrunnelse | Status |
 | --- | --- | --- | --- |
 | S1-01 | Express 5.3.0 og Prettier 3.10.2 låses med eksakte versjoner i `package.json` og `package-lock.json`. Ingen andre avhengigheter. | AD-1 og stack-tabellen i arkitekturen. Eksakte versjoner gir lik installasjon for sensor med `npm ci`. | Innenfor AD-1 |
 | S1-02 | `npm start` stopper med en tydelig melding og feilkode hvis `data/questions.json` mangler eller er ugyldig. Den starter ikke med tom bank. | En app uten spørsmål kan ikke oppfylle K02–K08, og AD-10 forbyr at `npm start` faller tilbake på testdata. | Innenfor AD-2 og AD-10 |
 | S1-03 | Datatesten mot `data/questions.json` (`tests/data.test.js`) hoppes over med synlig begrunnelse så lenge filen mangler. Når filen finnes, må den bestå. | `npm test` skal bestå under utviklingen med fixture (B-05), samtidig som kravet i FR-2 og K02 står i koden. S1 lukkes ikke før testen kjører og består. | Innenfor B-05 og FR-2 |
-| S1-04 | Tekstfeltene trimmes før lagring. `id` må også være en ikke-tom streng. | FR-1 krever ikke-tomme felt «etter trimming». Uten trimming ville «Geografi» og «Geografi » bli to kategorier. | Til bekreftelse |
-| S1-05 | Ved duplikatkontroll fjernes både tegnsetting og symboler (Unicode-klassene P og S, for eksempel `?`, `«»` og `+`). | FR-1 sier «fjernet tegnsetting» uten å definere den. Strengere normalisering fanger flere duplikater. Faglig kontroll av nærduplikater skjer uansett i P1. | Til bekreftelse |
-| S1-06 | En tom array avvises. | En tom bank kan aldri gi en quiz. Kontrakten sier ikke noe om dette. | Til bekreftelse |
+| S1-04 | Tekstfeltene trimmes før lagring. `id` må også være en ikke-tom streng. | FR-1 krever ikke-tomme felt «etter trimming». Uten trimming ville «Geografi» og «Geografi » bli to kategorier. | **Godkjent av Mads** 13.12.2026 |
+| S1-05 | Ved duplikatkontroll fjernes både tegnsetting og symboler (Unicode-klassene P og S, for eksempel `?`, `«»` og `+`). | FR-1 sier «fjernet tegnsetting» uten å definere den. Strengere normalisering fanger flere duplikater. Faglig kontroll av nærduplikater skjer uansett i P1. | **Godkjent av Mads med justering** 13.12.2026: meningsbærende symboler skal bevares, for eksempel `+` i C++. Normaliseringen skal være konservativ. Se gjennomføringen under. |
+| S1-06 | En tom array avvises. | En tom bank kan aldri gi en quiz. Kontrakten sier ikke noe om dette. | **Godkjent av Mads** 13.12.2026 |
 | S1-07 | Prettier kjøres bare på `src/`, `tests/` og `public/`. | Godkjente BMAD-dokumenter og `data/questions.json` skal ikke endres av formatering (banken skal ligge ordrett). | Innenfor CLAUDE.md |
 | S1-08 | Oppstartstesten kjører `node src/server.js` som egen prosess med `PORT=0`, slik `npm start` gjør. | Tester hele oppstarten, inkludert loggen med dekningsmatrisen og feilkode ved ugyldig bank, uten ekstra testbibliotek (B-13). | Innenfor B-13 |
+
+### S1-05 etter Mads' justering: konservativ normalisering
+
+Normaliseringen av spørsmålsteksten før duplikatkontrollen (FR-1) gjør dette:
+
+1. Små bokstaver.
+2. Fjerner bare setningstegnsetting: `. , ; : ! ? ¡ ¿ …`, anførselstegn (`" ' « » “ ” „ ‘ ’`) og parenteser (`( ) [ ] { }`).
+3. Et slikt tegn fjernes ikke hvis det står mellom to bokstaver eller sifre. Da er det en del av ordet eller tallet, som i `3.5`, `U.S.A` og `Don't`.
+4. Slår sammen mellomrom og trimmer.
+
+Alle andre tegn bevares, blant annet `+`, `#`, `-`, `/`, `%`, `&`, `*`, `=` og valutategn. Dermed er «Hvem laget C++?», «Hvem laget C#?» og «Hvem laget C?» tre ulike spørsmål, og det samme gjelder «2+2» og «22» og «3.5» og «35». Tegnsetting rundt ord, som i «Hva heter hovedstaden (i Norge)?», gir fortsatt treff mot samme spørsmål uten tegnsetting.
+
+Konsekvens: Den automatiske kontrollen fanger færre duplikater enn i Claude Codes opprinnelige forslag. Det er i tråd med Mads' krav om konservativ normalisering. En falsk avvisning ville dessuten stoppe hele importen. Faglig kontroll av nærduplikater skjer i P1 (FR-1, «Utenfor»). Testene står i `tests/validate.test.js` («konservativ normalisering (S1-05)»).
 
 ### Retting fra Mads' arbeidsordre
 
 - `epics.md` viste til «AD-1 til AD-10». Arkitekturen har AD-1 til AD-11 etter B-21. Rettet.
+
+### Korrigerte KI-forslag i S1
+
+- **S1-05 (13.12.2026):** Claude Code foreslo å fjerne både tegnsetting og symboler ved duplikatkontroll. Mads godkjente med justering: meningsbærende symboler som `+` i C++ skal bevares, og normaliseringen skal være konservativ. Rettet i S1.
