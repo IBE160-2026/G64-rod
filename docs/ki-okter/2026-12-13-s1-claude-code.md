@@ -61,6 +61,8 @@ Claude Code fant ingen godkjent JSON i Notion, men to ulike filer lokalt, og sto
 
 (Svar på spørsmålet om hvor ChatGPTs rapport om kildekontrollen finnes.)
 
+Prompt 4: Mads limte inn ChatGPTs kontrollrapport for P1 uten egen tekst. Rapporten ligger ordrett i [`docs/p1-kildekontroll.md`](../p1-kildekontroll.md).
+
 ## Hva Claude Code gjorde
 
 1. Synkroniserte `main` (fast-forward til `8d947e4`) og opprettet `s1-sporsmalsbank`.
@@ -70,7 +72,8 @@ Claude Code fant ingen godkjent JSON i Notion, men to ulike filer lokalt, og sto
 5. Skrev tester for alle akseptansetestene i S1 som kan kjøres uten den faktiske banken, kjørte `npm run format` og `npm test`, og kontrollerte en ren klon.
 6. Skrev README, rettet AD-referansen i `epics.md` og dokumenterte implementeringsvalg (S1-01–S1-08) og testresultater.
 7. Etter prompt 2: endret normaliseringen til konservativ (fjerner bare setningstegnsetting rundt ord, bevarer `+`, `#`, `-`, `/`, `%` og tegn inne i ord og tall), la til tester for C++, C#, 2+2, 3.5 med flere og førte Mads' avgjørelser i `docs/beslutninger.md`.
-8. Etter prompt 3: lette etter banken i Notion (fant ingen JSON) og lokalt (fant to filer), validerte begge uten å endre repoet og stoppet for Mads' valg. Sammenlignet filene felt for felt (nøyaktig fire endringer i Q065, Q072 og Q098), la inn «questions final.json» byte for byte, gjorde datatesten obligatorisk med en ekstra importsammenligning, kjørte alle tester og ren klon med `npm ci`, `npm test` og `npm start`, og dokumenterte resultatet. Skrev ikke kildekontrollen selv. Den venter på ChatGPTs rapport.
+8. Etter prompt 3: lette etter banken i Notion (fant ingen JSON) og lokalt (fant to filer), validerte begge uten å endre repoet og stoppet for Mads' valg. Sammenlignet filene felt for felt (nøyaktig fire endringer i Q065, Q072 og Q098), la inn «questions final.json» byte for byte, gjorde datatesten obligatorisk med en ekstra importsammenligning, kjørte alle tester og ren klon med `npm ci`, `npm test` og `npm start`, og dokumenterte resultatet. Skrev ikke kildekontrollen selv.
+9. Etter prompt 4: la ChatGPTs rapport ordrett i `docs/p1-kildekontroll.md` med opphav og sensitivitetskontroll, med egne merknader i en merket seksjon. Meldte at rapporten konkluderer med «delvis verifisert» faglig kildekontroll, og at oversikten over KI-tillagte spørsmål mangler. Dette er avgjørelser for Mads. Markerte PR #5 som klar for Codex-kontroll.
 
 ## Commits
 
@@ -85,6 +88,7 @@ Claude Code fant ingen godkjent JSON i Notion, men to ulike filer lokalt, og sto
 | `84716c0` | feat: godkjent P1-spørsmålsbank lagt inn ordrett (S1, K01, K02) |
 | `b6205db` | test: datatesten kjører alltid og sammenligner importen med banken felt for felt (S1, K01, K02) |
 | `68ad019` | docs: godkjent bank, importkontroll, ren klon og dekning i README, beslutninger og testresultater (S1) |
+| `fe9d6c3` | docs: ChatGPTs kontrollrapport for P1 lagt inn ordrett (S1, K01) |
 
 Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullstendig liste.
 
