@@ -115,3 +115,27 @@ Konsekvens: Den automatiske kontrollen fanger færre duplikater enn i Claude Cod
 
 - **S1-05 (13.12.2026):** Claude Code foreslo å fjerne både tegnsetting og symboler ved duplikatkontroll. Mads godkjente med justering: meningsbærende symboler som `+` i C++ skal bevares, og normaliseringen skal være konservativ. Rettet i S1.
 - **Codex-kontroll av `5562b03` (13.12.2026):** Codex fant at Claude Codes `coverage` mistet gyldige kategorinavn som `__proto__` (issue #6), og at serveren kastet `TypeError` når porten ikke kunne åpnes. Mads ba om retting. Begge er rettet med regresjonstester (`837a727`, `fda72d5`). K01, faglig del, er fortsatt åpent kontrollpunkt for Mads.
+
+## S2 – Opprett quiz, 13.12.2026
+
+Branch `s2-quizmotor` fra `4b8b5ae`. Valgene under er gjort av Claude Code innenfor AD-4 til AD-7 og FR-4 og FR-5. De endrer ikke K01–K10, PRD-en eller arkitekturen. Valg merket **til avgjørelse** går ut over det dokumentene sier, og må godkjennes av Mads før merge.
+
+| ID | Valg | Begrunnelse | Status |
+| --- | --- | --- | --- |
+| S2-01 | Tilfeldighet injiseres som `rng(max)` med samme kontrakt som `crypto.randomInt(max)`, altså et heltall i [0, max). Stokkingen er Fisher–Yates (Durstenfeld). Før trekningen sorteres hver kategori etter `id`, slik at samme generator alltid gir samme quiz. | AD-4 krever injisert tilfeldighet og en deterministisk stokketest (B-09). | Innenfor AD-4 |
+| S2-02 | Fem spørsmål trekkes per kategori ved å stokke kategoriens spørsmål og ta de fem første. Deretter stokkes alle 20 én gang. | Gir lik sannsynlighet for alle utvalg og følger B-09. | Innenfor AD-4 og B-09 |
+| S2-03 | Streng validering på serveren: `difficulty` må være JSON-heltallet 1, 2 eller 3 (`"2"` avvises, som i datakontrakten). `mixed` må være nøyaktig `true`, og `mixed` sammen med `categories` avvises. | AD-5: serveren avgjør alt. Tvetydige forespørsler avvises i stedet for å tolkes. | Innenfor AD-5 |
+| S2-04 | Feilsvar utover 400 og 404 i API-tabellen: ugyldig JSON gir 400 `INVALID_JSON`, ingen ledig kode etter 10 forsøk gir **503** `CODE_UNAVAILABLE` («Klarte ikke å lage en ledig kode. Prøv igjen.»), uventet feil gir 500 `SERVER_ERROR`, og ukjent `/api`-adresse gir 404. Alle bruker feilformatet fra arkitekturen. | FR-5 krever at opprettelsen «feiler kontrollert». En kodekollisjon er ikke brukerens feil, så 400 passer ikke. | **Til avgjørelse.** Forslag: API-tabellen i arkitekturen får en linje om 503 og 500. Dokumentet endres ikke før Mads har godkjent. |
+| S2-05 | `src/database.js` importerer `generateCode`, `CODE_PATTERN` og `QUESTIONS_PER_QUIZ` fra `src/quiz.js`. `saveQuiz` avviser en kode med feil format og en liste som ikke har 20 unike ID-er før noe lagres. | `quiz.js` er en ren modul uten HTTP og database, som `validate.js`, som `database.js` allerede bruker. Avhengigheten peker ikke oppover. Diagrammet i arkitekturen viser ikke pilen D → Q. | Innenfor laginndelingen. Til orientering. |
+| S2-06 | `loadQuiz(db, code)` er lagt inn nå. Den leser lagret `position` og stokker aldri. | Akseptansetestene i S2 krever at lagret rekkefølge kontrolleres og at gjentatte oppslag gir samme rekkefølge. S3 bruker funksjonen i `GET /api/quizzes/:code`. Endepunktet er ikke laget. | Innenfor S2 |
+| S2-07 | Meldingen ved ukjent kategori gjentar ikke brukerens input («En av kategoriene finnes ikke i spørsmålsbanken.»). Ved ikke-valgbar kategori vises navnet, fordi det kommer fra banken. | Konvensjonen om ingen logging av brukerinput, og ingen ekko av vilkårlig tekst. | Innenfor konvensjonene |
+| S2-08 | Midlertidig startvisning (`#/`) med bare «Lag quiz». Kodefeltet og hele forsiden kommer i S3. Visning 3 har ikke «Start quiz» ennå, fordi oppslag (S3) og spiller (S4) ikke finnes. Den har «Til forsiden» i stedet. Nivå og kategorier vises bare rett etter opprettelsen og ikke etter ny innlasting, fordi oppslaget kommer i S3. | Storyen avgrenser S2 til visning 2 og 3. En «Start quiz» som ikke virker, ville vært en falsk funksjon. | **Til avgjørelse:** midlertidig avvik fra skissen i EXPERIENCE.md, som lukkes i S3 og S4. |
+| S2-09 | «Opprett quiz» er markert med `aria-disabled` til fire kategorier er valgt (DESIGN.md). Trykkes knappen før det, vises «Velg fire kategorier først.». Teksten står ikke i EXPERIENCE.md. | Knappen kan fortsatt nås med Tab, og brukeren får vite hvorfor ingenting skjer. | **Til avgjørelse:** ny tekst i grensesnittet. |
+| S2-10 | `express.json` med grense på 10 kB, bare for `/api`. | En gyldig forespørsel er under 1 kB. Grensen hindrer unødvendig store forespørsler. | Innenfor AD-1 (ingen ny avhengighet) |
+
+Ingen nye avhengigheter. Ingen endring i `src/schema.sql`.
+
+### Korrigerte KI-forslag i S2
+
+- Claude Code skrev først en forventet verdi for `pickMixed` i testen uten å regne den ut (`C E A F`). Den uavhengige Python-referansen og en håndsporing ga `F C E A`. Testen ble rettet før commit. Feilen viser hvorfor forventede permutasjoner må regnes ut utenfor koden som testes.
+- En test brukte koden `QUIZ23`, som inneholder bokstaven I. `saveQuiz` avviste den riktig med 500, og testen ble rettet til `QWXZ23`.
