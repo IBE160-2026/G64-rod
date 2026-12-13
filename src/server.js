@@ -1,5 +1,5 @@
 // Inngang for `npm start`: oppretter databasen, importerer banken ved behov, serverer
-// public/ og API-et. S2: GET /api/options og POST /api/quizzes. Oppslag kommer i S3.
+// public/ og API-et. S2: GET /api/options og POST /api/quizzes. S3: GET /api/quizzes/:code.
 
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,11 +9,13 @@ import {
   ImportError,
   importIfEmpty,
   loadQuestions,
+  loadQuiz,
   openDatabase,
   saveQuiz,
 } from "./database.js";
 import {
   buildQuiz,
+  codeProblem,
   coverage,
   defaultRng,
   DIFFICULTIES,
@@ -21,6 +23,7 @@ import {
   formatCoverage,
   generateCode,
   MIN_QUESTIONS_PER_CATEGORY,
+  normalizeCode,
   resolveSelection,
   SelectionError,
   usableDifficulties,
@@ -97,6 +100,28 @@ export function createApp({ db, rng = defaultRng, makeCode } = {}) {
       { makeCode: createCode },
     );
     res.status(201).json({ code, difficulty, categories });
+  });
+
+  // Samme kode gir alltid samme quiz i samme rekkefølge (FR-6). Rekkefølgen leses fra
+  // databasen og stokkes aldri på nytt (AD-4). Serveren validerer koden selv (FR-7).
+  app.get("/api/quizzes/:code", (req, res) => {
+    const code = normalizeCode(req.params.code);
+    const problem = codeProblem(code);
+    if (problem) return sendError(res, 400, problem.code, problem.message);
+    const quiz = loadQuiz(db, code);
+    if (!quiz) {
+      return sendError(
+        res,
+        404,
+        "UNKNOWN_CODE",
+        "Vi fant ingen quiz med denne koden.",
+      );
+    }
+    res.json({
+      code: quiz.code,
+      difficulty: quiz.difficulty,
+      questions: quiz.questions,
+    });
   });
 
   app.use("/api", (req, res) =>
