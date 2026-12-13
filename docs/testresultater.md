@@ -491,3 +491,10 @@ Utgangspunkt `d60e45b`, 260/260. Node v24.21.0, ingen filtrering.
 **Kontrastdekning.** Codex' eksakte mutasjon (`.answer { color: var(--accent) }` → `var(--surface-raised)`) ble gjort i selve `public/styles.css`: den gamle `tilgjengelighet.test.js` bestod fortsatt (40/40, som Codex rapporterte for 39), mens den nye `kontrast.test.js` feilet med «fasit: svar: surface-raised mot surface-raised er 1.00:1, kreves 4.5:1». CSS-en ble gjenopprettet og er uendret i commit. I tillegg 20 mutasjoner på parse-nivå (svar, kildelenke, kildetekst, kategori på spørsmålskort, kode, primærknapp ×2, fasitkort, spørsmålskort, deaktivert valg, feil, ingress, valgkortkant, kodefeltkant, fokus på kort, fokus i toppfelt, fremdriftsfyll, valgt nivå, hake, logo): alle 20 oppdaget med forventet melding. Dekningstesten fanger en ny, ikke vurdert fargedeklarasjon (`.ny-komponent { color: accent }`).
 
 **Ikke kontrollert:** ingen ny nettleserkjøring. Pubfoto, design og fargeverdier er uendret, så Edge-målingene fra forrige runde gjelder fortsatt, men er ikke gjentatt. Manuell kontroll hos produkteier gjenstår som før.
+
+## README-skjermbilder (14.12.2026)
+
+Ingen produktkode, design eller funksjon er endret. Fem skjermbilder av den kjørende appen er lagret i `docs/skjermbilder/` og vist i README (relative filbaner). Fire er tatt av Claude Code med Edge (headless) mot appen på port 3000 (en `npm start` som produkteier allerede kjørte på denne arbeidskopien, med den godkjente banken, 120 spørsmål). Spilleren er produkteiers eget skjermbilde, lagt inn uendret. Detaljer i `docs/skjermbilder/README.md`. Quizen FGHFB9 ble laget i den lokale databasen `var/pubquiz.db`, som er git-ignorert.
+
+`npm run format:check`: OK. Observasjon (ikke endret, design låst): ikonene for Sport og Geografi ligner hverandre (begge sirkel med linjer).
+

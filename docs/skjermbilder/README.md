@@ -1,15 +1,13 @@
 # Skjermbilder til README
 
-Her legger produkteier de faktiske skjermbildene etter kontroll i nettleser. Ingen bilder er lagt inn ennå, og det skal ikke ligge konstruerte eller illustrerte bilder her.
+Faktiske skjermbilder av den kjørende appen (`npm start`) med den godkjente spørsmålsbanken (120 spørsmål). Ingen konstruerte bilder og ingen bilder fra prototypen. Vises i [README.md](../../README.md).
 
-Filnavn (brukes fra [README.md](../../README.md)):
-
-| Fil | Visning | Adresse |
+| Fil | Visning | Tatt av og hvordan |
 | --- | --- | --- |
-| `1-forside.png` | Forside | `http://localhost:3000/#/` |
-| `2-oppsett.png` | Oppsett | `http://localhost:3000/#/lag` |
-| `3-quizkode.png` | Quizkode | `http://localhost:3000/#/kode/<kode>` |
-| `4-spiller.png` | Spiller | `http://localhost:3000/#/quiz/<kode>/<nr>` |
-| `5-fasit.png` | Fasit | `http://localhost:3000/#/fasit/<kode>` |
+| `1-forside.png` | Forside, `#/` | Claude Code, Microsoft Edge (headless), vindu 1280 × 800 |
+| `2-oppsett.png` | Oppsett, `#/lag` | som over, 1280 × 900 |
+| `3-quizkode.png` | Quizkode, `#/kode/FGHFB9` | som over, 1280 × 800. Quizen ble laget med `POST /api/quizzes` (Middels, Geografi, Historie, Musikk, Sport) |
+| `4-spiller.png` | Quizspiller, spørsmål 1 av 20 | **Mads**, fra egen nettleser mot lokal `npm start`, lagt inn uendret (1910 × 948, filnavn «Screenshot 2026-12-13 233500.png») |
+| `5-fasit.png` | Fasit, `#/fasit/FGHFB9` | Claude Code, Edge (headless), 1280 × 1400. Utsnitt: de øverste åtte av 20 kortene |
 
-Ta bildene fra `npm start` med en ekte quiz. Forsiden bør tas etter at pubfotoet er lagt inn (se «Pubfoto» i README).
+Edge-bildene ble tatt med `msedge.exe --headless=new --hide-scrollbars --virtual-time-budget=6000 --window-size=<bredde>,<høyde> --screenshot=<fil> <adresse>` mot appen som allerede kjørte på port 3000. Alle bildene er i desktop-bredde. Mobilvisning er målt og sett gjennom i 360 px, men ikke lagret her.

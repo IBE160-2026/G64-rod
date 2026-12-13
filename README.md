@@ -26,19 +26,27 @@ Spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier (Film
 
 ### Skjermbilder
 
-Skjermbildene tas av produkteier etter kontroll i nettleser og legges i [docs/skjermbilder/](docs/skjermbilder/README.md) med filnavnene under. De er ikke lagt inn ennå.
+Bildene er tatt av den kjørende appen (`npm start`, `http://localhost:3000`) med den godkjente spørsmålsbanken. Hvordan de ble tatt, står i [docs/skjermbilder/README.md](docs/skjermbilder/README.md).
 
-| Visning | Fil |
-| --- | --- |
-| 1 Forside | `docs/skjermbilder/1-forside.png` |
-| 2 Oppsett | `docs/skjermbilder/2-oppsett.png` |
-| 3 Quizkode | `docs/skjermbilder/3-quizkode.png` |
-| 4 Spiller | `docs/skjermbilder/4-spiller.png` |
-| 5 Fasit | `docs/skjermbilder/5-fasit.png` |
+**1 Forside**
 
-<!-- Når filene finnes, erstatt tabellen med for eksempel:
-![Forside](docs/skjermbilder/1-forside.png)
--->
+![Forsiden med pubfoto, «Lag en quiz» og kodefelt](docs/skjermbilder/1-forside.png)
+
+**2 Oppsett**
+
+![Oppsett med tre nivåvalg og seks kategorikort](docs/skjermbilder/2-oppsett.png)
+
+**3 Quizkode**
+
+![Quizkoden med kopiknapp, nivå, kategorier og «Start quiz»](docs/skjermbilder/3-quizkode.png)
+
+**4 Quizspiller**
+
+![Spørsmål 1 av 20 med fremdriftslinje, kategori, Forrige og Neste](docs/skjermbilder/4-spiller.png)
+
+**5 Fasit** (utsnitt, øverste åtte av 20 kort)
+
+![Fasit med nummererte kort, svar og kildelenker](docs/skjermbilder/5-fasit.png)
 
 ### Pubfoto
 
