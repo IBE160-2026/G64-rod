@@ -102,7 +102,7 @@ Appen kjører som én lokal instans og gjør ingen kall til internett. To nettle
 
 ### Tilgjengelighet og design
 
-Designet er mørkt (svart, koksgrått, kremhvitt og ravgult), med lokal SVG og systemfonter, og laster ingenting utenfra. Det er laget for mobil først (360 px), skal virke uten vannrett rulling ved 200 % zoom, har synlig tastaturfokus og trykkflater på minst 48 px. Se [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/DESIGN.md) og [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md).
+Designet er mørkt (svart, koksgrått, kremhvitt og ravgult), med lokal SVG og systemfonter, og laster ingenting utenfra. Det er laget for mobil først (360 px), skal virke uten vannrett rulling ved 200 % zoom, har synlig tastaturfokus og trykkflater på minst 48 px (kildelenkene i fasit minst 44 px). Nivåvalgets markering og fokusringen på valgkort bruker CSS `:has()`, som krever Chrome og Edge 105, Safari 15.4 eller Firefox 121 eller nyere. Se [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/DESIGN.md) og [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md).
 
 ### Dokumentasjon
 

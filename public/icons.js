@@ -4,7 +4,7 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 // Linjeikoner på 24 × 24, tegnet med currentColor. «c» er sirkler: [cx, cy, r].
-const ICONS = {
+const CATEGORY_ICONS = {
   Geografi: {
     d: ["M3 12h18", "M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"],
     c: [[12, 12, 9]],
@@ -42,6 +42,11 @@ const ICONS = {
       "M13 5.7l2 3.2",
     ],
   },
+};
+
+// Ikoner som ikke hører til en kategori. Ligger adskilt, så et kategorinavn som «check» eller
+// «fallback» ikke gir dem.
+const INTERNAL_ICONS = {
   // Ukjent kategori: spørsmålstegn i en sirkel.
   fallback: {
     d: ["M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8", "M12 17v.01"],
@@ -51,8 +56,7 @@ const ICONS = {
   check: { d: ["M7.5 12.5l3 3 6-6"], c: [[12, 12, 9]] },
 };
 
-export function icon(name, className = "icon") {
-  const spec = ICONS[name] ?? ICONS.fallback;
+function draw(spec, className) {
   const svg = document.createElementNS(SVG_NS, "svg");
   const attrs = {
     class: className,
@@ -78,4 +82,19 @@ export function icon(name, className = "icon") {
     svg.append(path);
   }
   return svg;
+}
+
+// Ikon for en kategori. Kategorinavn er fri tekst (datakontrakten), så bare egne nøkler i
+// tabellen gir et eget ikon. Alt annet, også arvede navn som «__proto__», «constructor» og
+// «toString», gir reserveikonet (issue #13).
+export function icon(name, className = "icon") {
+  const spec = Object.hasOwn(CATEGORY_ICONS, name)
+    ? CATEGORY_ICONS[name]
+    : INTERNAL_ICONS.fallback;
+  return draw(spec, className);
+}
+
+// Hake i en sirkel, øverst på kodevisningen.
+export function checkIcon(className = "icon") {
+  return draw(INTERNAL_ICONS.check, className);
 }

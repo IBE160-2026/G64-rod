@@ -53,3 +53,10 @@ Prompt 2: «Arbeidsordre: S4 – Quizspiller og fasit (K07–K08) … Ett spørs
 
 **Tillegg (samme kveld):** Mads ga stien til pubfotoet i en ny melding («Her er bildet som skal brukes som forside bilde»). Filen ble sett gjennom (interiør, ingen tydelige personer), kopiert uendret til `public/img/pub.webp` og koblet til forsiden. S4-09 oppdatert, 260/260 tester.
 
+## Økt 3 – retting etter Codex' kontroll av `d60e45b`
+
+**Prompt (utdrag, ordrett):** «Codex har kontrollert SHA `d60e45b2…`. Rett følgende på eksisterende branch og PR #11: 1. Issue #13 … Sørg for at alle gyldige kategorinavn uten definert ikon bruker reserveikonet. Legg til regresjonstester for `__proto__`, `constructor`, `toString` og ordinære ukjente kategorinavn, både ved direkte ikonoppslag og gjennom oppsett- og spillervisningen. Bekreft at testene fanger den opprinnelige feilen. 2. Les Codex' merknad om kontrasttestenes dekning av faktisk CSS-bruk. Gjennomfør en avgrenset forbedring … Behold design, funksjonalitet, pubfoto og issue #12-rettelsen uendret. … Ikke merge.»
+
+**Hva KI foreslo og korrigerte:** Min egen første versjon av rettingen la `check` og `fallback` i samme tabell som kategoriene. Da ville en kategori kalt «check» fått hake-ikonet. Det ble oppdaget under skrivingen og de to interne ikonene ble flyttet til en egen tabell med egen `checkIcon()`. Mitt første skript for denne omstruktureringen ble avbrutt halvferdig og filen ble skrevet ferdig for hånd. Ved bekreftelsen mot gammel kode feilet én av de seks testene av en annen grunn enn #13 (`checkIcon` fantes ikke), og det er oppgitt som det i testresultatene i stedet for å regnes som bevis.
+
+**Resultat:** 293/293, format OK. Se S4-15 og S4-16 i `docs/beslutninger.md`.

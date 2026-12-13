@@ -15,7 +15,7 @@ import {
   resolveQuestion,
   sourceLink,
 } from "./quiz-client.js";
-import { icon } from "./icons.js";
+import { checkIcon, icon } from "./icons.js";
 
 const app = document.getElementById("app");
 const MAX_CATEGORIES = 4;
@@ -532,7 +532,7 @@ async function showCode(code, isCurrent) {
   const summary = el("p", { class: "summary" });
   render(
     "code",
-    icon("check", "icon hero-icon"),
+    checkIcon("icon hero-icon"),
     el("h1", { text: "Quizen er klar!" }),
     el("p", { class: "lead", text: "Del koden med gjengen:" }),
     el("div", { class: "code-card" }, codeText, copyButton, copyStatus),

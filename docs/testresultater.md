@@ -471,3 +471,23 @@ Mads leverte originalfilen. Lagt inn uendret som `public/img/pub.webp` (264 846 
 | Edge (headless), samme 25 målinger | 0 med vannrett rulling, 0 trykkflater under 44 px |
 
 Forsiden er sett med bildet i Edge på 360 px (foto 16:9 over overskriften) og 1000 px (foto til venstre, handlinger til høyre). Fortsatt ikke kontrollert: manuell nettleserkontroll med mus og tastatur, skjermleser og ekte zoom (som over).
+
+## Retting etter Codex' kontroll av `d60e45b` (issue #13 og kontrastdekning)
+
+Utgangspunkt `d60e45b`, 260/260. Node v24.21.0, ingen filtrering.
+
+| Kommando | Resultat |
+| --- | --- |
+| `npm test` | `tests 293`, `suites 46`, `pass 293`, `fail 0`, `cancelled 0`, `skipped 0` |
+| `npm run format:check` | «All matched files use Prettier code style!» |
+| `git diff --check` | Ingen funn |
+
+260 → 293 (+33): `tests/ikoner.test.js` 7, `tests/kontrast.test.js` 26. Ingen eksisterende test er endret, fjernet eller svekket. `tests/fasit.test.js` (issue #12, alle mutasjoner) består uendret.
+
+**Issue #13.** Regresjonstestene kjører `icon()` direkte (8 arvede navn: `__proto__`, `constructor`, `toString`, `hasOwnProperty`, `valueOf`, `isPrototypeOf`, `toLocaleString`, `__defineGetter__`, og 6 vanlige ukjente navn inkludert tom streng, `fallback` og `check`), og gjennom oppsettvisningen (seks kort, valg og teller) og spillervisningen (fire spørsmål i `__proto__`, `constructor`, `toString` og et ordinært ukjent navn). De definerte kategoriene beholder egne, forskjellige ikoner.
+
+**Bekreftet at testene fanger den opprinnelige feilen:** `public/icons.js` og `public/app.js` ble midlertidig satt tilbake til `d60e45b`, og `tests/ikoner.test.js` kjørt: **6 feilet, 1 bestod**. Fem av de seks feilet med `TypeError: spec.d is not iterable` (direkte oppslag, dekor-test, oppsett ×2, spiller). Den sjette (hakeikonet) feilet fordi `checkIcon` ikke fantes i den gamle koden, altså av en annen grunn, og regnes ikke som bevis. Testen som bestod, er den om definerte kategorier. Rettelsen ble så gjenopprettet: 7 av 7.
+
+**Kontrastdekning.** Codex' eksakte mutasjon (`.answer { color: var(--accent) }` → `var(--surface-raised)`) ble gjort i selve `public/styles.css`: den gamle `tilgjengelighet.test.js` bestod fortsatt (40/40, som Codex rapporterte for 39), mens den nye `kontrast.test.js` feilet med «fasit: svar: surface-raised mot surface-raised er 1.00:1, kreves 4.5:1». CSS-en ble gjenopprettet og er uendret i commit. I tillegg 20 mutasjoner på parse-nivå (svar, kildelenke, kildetekst, kategori på spørsmålskort, kode, primærknapp ×2, fasitkort, spørsmålskort, deaktivert valg, feil, ingress, valgkortkant, kodefeltkant, fokus på kort, fokus i toppfelt, fremdriftsfyll, valgt nivå, hake, logo): alle 20 oppdaget med forventet melding. Dekningstesten fanger en ny, ikke vurdert fargedeklarasjon (`.ny-komponent { color: accent }`).
+
+**Ikke kontrollert:** ingen ny nettleserkjøring. Pubfoto, design og fargeverdier er uendret, så Edge-målingene fra forrige runde gjelder fortsatt, men er ikke gjentatt. Manuell kontroll hos produkteier gjenstår som før.
