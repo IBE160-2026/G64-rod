@@ -21,9 +21,12 @@
 - [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — Codex kontrollerer PR #7 (S2)
 - [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — Legg full eksport av Claude Code-økten for S2 i docs/ki-okter/
 - [x] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — S3: erstatt midlertidig startvisning med forsiden (S2-08) (løst 2026-12-13 i S3, venter kontroll)
-- [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — S4: «Start quiz» i visning 3 og visning av valg etter ny innlasting (S2-08)
+- [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — S4: «Start quiz» i visning 3 og visning av valg etter ny innlasting (S2-08) (løst 2026-12-13 i S4, venter kontroll)
 - [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — Codex etterkontrollerer rettingen av issue #8 (772a20a)
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Mads godkjenner S3-04 (minimal spørsmålsvisning før S4)
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Manuell nettlesertest av visning 1 og K05 (to faner)
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Codex kontrollerer S3-PR
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Codex etterkontrollerer rettingen av issue #10 og produkteier kjører nettlesertest på nytt
+- [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Manuell nettlesertest av S4 (360 px/desktop, tastatur, fokus, skjermleser)
+- [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — README med skjermbilde (FR-10) mangler
+- [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Codex kontrollerer S4-PR
