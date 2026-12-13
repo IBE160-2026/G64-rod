@@ -1,0 +1,58 @@
+# KI-økt: S1 – Spørsmålsbank, database og import (Claude Code)
+
+| | |
+| --- | --- |
+| Dato | 13.12.2026 |
+| Rolle | Claude Code, programmerer |
+| Verktøy og modell | Claude Code (CLI i WSL), modell Claude Opus 5.5 |
+| Fase | S1, påbegynt med fixture (B-05) |
+| SHA før arbeidet | `8d947e4` (`main`, merge av PR #2) |
+| Branch | `s1-sporsmalsbank` |
+| K-ID | K01 og K02 (automatisk del, med fixture), tidlig K09, K10 |
+
+## Prompt fra Mads (ordrett)
+
+> P2 er godkjent etter Codex sin etterkontroll og merget.
+>
+> Start S1 etter godkjent story i GitHub. Følg K01–K02 og tidlig K09.
+>
+> - Synkroniser lokal main og opprett egen S1-branch.
+> - Bygg Node/Express-infrastruktur, SQLite-skjema, automatisk import, datavalidering og automatiserte tester.
+> - Bruk den godkjente JSON-datakontrakten. Benytt separat testdatasett frem til den faktiske spørsmålsbanken er tilgjengelig.
+> - Dokumenter lokal oppstart i README.
+> - Korriger referansen til AD-1–AD-11 i epics.md.
+> - Oppdater Notion med avsluttet P2 og påbegynt S1.
+>
+> Arbeid selvstendig innenfor godkjent arkitektur. Ikke bruk tid på å revurdere tidligere beslutninger.
+>
+> S1 kan ikke lukkes før den faktiske spørsmålsbanken er godkjent, importert og testet. Ikke start S2.
+>
+> Rapporter resultat, teststatus, eventuelle blokkeringer og nødvendige beslutninger.
+
+## Hva Claude Code gjorde
+
+1. Synkroniserte `main` (fast-forward til `8d947e4`) og opprettet `s1-sporsmalsbank`.
+2. Leste S1 i `epics.md`, datakontrakten, arkitekturen (AD-1–AD-11), PRD FR-1–FR-3 og FR-10 og `docs/beslutninger.md`. Leste Notion 01 og 09 for status. P1-banken var ikke godkjent, så arbeidet ble gjort mot fixture.
+3. Skrev plan og forventede testresultater før koding (gjengitt i PR-en).
+4. Implementerte oppsett, skjema, validering, import, dekning og minimal server etter arkitekturen. Genererte en fixture med 75 tydelig merkede testspørsmål med et engangsskript utenfor repoet. Fixturen dekker 4, 5 og 6 spørsmål per kategori og nivå.
+5. Skrev tester for alle akseptansetestene i S1 som kan kjøres uten den faktiske banken, kjørte `npm run format` og `npm test`, og kontrollerte en ren klon.
+6. Skrev README, rettet AD-referansen i `epics.md` og dokumenterte implementeringsvalg (S1-01–S1-08) og testresultater.
+
+## Commits
+
+| SHA | Melding |
+| --- | --- |
+| `0e7afea` | feat: Node 24-oppsett med Express, Prettier og testskript (S1, K09) |
+| `103df3b` | feat: skjema, validering, automatisk import og dekningsmatrise (S1, K01, K02) |
+| `45980a8` | test: validering, valgbarhet, import, omstart og oppstart med fixture (S1) |
+
+Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullstendig liste.
+
+## Beslutninger og forslag
+
+- Implementeringsvalg S1-01–S1-08 i `docs/beslutninger.md`. S1-04 (trimming), S1-05 (normalisering med symboler) og S1-06 (tom array avvises) er til bekreftelse hos Mads.
+- Ingen KI-forslag er avvist i økten.
+
+## Mangler
+
+- Full eksport av Claude Code-økten er ikke lagt ved. Økten er gjengitt med ordrett prompt og sammendrag av handlingene. Samme mangel gjelder P2 (åpent punkt i `.logs/`).
