@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
+import { createServer } from "node:net";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 import { DatabaseSync } from "node:sqlite";
@@ -97,6 +98,27 @@ describe("oppstart", () => {
     assert.equal(db.prepare("SELECT COUNT(*) AS n FROM questions").get().n, 0);
     db.close();
   });
+});
+
+test("opptatt port: avslutter med feilkode og forståelig melding, uten TypeError", async (t) => {
+  const blocker = createServer();
+  await new Promise((resolve) => blocker.listen(0, resolve));
+  t.after(() => blocker.close());
+  const { port } = blocker.address();
+  const dbPath = join(tempDir(t), "pubquiz.db");
+  const result = await startServer({
+    PORT: String(port),
+    PUBQUIZ_DB: dbPath,
+    PUBQUIZ_QUESTIONS: FIXTURE,
+  });
+  assert.equal(result.exitCode, 1);
+  assert.match(
+    result.stderr,
+    new RegExp(
+      `Kunne ikke starte webserveren på port ${port} \\(EADDRINUSE\\)`,
+    ),
+  );
+  assert.doesNotMatch(result.stderr, /TypeError/);
 });
 
 test("konfigurasjon har standardverdier uten .env (AD-9)", () => {

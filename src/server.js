@@ -49,7 +49,18 @@ export function start(config = loadConfig()) {
     `Dekningsmatrise (kategori × nivå):\n${formatCoverage(questions)}`,
   );
   const app = createApp({ db });
-  const server = app.listen(config.port, () => {
+  // Express 5 sender feilen til callbacken hvis porten ikke kan åpnes (for eksempel
+  // EADDRINUSE eller EPERM). Da avslutter appen med en forståelig melding og feilkode.
+  const server = app.listen(config.port, (error) => {
+    if (error) {
+      console.error(
+        `Kunne ikke starte webserveren på port ${config.port} (${error.code ?? error.message}). ` +
+          "Er porten i bruk? Velg en annen port, for eksempel PORT=3001 npm start.",
+      );
+      db.close();
+      process.exitCode = 1;
+      return;
+    }
     console.log(`PubQuiz kjører på http://localhost:${server.address().port}`);
   });
   return { app, server, db };
