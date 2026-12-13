@@ -10,7 +10,14 @@ import {
   loadQuestions,
   openDatabase,
 } from "../src/database.js";
-import { FIXTURE, loadFixture, tempDir, writeJson } from "./helpers.js";
+import { selectableCategories } from "../src/quiz.js";
+import {
+  FIXTURE,
+  loadFixture,
+  makeQuestions,
+  tempDir,
+  writeJson,
+} from "./helpers.js";
 
 const count = (db, table) =>
   db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n;
@@ -49,6 +56,28 @@ describe("import ved tom database", () => {
       "source_url",
     ]);
     assert.equal(Object.hasOwn(loadQuestions(db)[0], "kommentar"), false);
+  });
+
+  test("kategorinavn som «__proto__» og «constructor» importeres og telles (issue #6)", (t) => {
+    const data = [
+      ...makeQuestions("__proto__", 1, 5, "p"),
+      ...makeQuestions("constructor", 1, 5, "c"),
+    ];
+    const db = openDatabase(":memory:");
+    importIfEmpty(db, writeJson(tempDir(t), "q.json", data));
+    const stored = loadQuestions(db);
+    assert.equal(stored.length, 10);
+    assert.deepEqual(
+      db
+        .prepare("SELECT name FROM categories ORDER BY name")
+        .all()
+        .map((r) => r.name),
+      ["__proto__", "constructor"],
+    );
+    assert.deepEqual(selectableCategories(stored, 1), [
+      "__proto__",
+      "constructor",
+    ]);
   });
 
   test("foreign keys er slått på", () => {

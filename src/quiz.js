@@ -11,23 +11,31 @@ export const DIFFICULTY_LABELS = { 1: "Lett", 2: "Middels", 3: "Vanskelig" };
 
 const byName = (a, b) => a.localeCompare(b, "nb");
 
-// Dekningsmatrise (kategori × nivå): { categories: [navn], counts: { navn: { 1: n, 2: n, 3: n } } }
+// Dekningsmatrise (kategori × nivå):
+// { categories: [navn], counts: Map<navn, { 1: n, 2: n, 3: n }> }
+// Kategorinavn er data og brukes derfor som nøkler i en Map, ikke som egenskaper i et
+// vanlig objekt. Da fungerer alle gyldige navn, også «__proto__», «constructor» og
+// «toString» (issue #6). Bare nivåene 1–3 telles.
 export function coverage(questions) {
-  const counts = {};
+  const counts = new Map();
   for (const { category, difficulty } of questions) {
-    counts[category] ??= Object.fromEntries(
-      DIFFICULTIES.map((level) => [level, 0]),
-    );
-    counts[category][difficulty] += 1;
+    if (!DIFFICULTIES.includes(difficulty)) continue;
+    if (!counts.has(category)) {
+      counts.set(
+        category,
+        Object.fromEntries(DIFFICULTIES.map((level) => [level, 0])),
+      );
+    }
+    counts.get(category)[difficulty] += 1;
   }
-  return { categories: Object.keys(counts).sort(byName), counts };
+  return { categories: [...counts.keys()].sort(byName), counts };
 }
 
 // Kategorier med minst fem spørsmål på nivået, sortert alfabetisk.
 export function selectableCategories(questions, difficulty) {
   const { categories, counts } = coverage(questions);
   return categories.filter(
-    (name) => counts[name][difficulty] >= MIN_QUESTIONS_PER_CATEGORY,
+    (name) => counts.get(name)[difficulty] >= MIN_QUESTIONS_PER_CATEGORY,
   );
 }
 
@@ -51,7 +59,7 @@ export function formatCoverage(questions) {
   const rows = categories.map((name) => [
     name,
     ...DIFFICULTIES.map((level) => {
-      const n = counts[name][level];
+      const n = counts.get(name)[level];
       return n >= MIN_QUESTIONS_PER_CATEGORY
         ? String(n)
         : `${n} (ikke valgbar)`;

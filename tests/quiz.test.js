@@ -60,8 +60,8 @@ describe("fixture", () => {
   test("dekningsmatrisen teller per kategori og nivå", () => {
     const { categories, counts } = coverage(bank);
     assert.equal(categories.length, 5);
-    assert.deepEqual(counts["Testkategori E"], { 1: 6, 2: 4, 3: 6 });
-    assert.deepEqual(counts["Testkategori D"], { 1: 5, 2: 5, 3: 4 });
+    assert.deepEqual(counts.get("Testkategori E"), { 1: 6, 2: 4, 3: 6 });
+    assert.deepEqual(counts.get("Testkategori D"), { 1: 5, 2: 5, 3: 4 });
   });
   test("valgbare kategorier per nivå", () => {
     assert.equal(selectableCategories(bank, 1).length, 5);
@@ -84,5 +84,53 @@ describe("fixture", () => {
       ["A", "B", "C"].flatMap((c) => makeQuestions(c, 1, 5)),
     );
     assert.match(text, /3\s+\(nivå ikke brukbart\)|3 \(nivå ikke brukbart\)/);
+  });
+});
+
+describe("kategorinavn som kolliderer med innebygde JavaScript-egenskaper (issue #6)", () => {
+  const names = [
+    "__proto__",
+    "constructor",
+    "toString",
+    "hasOwnProperty",
+    "valueOf",
+    "prototype",
+    "isPrototypeOf",
+    "__defineGetter__",
+  ];
+
+  for (const name of names) {
+    test(`«${name}» telles og er valgbar med fem spørsmål`, () => {
+      const bank = makeQuestions(name, 1, 5, `k${names.indexOf(name)}`);
+      const { categories, counts } = coverage(bank);
+      assert.deepEqual(categories, [name]);
+      assert.deepEqual(counts.get(name), { 1: 5, 2: 0, 3: 0 });
+      assert.deepEqual(selectableCategories(bank, 1), [name]);
+    });
+  }
+
+  test("fire slike kategorier gir brukbart nivå og vises i matrisen", () => {
+    const four = ["__proto__", "constructor", "toString", "valueOf"];
+    const bank = four.flatMap((c, i) => makeQuestions(c, 1, 5, `k${i}`));
+    assert.deepEqual(usableDifficulties(bank), [1]);
+    const text = formatCoverage(bank);
+    for (const name of four)
+      assert.match(text, new RegExp(`^${name}\\s+\\| 5`, "m"));
+    assert.match(text, /Valgbare kategorier\s+\| 4\s/);
+  });
+
+  test("fire spørsmål i «__proto__» er fortsatt ikke valgbar", () => {
+    assert.deepEqual(
+      selectableCategories(makeQuestions("__proto__", 1, 4), 1),
+      [],
+    );
+  });
+
+  test("beregningen endrer ikke innebygde objekter", () => {
+    coverage(names.flatMap((c, i) => makeQuestions(c, 2, 5, `k${i}`)));
+    assert.equal(Object[2], undefined);
+    assert.equal(Object.prototype[2], undefined);
+    assert.equal({}.constructor, Object);
+    assert.equal(Object.getPrototypeOf({}), Object.prototype);
   });
 });
