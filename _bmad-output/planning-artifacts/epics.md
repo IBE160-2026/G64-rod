@@ -113,7 +113,7 @@ slik at alle i gjengen spiller den samme quizen uten å styre hverandre.
 
 **K-ID:** K05 og K06. **FR:** FR-6, FR-7 og FR-3 (omstart). **Avhenger av:** S2 merget.
 
-**Innhold:** `GET /api/quizzes/:code`, normalisering og validering av kode, visning 1 (Forside med kodefelt og feiltilstander) og lagring av fremdrift i `sessionStorage`.
+**Innhold:** `GET /api/quizzes/:code`, normalisering og validering av kode, visning 1 (Forside med kodefelt og feiltilstander) og lagring av fremdrift i `sessionStorage`. Oppfølging av S2-08: den midlertidige startvisningen fra S2 erstattes av visning 1.
 
 **Akseptansetester:**
 
@@ -131,7 +131,7 @@ slik at gjengen kan avgjøre svarene på en troverdig måte.
 
 **K-ID:** K07 og K08. **FR:** FR-8, FR-9 og FR-10 (README med skjermbilde). **Avhenger av:** S3 merget.
 
-**Innhold:** visning 4 (Quizspiller) og 5 (Fasit), endelig stil etter DESIGN.md, tilgjengelighet, alle tilstander og README med skjermbilde.
+**Innhold:** visning 4 (Quizspiller) og 5 (Fasit), endelig stil etter DESIGN.md, tilgjengelighet, alle tilstander og README med skjermbilde. Oppfølging av S2-08: visning 3 får «Start quiz» og viser nivå og kategorier også etter ny innlasting.
 
 **Akseptansetester:**
 

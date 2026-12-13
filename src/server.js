@@ -1,16 +1,30 @@
-// Inngang for `npm start`: oppretter databasen, importerer banken ved behov og serverer public/.
-// API-rutene kommer i S2 og S3.
+// Inngang for `npm start`: oppretter databasen, importerer banken ved behov, serverer
+// public/ og API-et. S2: GET /api/options og POST /api/quizzes. Oppslag kommer i S3.
 
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import {
+  CodeUnavailableError,
   ImportError,
   importIfEmpty,
   loadQuestions,
   openDatabase,
+  saveQuiz,
 } from "./database.js";
-import { formatCoverage } from "./quiz.js";
+import {
+  buildQuiz,
+  coverage,
+  defaultRng,
+  DIFFICULTIES,
+  DIFFICULTY_LABELS,
+  formatCoverage,
+  generateCode,
+  MIN_QUESTIONS_PER_CATEGORY,
+  resolveSelection,
+  SelectionError,
+  usableDifficulties,
+} from "./quiz.js";
 
 export const PROJECT_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PUBLIC_DIR = fileURLToPath(new URL("../public", import.meta.url));
@@ -27,11 +41,98 @@ export function loadConfig(env = process.env) {
   };
 }
 
-export function createApp({ db }) {
+// Feilformat fra arkitekturen: { error: { code, message } }. Meldingen kan vises direkte.
+const sendError = (res, status, code, message) =>
+  res.status(status).json({ error: { code, message } });
+
+// Nivåer og kategorier med valgbarhet, til oppsettet (FR-2, FR-4).
+export function options(questions) {
+  const { categories, counts } = coverage(questions);
+  const usable = usableDifficulties(questions);
+  return {
+    difficulties: DIFFICULTIES.map((level) => ({
+      level,
+      label: DIFFICULTY_LABELS[level],
+      usable: usable.includes(level),
+      categories: categories.map((name) => ({
+        name,
+        count: counts.get(name)[level],
+        selectable: counts.get(name)[level] >= MIN_QUESTIONS_PER_CATEGORY,
+      })),
+    })),
+  };
+}
+
+// rng og makeCode kan injiseres i tester (AD-4, AD-6).
+export function createApp({ db, rng = defaultRng, makeCode } = {}) {
   const app = express();
   app.disable("x-powered-by");
   app.locals.db = db;
+  // Banken endres ikke mens appen kjører (AD-3), så den leses én gang.
+  const questions = loadQuestions(db);
+  const createCode = makeCode ?? (() => generateCode(rng));
+
   app.use(express.static(PUBLIC_DIR));
+  app.use("/api", express.json({ limit: "10kb" }));
+
+  app.get("/api/options", (req, res) => {
+    res.json(options(questions));
+  });
+
+  // Serveren validerer alt på nytt (AD-5), trekker og stokker (AD-4) og lagrer
+  // atomisk (AD-6).
+  app.post("/api/quizzes", (req, res) => {
+    let selection;
+    try {
+      selection = resolveSelection(questions, req.body, rng);
+    } catch (error) {
+      if (!(error instanceof SelectionError)) throw error;
+      return sendError(res, 400, error.code, error.message);
+    }
+    const { difficulty, categories, mixed } = selection;
+    const quiz = buildQuiz(questions, difficulty, categories, rng);
+    const code = saveQuiz(
+      db,
+      { difficulty, mixed, questionIds: quiz.map((q) => q.id) },
+      { makeCode: createCode },
+    );
+    res.status(201).json({ code, difficulty, categories });
+  });
+
+  app.use("/api", (req, res) =>
+    sendError(res, 404, "NOT_FOUND", "Fant ikke denne adressen."),
+  );
+
+  // Feil fra JSON-tolkingen og uventede feil gis i samme format, uten detaljer.
+  app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    if (error.type === "entity.parse.failed") {
+      return sendError(
+        res,
+        400,
+        "INVALID_JSON",
+        "Forespørselen kunne ikke leses. Prøv igjen.",
+      );
+    }
+    if (error.type === "entity.too.large") {
+      return sendError(res, 413, "TOO_LARGE", "Forespørselen er for stor.");
+    }
+    if (error instanceof CodeUnavailableError) {
+      return sendError(
+        res,
+        503,
+        "CODE_UNAVAILABLE",
+        "Klarte ikke å lage en ledig kode. Prøv igjen.",
+      );
+    }
+    console.error(error);
+    return sendError(
+      res,
+      500,
+      "SERVER_ERROR",
+      "Noe gikk galt i PubQuiz. Prøv igjen.",
+    );
+  });
   return app;
 }
 

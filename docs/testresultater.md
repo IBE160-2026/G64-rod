@@ -166,3 +166,73 @@ Valgbare kategorier | 6      | 6         | 6
 - Uavhengig etterkontroll fra Codex av `da4c957` og dokumentasjonen.
 - Mads' endelige godkjenning av datasettet (K01, faglig del) og merge.
 - Valgfritt: skjermbildene fra produkteierens lokale kontroll arkiveres i `docs/p1-kontroll/bevis/`.
+
+## S2 – Opprett quiz (K03, K04)
+
+Branch `s2-quizmotor` fra `4b8b5ae`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `tests/fixtures/questions-valid.json` (fem testkategorier; nivå 1 har fem valgbare kategorier, nivå 2 og 3 har fire). Regresjon også mot den godkjente `data/questions.json`.
+
+### Automatiske tester
+
+Kommando: `npm test`. Resultat 13.12.2026 på `29d77a9`:
+
+```text
+ℹ tests 144
+ℹ suites 23
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+De 90 testene fra S1 består uendret (regresjon). Nye testfiler: `tests/quizmotor.test.js` (24 tester, rene funksjoner) og `tests/opprett.test.js` (30 tester, database og API mot `app.listen(0)`). `npm run format:check`: «All matched files use Prettier code style!»
+
+| K-ID | Akseptansetest i `epics.md` | Testfil | Resultat |
+| --- | --- | --- | --- |
+| K03 | Tre, fem, to like og ukjente kategorier gir 400 med forståelig melding, og ingen quiz lagres (`quizzes` og `quiz_questions` er tomme etter hver forespørsel). | `opprett.test.js`, `quizmotor.test.js` | Bestått |
+| K03 | Nivå 0, 4, `"x"`, `"2"` og manglende nivå gir 400. | `opprett.test.js`, `quizmotor.test.js` | Bestått |
+| K03, K02 | Ikke-valgbar kategori på valgt nivå gir 400 (Testkategori E på nivå 2, Testkategori D på nivå 3). Nivå med for få kategorier gir 400 og vises som ikke brukbart i `/api/options`. | `opprett.test.js`, `quizmotor.test.js` | Bestått |
+| K03 | Ugyldig JSON, tomt objekt, array og `mixed` sammen med kategorier gir 400. | `opprett.test.js`, `quizmotor.test.js` | Bestått |
+| K03 | «Godt og blandet»: 200 quizer via API på nivå 1 (fem valgbare kategorier). Alle har fire ulike valgbare kategorier, de lagrede spørsmålene tilhører de samme fire, og minst to ulike kombinasjoner forekommer. | `opprett.test.js` | Bestått |
+| K04 | Gyldig valg gir 201 med kode, 20 unike spørsmål, fem per kategori, alle på valgt nivå, og posisjon 1–20 lagret. | `opprett.test.js`, `quizmotor.test.js` (50 quizer per nivå med fixturen) | Bestått |
+| K04, B-09 | Fast fixture med 20 kjente ID-er (fem per kategori) og generatoren med sekvensen `3,1,4,1,5,9,…` gir nøyaktig `B3 G3 A3 B4 G4 B1 A1 G1 G2 D1 G5 D4 D2 D3 D5 B5 A4 B2 A2 A5` etter 35 kall. Fasiten er regnet ut på forhånd med en egen Python-implementasjon av Fisher–Yates, ikke med koden som testes. En liten stokking av fem elementer er i tillegg sporet for hånd i testen. | `quizmotor.test.js` | Bestått |
+| K04, B-09 | Lagret rekkefølge (posisjon 1–20) er lik rekkefølgen `buildQuiz` returnerte, både direkte og via API med samme deterministiske generator. | `opprett.test.js` | Bestått |
+| K04, B-09 | Fem oppslag av samme kode gir samme rekkefølge. Ukjent kode gir `null`. | `opprett.test.js` | Bestått |
+| K04 | 1000 nye koder samsvarer med `^[A-HJ-NP-Z2-9]{6}$`. Alfabetet har 32 tegn uten 0, O, 1 og I. | `quizmotor.test.js` | Bestått |
+| K04 | Første kode finnes fra før: quizen får en annen kode, direkte og via API. Alle 10 forsøk kolliderer: opprettelsen feiler med `CodeUnavailableError` (API: 503 og forståelig melding), og ingenting nytt lagres. | `opprett.test.js` | Bestått |
+| K04, AD-6 | Feil midt i lagringen (ukjent spørsmåls-ID på posisjon 20) gir ROLLBACK uten quiz og uten koblinger. Feil antall, doble ID-er og kode med feil format avvises før lagring. | `opprett.test.js` | Bestått |
+| Regresjon | Den godkjente banken: alle tre nivåene gir gyldig quiz med valgte kategorier og med «Godt og blandet». | `opprett.test.js` | Bestått |
+
+### Manuelle kontroller (Claude Code, 13.12.2026)
+
+| Kontroll | Resultat |
+| --- | --- |
+| `npm start` med den godkjente banken. `/`, `/app.js`, `/styles.css` og `/api/options` gir 200 med riktig innholdstype. Ukjent `/api`-adresse gir 404 i JSON. | OK |
+| `curl -X POST /api/quizzes` med `{"difficulty":3,"mixed":true}` mot den godkjente banken. | 201, kode `BVWJLF`, fire ulike kategorier |
+| `node --check public/app.js` | OK |
+
+### Ikke kjørt
+
+- **Visning 2 og 3 i nettleser.** Miljøet til Claude Code har ingen nettleser. Klikkflyten er ikke prøvd av Claude Code: nivåvalg, deaktivering ved fire valgte, telleren 0–4, «Godt og blandet», kopiering og feilmeldinger. Den må kontrolleres manuelt av Mads eller Codex. Full kontroll av 360 px, tastatur og kontrast hører til S4 (K07).
+
+### Etter Codex' kontroll av `71abbc3` (issue #8, 13.12.2026)
+
+**Avvik:** Kodevisningen kunne vise feil nivå. Etiketten ble satt med `current().label` etter at svaret på `POST /api/quizzes` kom. Byttet brukeren nivå mens forespørselen ventet, viste visningen det nye nivået, mens quizen var lagret med det opprinnelige.
+
+**Retting (`772a20a`):** Etiketten utledes nå fra `difficulty` i serverens svar, med `createQuiz` og `levelLabel` i den nye rene modulen `public/quiz-client.js`. `public/app.js` bruker modulen. Ingen andre funksjonsendringer.
+
+**Regresjonstest (`tests/klient.test.js`, 3 tester):** Den kontrollerte forespørselen holdes ventende. Skjemaet bytter fra Lett til Middels, og deretter kommer svaret med `difficulty: 1`. Testen krever at forespørselen ble sendt med nivå 1 og at etiketten er «Lett», ikke etiketten for nivået som er valgt nå. I tillegg: etiketten følger serverens nivå for alle tre nivåene, og en feil fra forespørselen sendes videre. Testen kjører den rene modulen uten DOM. Visningen i nettleser er fortsatt ikke kjørt av Claude Code.
+
+Kommando: `npm test`. Resultat på `772a20a`:
+
+```text
+ℹ tests 147
+ℹ suites 23
+ℹ pass 147
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+`npm run format:check`: «All matched files use Prettier code style!». `/quiz-client.js` serveres med 200 og `text/javascript`.

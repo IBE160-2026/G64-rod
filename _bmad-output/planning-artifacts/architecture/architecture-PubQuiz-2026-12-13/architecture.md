@@ -111,7 +111,7 @@ flowchart TD
 | Moduler | ES-moduler (`"type": "module"`), filnavn med små bokstaver |
 | Navn i API | JSON-felt i `snake_case` som i datakontrakten (`source_url`) |
 | ID-er | Spørsmål: `id` fra JSON (tekst). Kategori og quiz: heltall i databasen, ikke eksponert. Quiz identifiseres utad bare med kode. |
-| Feilformat | `{"error": {"code": "INVALID_CODE", "message": "Koden har seks tegn, bokstaver og tall."}}` med 400 eller 404. Meldingen kan vises direkte. |
+| Feilformat | `{"error": {"code": "INVALID_CODE", "message": "Koden har seks tegn, bokstaver og tall."}}` med 400 eller 404 ved feil i forespørselen. Serverfeil har samme format: 503 når ingen ledig kode ble funnet, og 500 ved uventet feil (S2-04). Meldingen kan vises direkte. |
 | SQL | Bare parametriserte spørringer (`prepare(...).run(...)`), aldri strengsammensetting |
 | HTML | Innhold settes med `textContent`, ikke `innerHTML`. Kilde-URL-er godtas bare med `http:` eller `https:`. |
 | Logging | `console` ved oppstart: port, database og dekningsmatrise. Ingen logging av brukerinput. |
@@ -123,7 +123,7 @@ flowchart TD
 | Metode og sti | Inn | Ut | Feil |
 | --- | --- | --- | --- |
 | `GET /api/options` | – | `{ difficulties: [{ level, label, usable, categories: [{ name, count, selectable }] }] }` | – |
-| `POST /api/quizzes` | `{ difficulty, categories: [4 navn] }` eller `{ difficulty, mixed: true }` | `201 { code, difficulty, categories }` | 400 ved ugyldige valg |
+| `POST /api/quizzes` | `{ difficulty, categories: [4 navn] }` eller `{ difficulty, mixed: true }` | `201 { code, difficulty, categories }` | 400 ved ugyldige valg eller ugyldig JSON, 503 `CODE_UNAVAILABLE` når ingen ledig kode finnes etter 10 forsøk (AD-6), 500 ved uventet feil (S2-04) |
 | `GET /api/quizzes/:code` | – | `{ code, difficulty, questions: [{ position, id, category, question, answer, source_url }] }` (20, ordnet) | 400 ved feil format, 404 ved ukjent kode |
 
 Svar og kilde sendes med spørsmålene, og fasiten vises i nettleseren først etter spørsmål 20. Det er godt nok for en vennequiz uten poeng. Å skjule svarene på serveren ble vurdert og valgt bort.
