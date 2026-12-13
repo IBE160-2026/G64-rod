@@ -456,7 +456,18 @@ I tillegg: skjermbilder tatt og sett gjennom i 360 px bredde for alle fem visnin
 - **Manuell kontroll i vanlig nettleser med mus og tastatur.** Fokusringen er sett på et kort med programmatisk `focus()`, ikke med en ekte tabulatorsekvens. Hele tastaturflyten fra forside til fasit er ikke gått gjennom for hånd.
 - **Skjermleser** (oppleselse av `#announce`, valgkort, ikoner) er ikke prøvd.
 - **Ekte 200 % zoom** er etterlignet med 180 px bred visningsflate, ikke med nettleserens zoom. Ingen måling med lange spørsmål i nettleser (lange spørsmål er bare sjekket statisk og i simulert DOM).
-- **Pubfotoet** finnes ikke i repoet, så forsiden er ikke sett med bildet.
 - Safari, Firefox og mobil er ikke prøvd. `:has()` er nødvendig for nivåvalgets markering (S4-11).
 - Kontrast er beregnet fra fargekodene, ikke målt på rendret skjerm.
 - Samlet Codex-kontroll og produkteiers lokale fulltest på endelig SHA.
+
+### Pubfoto lagt inn (13.12.2026, senere samme kveld)
+
+Mads leverte originalfilen. Lagt inn uendret som `public/img/pub.webp` (264 846 byte, `Content-Type: image/webp` fra `npm start`) og koblet til forsidens `.hero` via `--hero-image`.
+
+| Kommando | Resultat |
+| --- | --- |
+| `npm test` | `tests 260`, `pass 260`, `fail 0` (ny test: filen er WebP og er bare koblet til `.hero`; testen om eksterne ressurser tillater nå bare `url("img/pub.webp")`) |
+| `npm run format:check` | OK |
+| Edge (headless), samme 25 målinger | 0 med vannrett rulling, 0 trykkflater under 44 px |
+
+Forsiden er sett med bildet i Edge på 360 px (foto 16:9 over overskriften) og 1000 px (foto til venstre, handlinger til høyre). Fortsatt ikke kontrollert: manuell nettleserkontroll med mus og tastatur, skjermleser og ekte zoom (som over).

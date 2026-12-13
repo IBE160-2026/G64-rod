@@ -35,7 +35,7 @@ Gammel pub-atmosfære (mørkt treverk, varmt lys, messing) kombinert med moderne
 
 - **Toppfelt:** felles for alle visninger. Ravgul flate med svart logo: to snakkebobler (spørsmålstegn og hake), en vertikal skillelinje og ordmerket «PubQuiz». Hele feltet er en lenke til forsiden. Bunnteksten er «PubQuiz · 2026».
 - **Logo og ikoner:** lokal SVG, tegnet i koden (`public/index.html`, `public/icons.js`). Ingen eksterne ressurser og ingen nedlastede fonter.
-- **Pubfoto:** brukes bare på forsiden. Produkteier opplyser at bildet er KI-generert av ChatGPT og har godkjent bruken. Filen er ikke levert til repoet ennå. Inntil videre vises en varm lysflate på samme plass (se README, «Pubfoto»).
+- **Pubfoto:** brukes bare på forsiden (`public/img/pub.webp`, lokal fil som CSS-bakgrunn, dekor). Produkteier opplyser at bildet er KI-generert av ChatGPT og har godkjent bruken. Ingen andre bilder.
 - **Ingen grønnfarge.** Ingen animasjoner.
 
 ## Farger og kontrast

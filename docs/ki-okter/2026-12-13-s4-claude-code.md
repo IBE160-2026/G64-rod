@@ -50,3 +50,6 @@ Prompt 2: «Arbeidsordre: S4 – Quizspiller og fasit (K07–K08) … Ett spørs
 - Den foreslåtte rammefargen `#665747` ble ikke brukt til viktige grenser fordi den ikke når 3:1 (S4-13).
 
 **Resultat:** se `docs/beslutninger.md` (S4-08–S4-14) og `docs/testresultater.md`. 259/259 tester, formatkontroll OK, 0 av 25 nettlesermålinger med vannrett rulling. Åpent: pubfoto, manuell nettleserkontroll, README-skjermbilder.
+
+**Tillegg (samme kveld):** Mads ga stien til pubfotoet i en ny melding («Her er bildet som skal brukes som forside bilde»). Filen ble sett gjennom (interiør, ingen tydelige personer), kopiert uendret til `public/img/pub.webp` og koblet til forsiden. S4-09 oppdatert, 260/260 tester.
+

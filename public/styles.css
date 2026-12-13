@@ -25,8 +25,8 @@
   line-height: 1.5;
   color: var(--ink-primary);
   background: var(--surface-base);
-  /* Pubfoto (kun forsiden): legg filen i public/img/ og sett for eksempel
-     --hero-image: url("img/pub.jpg"); Se README. Uten bilde vises en varm lysflate. */
+  /* Pubfoto, kun på forsiden (lokal fil, se README). */
+  --hero-image: url("img/pub.webp");
 }
 
 *,

@@ -263,10 +263,13 @@ describe("fokus, trykkflater og layout (statisk kontroll av CSS, ikke nettleser)
 });
 
 describe("ingen eksterne ressurser (lokal SVG, systemfonter)", () => {
-  test("HTML og CSS laster ingenting fra nett, og CSS har ingen url()", () => {
+  test("HTML og CSS laster ingenting fra nett, og eneste url() er det lokale pubfotoet", () => {
     assert.doesNotMatch(html, /(?:src|href)=["']?(?:https?:)?\/\//);
     assert.doesNotMatch(html, /https?:\/\//);
-    assert.doesNotMatch(cssCode, /https?:\/\/|@import|@font-face|url\(/);
+    assert.doesNotMatch(cssCode, /https?:\/\/|@import|@font-face/);
+    // Eneste url() er det lokale pubfotoet, uten skjema eller dobbel skråstrek.
+    const urls = [...cssCode.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1]);
+    assert.deepEqual(urls, ['"img/pub.webp"']);
   });
 
   test("ikonkoden nevner bare SVG-navnerommet, aldri en adresse som hentes", () => {
@@ -304,5 +307,25 @@ describe("toppfelt og bunntekst (felles for alle visninger)", () => {
     }
     assert.match(html, /id="announce"[^>]*aria-live="polite"/);
     assert.match(html, /<html lang="nb">/);
+  });
+});
+
+describe("pubfoto (kun forsiden)", () => {
+  test("filen finnes, er WebP og er bare koblet til forsidens .hero", () => {
+    const file = readFileSync(
+      new URL("../public/img/pub.webp", import.meta.url),
+    );
+    assert.equal(file.subarray(0, 4).toString(), "RIFF");
+    assert.equal(file.subarray(8, 12).toString(), "WEBP");
+    assert.match(ruleBody(".hero"), /var\(--hero-image/);
+    assert.equal(
+      css.split("--hero-image").length - 1,
+      2,
+      "definert og brukt ett sted",
+    );
+    assert.doesNotMatch(
+      readFileSync(new URL("../public/app.js", import.meta.url), "utf8"),
+      /pub\.webp|<img/,
+    );
   });
 });

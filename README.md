@@ -42,7 +42,7 @@ Skjermbildene tas av produkteier etter kontroll i nettleser og legges i [docs/sk
 
 ### Pubfoto
 
-Forsiden er laget for ett pubfoto (KI-generert av ChatGPT, bruk godkjent av produkteier). Filen er ikke lagt i repoet ennå. Inntil videre vises en varm lysflate på samme plass, og appen virker som vanlig. For å legge inn bildet: legg filen i `public/img/pub.jpg` og sett `--hero-image: url("img/pub.jpg");` i `:root` i `public/styles.css`.
+Forsiden bruker ett pubfoto (`public/img/pub.webp`, KI-generert av ChatGPT, bruk godkjent av produkteier). Det er lagt inn som bakgrunn på `.hero` via `--hero-image` i `public/styles.css`, vises bare på forsiden og er dekor (skjult for skjermleser). Bildet lastes fra appen selv, ikke fra nettet.
 
 ### Krav
 
