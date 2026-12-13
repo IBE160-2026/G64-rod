@@ -26,3 +26,4 @@
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Mads godkjenner S3-04 (minimal spørsmålsvisning før S4)
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Manuell nettlesertest av visning 1 og K05 (to faner)
 - [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Codex kontrollerer S3-PR
+- [ ] 2026-12-13 [s3-deling](995-2026-12-13-21-10-00-s3-deling.md) — Codex etterkontrollerer rettingen av issue #10 og produkteier kjører nettlesertest på nytt
