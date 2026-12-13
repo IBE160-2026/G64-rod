@@ -84,7 +84,7 @@ Kategorinavnene og spørsmålet i skissene er bare eksempler. Kategoriene hentes
 ## Flyt og regler
 
 1. **Forside.** «Lag quiz» går til oppsett. Kodefeltet valideres i nettleseren før oppslag og på serveren etterpå (K06). Etter en feil får feltet fokus igjen, med teksten markert.
-2. **Oppsett.** Nivået velges først. Lett er forhåndsvalgt hvis det er brukbart. Kategorilisten oppdateres for valgt nivå. Kategorier som ikke er valgbare, vises deaktivert med «(for få)», så brukeren forstår hvorfor. Telleren viser 0–4. Ved fire valgte deaktiveres resten til ett valg fjernes. «Opprett quiz» er aktiv først ved fire valgte. «Godt og blandet» oppretter quizen direkte på valgt nivå. Bytter brukeren nivå, beholdes valg som fortsatt er gyldige.
+2. **Oppsett.** Nivået velges først. Lett er forhåndsvalgt hvis det er brukbart. Kategorilisten oppdateres for valgt nivå. Kategorier som ikke er valgbare, vises deaktivert med «(for få)», så brukeren forstår hvorfor. Telleren viser 0–4. Ved fire valgte deaktiveres resten til ett valg fjernes. «Opprett quiz» er aktiv først ved fire valgte. Før det er knappen markert med `aria-disabled`, men den kan nås med Tab. Trykkes den, vises «Velg fire kategorier først.» (S2-09). «Godt og blandet» oppretter quizen direkte på valgt nivå. Bytter brukeren nivå, beholdes valg som fortsatt er gyldige.
 3. **Tilgangskode.** «Kopier» bruker utklippstavlen og bekrefter med «Kopiert.». Feiler kopieringen, markeres koden slik at den kan kopieres manuelt.
 4. **Quizspiller.** Fremdriften lagres i `sessionStorage` per kode. En ny fane starter derfor på spørsmål 1, uten at andre deltakere påvirkes (K05). Piltastene venstre og høyre fungerer som «Forrige» og «Neste» når fokus ikke står i et felt. Når spørsmålet byttes, flyttes fokus til spørsmålsteksten, og skjermlesere leser fremdriften (`aria-live="polite"`).
 5. **Fasit.** Fasiten er en nummerert liste i lagret rekkefølge. Kilden vises som lenke med domenet som tekst og åpnes i ny fane. «Tilbake til spørsmål» går til spørsmål 20.
@@ -99,6 +99,8 @@ Kategorinavnene og spørsmålet i skissene er bare eksempler. Kategoriene hentes
 | Server svarer ikke | Alle | «Får ikke kontakt med PubQuiz. Sjekk at appen kjører, og prøv igjen.» |
 | Ingen brukbare nivåer | Oppsett | «Spørsmålsbanken har for få spørsmål til å lage en quiz.» |
 | Nivå ikke brukbart | Oppsett | Radioknappen er deaktivert og har teksten «(for få kategorier)» |
+| Opprett før fire kategorier er valgt | Oppsett | «Velg fire kategorier først.» (S2-09) |
+| Ingen ledig kode | Oppsett | «Klarte ikke å lage en ledig kode. Prøv igjen.» (S2-04) |
 | Laster | Alle | «Henter …» som tekst, ingen spinner |
 
 ## Stemme
@@ -113,6 +115,13 @@ Korte, hele setninger på bokmål. Ingen utropstegn og ingen tekniske feilkoder 
 - Trykkflatene er minst 44 × 44 px. Planen er 48 px.
 - Kontrasten oppfyller WCAG 2.1 AA, se DESIGN.md.
 - Ingen informasjon formidles med farge alene.
+
+## Midlertidig avvik etter S2 (S2-08)
+
+Mads godkjente 13.12.2026 at S2 leveres med to midlertidige avvik fra skissene. De lukkes slik:
+
+- Startvisningen (`#/`) har bare «Lag quiz». Kodefeltet og feiltilstandene i visning 1 kommer i **S3**.
+- Visning 3 har «Til forsiden» i stedet for «Start quiz». Nivå og kategorier vises bare rett etter opprettelsen. «Start quiz» kommer i **S4**, når quizspilleren finnes. Visningen henter da nivå og kategorier med oppslaget fra **S3**, slik at de også vises etter ny innlasting.
 
 ## Kontroll i S4
 

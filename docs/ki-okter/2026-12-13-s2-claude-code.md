@@ -33,6 +33,23 @@
 >
 > Ingen nye produktkrav. Ingen merge. Ikke start S3.
 
+Prompt 2 (avgjørelser, ordrett):
+
+> Produkteier har godkjent S2-04, S2-08 og S2-09.
+>
+> - Registrer godkjenningene i beslutningsloggen.
+> - Oppdater API-tabellen i arkitekturdokumentet.
+> - Oppdater UX-dokumentasjonen med ny feilmelding.
+> - Behold S2-08 som midlertidig avvik med eksplisitt oppfølging i S3/S4.
+>
+> Ingen ytterligere funksjonsendringer.
+>
+> Commit og push til PR #7. Oppdater Notion 09 med ny kontroll-SHA.
+>
+> Ingen merge eller oppstart av S3. Ikke gjenta tidligere kontrollarbeid.
+
+Etter prompt 2 oppdaterte Claude Code bare dokumentasjonen: `docs/beslutninger.md` (godkjent status), API-tabellen og feilformatet i arkitekturen, tilstandene og avsnittet om midlertidig avvik i `EXPERIENCE.md`, oppfølgingen under S3 og S4 i `epics.md` og `.memlog.md` i begge BMAD-mappene. Ingen kode ble endret, og testene ble ikke kjørt på nytt.
+
 ## Hva Claude Code leste
 
 `CLAUDE.md`, story S2 i `epics.md`, arkitekturen (AD-4 til AD-7, API og konvensjoner), PRD FR-4 og FR-5, `EXPERIENCE.md` og `DESIGN.md`, eksisterende `src/` og `tests/`, `docs/beslutninger.md` og Notion 06 og 09. Historiske K01-rapporter ble ikke lest.
@@ -72,7 +89,7 @@ Dokumentasjonen og sesjonsloggen ligger i egne commits etter disse.
 
 ## Beslutninger og forslag
 
-S2-01 til S2-10 i [docs/beslutninger.md](../beslutninger.md#s2--opprett-quiz-13122026). S2-04 (503 ved ingen ledig kode), S2-08 (midlertidig avvik fra skissen) og S2-09 (ny knappetekst) er til avgjørelse hos Mads.
+S2-01 til S2-10 i [docs/beslutninger.md](../beslutninger.md#s2--opprett-quiz-13122026). S2-04 (503 ved ingen ledig kode), S2-08 (midlertidig avvik fra skissen) og S2-09 (ny knappetekst) ble lagt fram for Mads og godkjent i prompt 2.
 
 ## Mangler
 
