@@ -10,19 +10,19 @@ Branch `s1-sporsmalsbank`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `t
 
 Kommando: `npm test` (`node --test "tests/**/*.test.js"`).
 
-Resultat 13.12.2026 med den godkjente banken (`b6205db`):
+Resultat 13.12.2026 etter rettingen av issue #6 (`fda72d5`):
 
 ```text
-ℹ tests 77
-ℹ suites 11
-ℹ pass 77
+ℹ tests 90
+ℹ suites 12
+ℹ pass 90
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
 ```
 
-Tidligere kjøringer med bare fixture: 65 bestått og 1 hoppet over (`45980a8`), deretter 75 bestått og 1 hoppet over etter S1-05 (`4f1b992`).
+Tidligere kjøringer: 65 bestått og 1 hoppet over med bare fixture (`45980a8`), 75 bestått og 1 hoppet over etter S1-05 (`4f1b992`), og 77 av 77 med den godkjente banken (`b6205db`).
 
 | K-ID / FR | Akseptansetest i `epics.md` | Testfil | Resultat |
 | --- | --- | --- | --- |
@@ -31,10 +31,12 @@ Tidligere kjøringer med bare fixture: 65 bestått og 1 hoppet over (`45980a8`),
 | K01, FR-1 (S1-05) | Konservativ normalisering: tegnsetting rundt ord fjernes, meningsbærende tegn bevares (`C++`, `C#`, `2+2`, `3.5`, `AC/DC`, `e-post`, `50 %`, `Don't`). «C++», «C#» og «C» godtas som ulike spørsmål. | `tests/validate.test.js` | Bestått |
 | K01, FR-1 (B-18) | Ekstra felt avviser ikke filen og lagres ikke. | `tests/validate.test.js`, `tests/database.test.js` | Bestått |
 | K02, FR-2 | Fire spørsmål gir ikke valgbar kategori, fem og seks gir valgbar. Tre valgbare kategorier gir ikke brukbart nivå, fire gir brukbart. | `tests/quiz.test.js` | Bestått |
+| K02, FR-2 (issue #6) | Kategorinavn som kolliderer med innebygde JavaScript-egenskaper (`__proto__`, `constructor`, `toString`, `hasOwnProperty`, `valueOf`, `prototype`, `isPrototypeOf`, `__defineGetter__`) telles, er valgbare med fem spørsmål og ikke med fire, gir brukbart nivå og vises i matrisen. Beregningen endrer ikke `Object` eller `Object.prototype`. Import av `__proto__` og `constructor` lagrer og teller begge. | `tests/quiz.test.js`, `tests/database.test.js` | Bestått |
 | K02, FR-2 | Dekningsmatrisen skrives til loggen ved oppstart og markerer celler og nivåer som ikke er valgbare. | `tests/quiz.test.js`, `tests/server.test.js` | Bestått |
 | FR-3 | Uten databasefil: databasen opprettes, alle 75 spørsmål importeres, og matrisen logges. | `tests/server.test.js` | Bestått |
 | FR-3 | Med lagret quiz (lagt inn med SQL, siden opprettelse kommer i S2): etter ny oppstart er quizen, de 20 posisjonene og banken uendret, og filen leses ikke. | `tests/database.test.js`, `tests/server.test.js` | Bestått |
 | Tidlig K09 | Standardkonfigurasjon uten `.env`. `npm start` serverer `public/`. | `tests/server.test.js` | Bestått |
+| Tidlig K09 | Opptatt port gir forståelig melding og avslutningskode 1, uten `TypeError`. | `tests/server.test.js` | Bestått |
 | K01 automatisk, K02 | Den godkjente `data/questions.json` består valideringen, og alle tre nivåene har minst fire valgbare kategorier. | `tests/data.test.js` | Bestått. 6 valgbare kategorier på hvert nivå. |
 | K01, FR-3 | Alle spørsmålene i banken importeres og er like med filen felt for felt (120 av 120). | `tests/data.test.js` | Bestått |
 
@@ -49,6 +51,40 @@ Formatering: `npm run format` kjørt uten feil.
 | 13.12.2026 | Claude Code | Ren klon av branchen (`45980a8`, før banken): `git clone`, `npm ci`, `npm test` | `npm ci` uten feil og 0 sårbarheter. `npm test`: 65 bestått, 0 feilet, 1 hoppet over (datatesten). |
 | 13.12.2026 | Claude Code | Ren klon av branchen (`b6205db`, med banken), uten `.env`: `git clone`, `npm ci`, `npm test`, `npm start` | `npm ci`: 0 sårbarheter. `npm test`: 77 bestått, 0 feilet, 0 hoppet over. `npm start`: `var/pubquiz.db` opprettet, «Importerte 120 spørsmål», dekningsmatrise logget, `GET /` svarte HTTP 200. Kontroll i databasen: 120 spørsmål, 6 kategorier, 42 på nivå 1, 42 på nivå 2 og 36 på nivå 3. |
 | 13.12.2026 | Claude Code | Ny oppstart i samme klon | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
+
+### Etter Codex' kontroll av `5562b03` (13.12.2026)
+
+Codex' rapport står som kommentar på PR #5. Funnene er delt i programfeil og begrensninger i kontrollmiljøet.
+
+#### Programfeil (rettet)
+
+| Funn | Årsak | Retting | Regresjonstest |
+| --- | --- | --- | --- |
+| Issue #6 (K02): kategorien `__proto__` forsvant fra dekningen | `coverage` brukte kategorinavn som egenskaper i et vanlig objekt. Claude Code reproduserte feilen og fant at den også rammet `constructor`, `toString`, `hasOwnProperty` og `valueOf`. For `constructor` ble tellingene skrevet til den globale `Object`-funksjonen. | `837a727`: tellingene ligger i en `Map` med kategorinavnet som nøkkel. Bare nivåene 1–3 telles. | 12 nye tester. Alle 12 feilet på `5562b03` og består på `837a727`. |
+| `TypeError` ved `server.address().port` når porten ikke kan åpnes (nevnt under tidlig K09) | Express 5 sender lyttefeilen til callbacken, som forutsatte at serveren lyttet. | `fda72d5`: feilen gir meldingen «Kunne ikke starte webserveren på port … (kode)», databasen lukkes, og prosessen avslutter med kode 1. | «opptatt port …» i `tests/server.test.js`. Feilet på `5562b03`, består på `fda72d5`. |
+
+Den nåværende produksjonsbanken var ikke berørt av issue #6. Dekningen er uendret med seks valgbare kategorier per nivå.
+
+#### Begrensning i kontrollmiljøet (ikke en programfeil)
+
+Codex' sandbox tillot ikke lokal lytting: `net.createServer().listen(0, '127.0.0.1')` ga `EPERM`. Derfor kunne Codex ikke kjøre tre portavhengige tester i `tests/server.test.js`, og heller ikke HTTP-oppstarten. Codex verifiserte 74 av 77 tester. Hindringen gjelder miljøet. Med rettingen i `fda72d5` gir samme situasjon en tydelig melding i stedet for `TypeError`.
+
+#### Ren klon og HTTP-oppstart i miljø som tillater lokal lytting
+
+Kjørt av Claude Code 13.12.2026 på ren klon av `fda72d57265914ca700fcb18683e6669129f5b1e`. Miljø: Node v24.21.0, npm 12.2.3, Linux (WSL2), ingen `.env`.
+
+| Steg | Resultat |
+| --- | --- |
+| `node -e "net.createServer().listen(0, '127.0.0.1')"` | OK, lokal lytting er tillatt |
+| `npm ci` | 66 pakker, 0 sårbarheter |
+| `npm test` | 90 tester, 90 bestått, 0 feilet, 0 hoppet over |
+| Portavhengig: «uten databasefil: oppretter database, importerer og logger dekningsmatrisen» | Bestått |
+| Portavhengig: «med eksisterende database: ingen ny import» | Bestått |
+| Portavhengig: «ugyldig bank: avslutter med feilkode, peker på felt og lagrer ingenting» | Bestått |
+| Ny: «opptatt port: avslutter med feilkode og forståelig melding, uten TypeError» | Bestått |
+| `PORT=3941 npm start` | `var/pubquiz.db` opprettet, «Importerte 120 spørsmål», dekningsmatrise med 6/6/6 valgbare kategorier, «PubQuiz kjører på http://localhost:3941» |
+| `curl http://localhost:3941/` | HTTP 200, `text/html; charset=utf-8`, `<title>PubQuiz</title>` |
+| Ny oppstart på samme database | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
 
 ### Godkjent spørsmålsbank (K01, K02)
 
