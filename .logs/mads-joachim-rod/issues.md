@@ -9,4 +9,5 @@
 - [x] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Kjør npm ci og npm start fra ren klon med den faktiske banken (tidlig K09) (løst 2026-12-13)
 - [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Legg full eksport av Claude Code-økten for S1 i docs/ki-okter/
 - [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Samlet Codex-kontroll av S1 etter import av endelig P1-bank og kjøring av alle S1-tester
-- [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Legg ChatGPTs rapport om faglig kildekontroll ordrett i docs/p1-kildekontroll.md (K01, faglig del) – blokkerer lukking av S1
+- [x] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Legg ChatGPTs rapport om faglig kildekontroll ordrett i docs/p1-kildekontroll.md (K01, faglig del) – blokkerer lukking av S1 (løst 2026-12-13)
+- [ ] 2026-12-13 [s1-sporsmalsbank](997-2026-12-13-16-26-41-s1-sporsmalsbank.md) — Mads avgjør om delvis verifisert faglig kildekontroll (117 kilder ikke åpnet) og manglende oversikt over KI-tillagte spørsmål holder for K01
