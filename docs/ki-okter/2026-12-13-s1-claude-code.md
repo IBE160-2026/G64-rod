@@ -63,6 +63,21 @@ Claude Code fant ingen godkjent JSON i Notion, men to ulike filer lokalt, og sto
 
 Prompt 4: Mads limte inn ChatGPTs kontrollrapport for P1 uten egen tekst. Rapporten ligger ordrett i [`docs/p1-kildekontroll.md`](../p1-kildekontroll.md).
 
+Prompt 5 (etter Codex-kontrollen, ordrett):
+
+> Rett issue #6 etter Codex sin kontroll av PR #5.
+>
+> - Bruk en datastruktur som håndterer alle gyldige kategorinavn uten kollisjon med innebygde JavaScript-egenskaper.
+> - Legg til regresjonstester for __proto__ og tilsvarende kategorinavn.
+> - Kjør alle eksisterende og nye tester.
+> - Gjenta ren klon og HTTP-oppstart for å dokumentere de tre portavhengige testene som Codex ikke kunne verifisere.
+> - Dokumenter kontrollmiljøets begrensning separat fra eventuelle programfeil.
+> - Oppdater testresultater, sesjonslogg og PR #5.
+>
+> Behold K01 som åpent faglig kontrollpunkt.
+>
+> Rapporter ny SHA og testresultater. Stopp for avgrenset etterkontroll. Ikke start S2.
+
 ## Hva Claude Code gjorde
 
 1. Synkroniserte `main` (fast-forward til `8d947e4`) og opprettet `s1-sporsmalsbank`.
@@ -74,6 +89,7 @@ Prompt 4: Mads limte inn ChatGPTs kontrollrapport for P1 uten egen tekst. Rappor
 7. Etter prompt 2: endret normaliseringen til konservativ (fjerner bare setningstegnsetting rundt ord, bevarer `+`, `#`, `-`, `/`, `%` og tegn inne i ord og tall), la til tester for C++, C#, 2+2, 3.5 med flere og førte Mads' avgjørelser i `docs/beslutninger.md`.
 8. Etter prompt 3: lette etter banken i Notion (fant ingen JSON) og lokalt (fant to filer), validerte begge uten å endre repoet og stoppet for Mads' valg. Sammenlignet filene felt for felt (nøyaktig fire endringer i Q065, Q072 og Q098), la inn «questions final.json» byte for byte, gjorde datatesten obligatorisk med en ekstra importsammenligning, kjørte alle tester og ren klon med `npm ci`, `npm test` og `npm start`, og dokumenterte resultatet. Skrev ikke kildekontrollen selv.
 9. Etter prompt 4: la ChatGPTs rapport ordrett i `docs/p1-kildekontroll.md` med opphav og sensitivitetskontroll, med egne merknader i en merket seksjon. Meldte at rapporten konkluderer med «delvis verifisert» faglig kildekontroll, og at oversikten over KI-tillagte spørsmål mangler. Dette er avgjørelser for Mads. Markerte PR #5 som klar for Codex-kontroll.
+10. Etter prompt 5: reproduserte issue #6 og fant at også `constructor`, `toString`, `hasOwnProperty` og `valueOf` var rammet. Byttet til `Map` i `coverage` og la til 12 regresjonstester, som alle feilet på den gamle koden. Rettet også `TypeError` ved lyttefeil, som Codex nevnte under K09, med en regresjonstest. Kjørte ren klon med 90 av 90 tester, `npm start` og HTTP 200, og dokumenterte miljøbegrensningen adskilt fra programfeilene.
 
 ## Commits
 
@@ -89,6 +105,9 @@ Prompt 4: Mads limte inn ChatGPTs kontrollrapport for P1 uten egen tekst. Rappor
 | `b6205db` | test: datatesten kjører alltid og sammenligner importen med banken felt for felt (S1, K01, K02) |
 | `68ad019` | docs: godkjent bank, importkontroll, ren klon og dekning i README, beslutninger og testresultater (S1) |
 | `fe9d6c3` | docs: ChatGPTs kontrollrapport for P1 lagt inn ordrett (S1, K01) |
+| `837a727` | fix: dekningsmatrisen bruker Map, så alle gyldige kategorinavn telles (closes #6) |
+| `fda72d5` | fix: forståelig feil og feilkode når porten ikke kan åpnes (S1, K09) |
+| `b7d5165` | docs: testresultater etter Codex-kontroll, issue #6 og ren klon med HTTP (S1) |
 
 Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullstendig liste.
 

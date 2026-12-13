@@ -107,3 +107,4 @@ Konsekvens: Den automatiske kontrollen fanger færre duplikater enn i Claude Cod
 ### Korrigerte KI-forslag i S1
 
 - **S1-05 (13.12.2026):** Claude Code foreslo å fjerne både tegnsetting og symboler ved duplikatkontroll. Mads godkjente med justering: meningsbærende symboler som `+` i C++ skal bevares, og normaliseringen skal være konservativ. Rettet i S1.
+- **Codex-kontroll av `5562b03` (13.12.2026):** Codex fant at Claude Codes `coverage` mistet gyldige kategorinavn som `__proto__` (issue #6), og at serveren kastet `TypeError` når porten ikke kunne åpnes. Mads ba om retting. Begge er rettet med regresjonstester (`837a727`, `fda72d5`). K01, faglig del, er fortsatt åpent kontrollpunkt for Mads.
