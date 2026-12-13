@@ -14,7 +14,7 @@ Status: utkast til godkjenning av Mads (P2). Ingen kode er skrevet.
 
 ## 0. Om dokumentet
 
-PRD-en er skrevet for Mads som produkteier, for Codex som kontrollør og for Claude Code, som skal implementere. Den bygger på [briefen for v2](../../briefs/brief-PubQuiz-2026-12-13/brief.md) og det [godkjente plangrunnlaget](../../inputs/godkjent-plan-v2-2026-12-13.md). Suksesskriteriene K01–K10 er godkjent av Mads og er ikke endret. PRD-en bryter dem ned til funksjonskrav (FR) med testbare konsekvenser. Hver FR viser til én K-ID, slik at sporbarheten (K10) går fra K-ID via FR og story til test. Begrepene i ordlisten (§3) brukes likt i UX, arkitektur og stories. Antakelser er merket `[ANTAKELSE]` og samlet i §9.
+PRD-en er skrevet for Mads som produkteier, for Codex som kontrollør og for Claude Code, som skal implementere. Den bygger på [briefen for v2](../../briefs/brief-PubQuiz-2026-12-13/brief.md) og det [godkjente plangrunnlaget](../../inputs/godkjent-plan-v2-2026-12-13.md). Suksesskriteriene K01–K10 er godkjent av Mads og er ikke endret. PRD-en bryter dem ned til funksjonskrav (FR) med testbare konsekvenser. Hver FR viser til én K-ID, slik at sporbarheten (K10) går fra K-ID via FR og story til test. Begrepene i ordlisten (§3) brukes likt i UX, arkitektur og stories. Antakelser og Mads' avgjørelser av dem står samlet i §9.
 
 Relaterte dokumenter: [UX](../../ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md), [arkitektur](../../architecture/architecture-PubQuiz-2026-12-13/architecture.md), [stories S1–S4](../../epics.md) og [datakontrakten](../../../../docs/datakontrakt.md).
 
@@ -113,12 +113,13 @@ Systemet beregner valgbare kategorier og brukbare nivåer fra spørsmålsbanken.
 **Konsekvenser (testbare):**
 - En quiz har nøyaktig 20 spørsmål med unike ID-er.
 - Hver valgt kategori har nøyaktig fem spørsmål. Alle spørsmålene har valgt nivå.
-- Spørsmålene trekkes tilfeldig innenfor hver kategori. Rekkefølgen lagres med posisjon 1–20.
+- Fem spørsmål trekkes tilfeldig fra hver av de fire kategoriene. Deretter stokkes alle 20, og den endelige rekkefølgen lagres med posisjon 1–20 (B-09).
+- Samme tilgangskode gir alltid samme rekkefølge. Rekkefølgen stokkes ikke på nytt ved oppslag.
 - Tilgangskoden har seks tegn fra alfabetet i ordlisten og samsvarer med `^[A-HJ-NP-Z2-9]{6}$`.
 - Ved kodekollisjon lages en ny kode. Dette testes med en tvungen kollisjon. Etter et fast antall mislykkede forsøk feiler opprettelsen kontrollert, uten halvlagret quiz.
 - Quizen og alle 20 koblinger lagres i én transaksjon.
 
-`[ANTAKELSE]` Rekkefølgen er gruppert per kategori i den rekkefølgen kategoriene ble valgt, med fem tilfeldige spørsmål i hver gruppe. Kategorioverskriften i spilleren gir da mening. Alternativet er å stokke alle 20.
+Mads avgjorde 13.12 (B-09) at alle 20 stokkes. Forslaget om å gruppere per kategori ble ikke valgt.
 
 ### 4.3 Del og åpne quiz (S3)
 
@@ -165,6 +166,7 @@ Systemet beregner valgbare kategorier og brukbare nivåer fra spørsmålsbanken.
 #### FR-10: Kjørbar fra ren klon (K09)
 
 - README beskriver Node 24, `npm ci`, `npm start`, lokal URL og `npm test`. Ingen `.env` er nødvendig.
+- README sier at ny import av spørsmålsbanken krever at den lokale databasefilen slettes, og at det også sletter alle tidligere opprettede quizer og koder (B-12).
 - Appen kjører i én prosess på én port, uten byggesteg, Docker, nøkler eller nettverkskall ut.
 - Repo og Git-historikk inneholder ingen hemmeligheter. Databasefil, `node_modules` og `.env` er ignorert.
 
@@ -201,12 +203,13 @@ Suksess er at K01–K10 er bestått og dokumentert i `docs/testresultater.md`. C
 ## 8. Åpne spørsmål
 
 1. Endelige kategorier og størrelse på banken avgjøres etter P1. Mads godkjenner.
-2. Skal rekkefølgen grupperes per kategori eller stokkes (§4.2)? Anbefalt: gruppert.
-3. Hva skjer hvis `data/questions.json` endres etter at quizer er lagret? Forslaget i arkitekturen er at banken bare importeres når databasen er tom, og at utvikleren sletter databasefilen for å importere på nytt. Lagrede quizer går da tapt.
+Avklart 13.12: rekkefølgen stokkes (B-09). Ny import skjer ved å slette databasefilen, noe som også sletter lagrede quizer, og README skal si dette (B-12).
 
-## 9. Antakelser
+## 9. Antakelser og avgjørelser
 
-- §4.2 FR-5: rekkefølgen grupperes per kategori.
-- §3 og FR-4: «Godt og blandet» trekker fire tilfeldige valgbare kategorier, og brukeren kan ikke låse enkeltkategorier.
-- FR-6: fremdriften lagres i nettleserens `sessionStorage` og ikke på serveren.
-- FR-7: koden normaliseres til store bokstaver uten mellomrom.
+Mads tok stilling til antakelsene 13.12.2026. Se `docs/beslutninger.md`.
+
+- FR-5: alle 20 stokkes etter trekningen, og rekkefølgen lagres (B-09, **endret** av Mads fra forslaget om gruppering).
+- §3 og FR-4: «Godt og blandet» trekker fire tilfeldige valgbare kategorier, og brukeren kan ikke låse enkeltkategorier (godkjent som en del av P2).
+- FR-6: fremdriften lagres i nettleserens `sessionStorage` og ikke på serveren (B-10, godkjent).
+- FR-7: koden normaliseres til store bokstaver uten mellomrom (B-14, godkjent).

@@ -57,13 +57,13 @@ flowchart TD
 
 - **Gjelder:** FR-3, FR-6
 - **Hindrer:** at omstart sletter eller endrer lagrede quizer
-- **Regel:** Ved oppstart kjøres `schema.sql` med `CREATE TABLE IF NOT EXISTS`. Er `questions` tom, importeres banken i én transaksjon. Ellers røres verken bank eller quizer. Ny import krever at den lokale databasefilen slettes. README skal si dette.
+- **Regel:** Ved oppstart kjøres `schema.sql` med `CREATE TABLE IF NOT EXISTS`. Er `questions` tom, importeres banken i én transaksjon. Ellers røres verken bank eller quizer. Ny import krever at den lokale databasefilen slettes. Det sletter også alle tidligere opprettede quizer og koder, og README skal si dette tydelig (B-12).
 
 ### AD-4 — Quizmotoren er ren og får tilfeldighet injisert
 
 - **Gjelder:** FR-2, FR-4, FR-5
 - **Hindrer:** randomisering som ikke kan testes, og regler som spres mellom UI og server
-- **Regel:** `quiz.js` eksporterer rene funksjoner, blant annet `coverage(questions)`, `selectableCategories(questions, difficulty)`, `usableDifficulties(questions)`, `pickMixed(categories, rng)` og `buildQuiz(questions, difficulty, categories, rng)`. Tilfeldighet kommer inn som parameter. Standard er `crypto.randomInt`. Tester bruker en deterministisk generator. Terskler (5 spørsmål, 4 kategorier, 20 spørsmål) er navngitte konstanter i `quiz.js`.
+- **Regel:** `quiz.js` eksporterer rene funksjoner, blant annet `coverage(questions)`, `selectableCategories(questions, difficulty)`, `usableDifficulties(questions)`, `pickMixed(categories, rng)` og `buildQuiz(questions, difficulty, categories, rng)`. Tilfeldighet kommer inn som parameter. Standard er `crypto.randomInt`. Tester bruker en deterministisk generator. Terskler (5 spørsmål, 4 kategorier, 20 spørsmål) er navngitte konstanter i `quiz.js`. `buildQuiz` trekker fem spørsmål per kategori, stokker deretter alle 20 med Fisher–Yates og returnerer den endelige rekkefølgen (B-09). Stokkingen skjer bare én gang, ved opprettelse. Oppslag leser lagret `position` og stokker aldri på nytt.
 
 ### AD-5 — Serveren avgjør alt
 

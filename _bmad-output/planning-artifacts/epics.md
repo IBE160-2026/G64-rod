@@ -67,7 +67,7 @@ slik at quizene bygger på gyldige data og appen starter fra ren klon.
 
 **K-ID:** K01, K02 og tidlig K09. **FR:** FR-1, FR-2, FR-3 og FR-10 (grunnoppsett). **Avhenger av:** P2 godkjent og merget. Faktisk P1-bank for å lukke storyen.
 
-**Innhold:** `.nvmrc`, `package.json` med `npm start`, `npm test` og `npm run format`, lockfil, `.gitignore`, `.env.example`, `src/schema.sql`, `src/validate.js`, `src/database.js`, de delene av `src/quiz.js` som gjelder dekning, en minimal `src/server.js` som starter og serverer `public/`, fixtures i `tests/fixtures/` og en første README.
+**Innhold:** `.nvmrc`, `package.json` med `npm start`, `npm test` og `npm run format`, lockfil, `.gitignore`, `.env.example`, `src/schema.sql`, `src/validate.js`, `src/database.js`, de delene av `src/quiz.js` som gjelder dekning, en minimal `src/server.js` som starter og serverer `public/`, fixtures i `tests/fixtures/` og en første README. README skal si at sletting av databasefilen gir ny import og også sletter tidligere opprettede quizer (B-12).
 
 **Akseptansetester:**
 
@@ -78,6 +78,7 @@ slik at quizene bygger på gyldige data og appen starter fra ren klon.
 - **Gitt** et nivå med tre valgbare kategorier **når** nivåene beregnes, **så** er nivået ikke brukbart (FR-2).
 - **Gitt** den godkjente `data/questions.json` **når** datatesten kjøres, **så** består valideringen, og alle tre nivåene har minst fire valgbare kategorier (K01 automatisk og K02).
 - **Gitt** en ren klon **når** README følges med `npm ci`, `npm start` og `npm test`, **så** starter appen uten `.env` og nøkler (tidlig K09).
+- **Gitt** README **når** den leses, **så** forklarer den at ny import skjer ved å slette databasefilen, og at dette også sletter alle tidligere opprettede quizer og koder (B-12).
 
 **Lukkes først når:** Mads har godkjent P1-banken, banken ligger ordrett i `data/questions.json`, datatesten består, og den faglige kontrollen er dokumentert (K01). Før dette kan S1 utvikles og testes med fixture.
 
@@ -87,7 +88,7 @@ Som quizlager
 vil jeg velge nivå og fire kategorier, eller «Godt og blandet», og få en kode,
 slik at jeg kan dele quizen med gjengen.
 
-**K-ID:** K03 og K04. **FR:** FR-4 og FR-5. **Avhenger av:** S1 merget (database, import og `quiz.js` for dekning).
+**K-ID:** K03 og K04. **FR:** FR-4 og FR-5. **Avhenger av:** S1 godkjent og merget med den faktiske, godkjente spørsmålsbanken importert (B-16). S2 starter ikke på fixture alene.
 
 **Innhold:** `GET /api/options`, `POST /api/quizzes`, `buildQuiz`, `pickMixed` og kodegenerering i `quiz.js`, atomisk lagring i `database.js`, samt visning 2 (Oppsett) og 3 (Tilgangskode) med enkel stil.
 
@@ -98,6 +99,8 @@ slik at jeg kan dele quizen med gjengen.
 - **Gitt** en ikke-valgbar kategori på valgt nivå **når** den sendes inn, **så** svarer serveren 400 (K03 og K02).
 - **Gitt** «Godt og blandet» **når** 200 quizer lages med en fixture som har mer enn fire valgbare kategorier, **så** har alle fire ulike valgbare kategorier, og minst to ulike kombinasjoner forekommer (K03, randomisering).
 - **Gitt** et gyldig valg **når** quizen lages, **så** har den 20 unike spørsmål, fem per kategori, alle på valgt nivå, og posisjonene 1–20 er lagret (K04).
+- **Gitt** en deterministisk tilfeldighetsgenerator **når** en quiz lages, **så** er de 20 spørsmålene stokket på tvers av kategoriene og ikke gruppert. Den lagrede rekkefølgen er lik den `buildQuiz` returnerte (K04, B-09).
+- **Gitt** en lagret quiz **når** koden slås opp flere ganger, **så** er rekkefølgen den samme hver gang (K04, B-09; se også K05 i S3).
 - **Gitt** en hvilken som helst ny kode **når** den kontrolleres, **så** samsvarer den med `^[A-HJ-NP-Z2-9]{6}$` (K04).
 - **Gitt** en kodegenerator som først returnerer en kode som finnes fra før **når** en quiz lages, **så** får quizen en annen kode. Gitt at alle forsøk kolliderer, **så** feiler opprettelsen uten at noe lagres (K04).
 
@@ -147,4 +150,4 @@ flowchart LR
   S1 --> S1L --> S2 --> S3 --> S4 --> SK["Sluttkontroll K01–K10"]
 ```
 
-Diagrammet viser den vanlige godkjenningsflyten. Mads har ikke avgjort om S2 kan starte når S1 er merget med fixture, men før P1-banken er importert. Det er et åpent spørsmål.
+Mads avgjorde 13.12 (B-16) at S2 starter først når S1 er godkjent med den faktiske spørsmålsbanken. S1 kan utvikles med fixture mens P1 pågår.

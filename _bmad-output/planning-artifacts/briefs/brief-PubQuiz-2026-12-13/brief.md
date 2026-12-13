@@ -74,7 +74,7 @@ Kriteriene er den godkjente K01–K10-listen fra 13.12.2026. De er gjengitt ordr
 | Publisering på pubquiz.no og hosting | Utgår | Faglærer: sensor skal kjøre appen lokalt etter README (endring 3). |
 | Poeng, lag, innlogging og kontoer | Fortsatt ute | Var allerede utenfor MVP i briefen fra 27.09. |
 
-\* Begrunnelsen for at simulert kjøp utgår, er Claude Codes formulering av vedtaket i den låste planen. Mads bekrefter eller korrigerer den ved godkjenning av P2.
+\* Begrunnelsen for at simulert kjøp utgår, er Claude Codes formulering av vedtaket i den låste planen. Mads godkjente formuleringen 13.12.2026 (B-08).
 
 **Uttrykkelig utenfor v2:** alt i tabellen over, samt eksterne API-er, Docker, Supabase og offentlig publisering.
 

@@ -28,6 +28,20 @@ Prompt 2 (arbeidsordre):
 >
 > Opprett pull request for kontroll av Codex. Stopp før appimplementering. Rapporter SHA, PR-lenke, resultat og eventuelle nødvendige beslutninger.
 
+Prompt 3 (Mads' avgjørelser etter at PR #2 ble opprettet):
+
+> Godkjent B-07, B-08 og B-10 til B-15.
+>
+> B-09 endres: Trekk fem spørsmål fra hver av fire kategorier, stokk deretter alle 20 og lagre den endelige rekkefølgen. Samme tilgangskode skal alltid gi samme rekkefølge.
+>
+> B-12: Dokumenter i README at sletting av databasefilen også sletter tidligere opprettede quizer.
+>
+> S2 starter først etter godkjent S1 med faktisk spørsmålsbank.
+>
+> Oppdater beslutningsloggen og berørte BMAD-dokumenter på eksisterende PR #2.
+>
+> Registrer kort status i Notion 09 og 04. Rapporter endelig SHA og stopp for Codex-kontroll. Ikke start S1 ennå.
+
 ## Hva Claude Code gjorde
 
 Oppsummeringen er skrevet av Claude Code. Den er ikke en eksport av økten.
@@ -40,6 +54,8 @@ Oppsummeringen er skrevet av Claude Code. Den er ikke en eksport av økten.
 6. Kontrollerte stackversjoner: lokal Node v24.21.0, `node:sqlite` (`DatabaseSync`) uten flagg, og `npm view` for Express (5.3.0) og Prettier (3.10.2). Beregnet fargekontrast med WCAG-formelen.
 7. Rettet de to dokumentasjonsavvikene: logginstruksen i `AGENTS.md` og arkiveringsansvaret i `CLAUDE.md`, og merket `docs/pubquiz-v2-prosess.md` som historisk med lenker og begrunnelse.
 8. Førte beslutninger i `docs/beslutninger.md`. Mads' vedtak og Claudes forslag står hver for seg.
+
+9. Etter prompt 3: oppdaterte `docs/beslutninger.md` (status for B-07–B-15, ny B-16, B-09 som korrigert KI-forslag), PRD, arkitektur, `epics.md` og brief, med `.memlog.md`-oppføringer. README-kravet i B-12 er lagt inn som akseptansekrav i S1, fordi README for appen skrives i S1. Skrev kort status i Notion 09 og 04.
 
 ## Avvik fra BMAD-flyten
 
