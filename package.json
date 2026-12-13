@@ -1,0 +1,22 @@
+{
+  "name": "pubquiz",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PubQuiz v2 – lokal quizapp med delt kode (IBE160, G64)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "format": "prettier --write src tests public",
+    "format:check": "prettier --check src tests public"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}
