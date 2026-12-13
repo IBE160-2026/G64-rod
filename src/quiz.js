@@ -156,6 +156,28 @@ export function buildQuiz(questions, difficulty, categories, rng = defaultRng) {
   return shuffle(picked, rng);
 }
 
+// Kode fra brukeren (FR-7): mellomrom rundt fjernes og små bokstaver blir store.
+export function normalizeCode(input) {
+  return typeof input === "string" ? input.trim().toUpperCase() : "";
+}
+
+// Gir feilen for en normalisert kode, eller null hvis den har gyldig format (K06).
+export function codeProblem(code) {
+  if (code === "") {
+    return {
+      code: "EMPTY_CODE",
+      message: "Skriv inn koden du har fått.",
+    };
+  }
+  if (!CODE_PATTERN.test(code)) {
+    return {
+      code: "INVALID_CODE",
+      message: "Koden har seks tegn, bokstaver og tall.",
+    };
+  }
+  return null;
+}
+
 export function generateCode(rng = defaultRng) {
   let code = "";
   for (let i = 0; i < CODE_LENGTH; i += 1) {

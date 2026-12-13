@@ -185,3 +185,44 @@ input:focus-visible {
   border-radius: var(--radius-md);
   user-select: all;
 }
+
+/* S3: forside med kodefelt og minimal spørsmålsvisning. Endelig stil kommer i S4. */
+.code-form {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.code-form label {
+  font-weight: 700;
+}
+
+.code-form input {
+  min-height: 48px;
+  width: 100%;
+  max-width: 16rem;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 22px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+}
+
+.code-form input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.category {
+  color: var(--ink-secondary);
+  font-weight: 700;
+}
+
+.question {
+  font-size: 22px;
+}
