@@ -96,3 +96,9 @@ Lagt til av Claude Code 13.12.2026 for å knytte rapporten til repoet. Merknaden
 - **Versjonskontroll:** Rapporten sammenligner med «questions(2).json». Claude Code sammenlignet med en lokal fil kalt «questions.json» og fant de samme fire feltendringene i Q065, Q072 og Q098. At de to filene er identiske, er ikke kontrollert.
 - **Ikke verifisert av Claude Code:** innholdet i kildene, fasit og entydighet. Claude Code har ikke åpnet kildene.
 - **Åpent for produkteier:** Rapporten konkluderer med at den faglige kildekontrollen (K01) er delvis verifisert. 117 kilder er ikke åpnet individuelt, og opphavet til KI-genererte tillegg er ikke verifisert. Datakontrakten krever i tillegg en egen oversikt over spørsmål lagt til med KI, adskilt fra Mads' opprinnelige spørsmål. Den oversikten finnes ikke i rapporten. Mads avgjør om dette er tilstrekkelig for K01.
+
+---
+
+## Senere status (lagt til av Claude Code 13.12.2026, rapporten over er uendret)
+
+Rapporten over er erstattet av den fullstendige faglige kontrollen av alle 120 spørsmål, som er arkivert i [p1-kontroll/](p1-kontroll/README.md). Den kontrollen førte til elleve godkjente korrigeringer (commit `da4c957`, ny sha256 `120ca113936e9b0101f3405216535f28c268082ca59ee354ad0925f6233cdd95`). Rapporten over gjelder den ukorrigerte filen og beholdes som historikk.

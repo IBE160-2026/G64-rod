@@ -4,7 +4,7 @@ Faktiske resultater per K-ID. Kommandoer og utfall er kopiert fra kjøringene. M
 
 ## S1 – Spørsmålsbank, database og import
 
-Branch `s1-sporsmalsbank`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `tests/fixtures/questions-valid.json` (75 testspørsmål, fem testkategorier, kilder på `example.org`). Produksjonsbank: `data/questions.json` (godkjent P1-bank, 120 spørsmål, lagt inn i `84716c0`).
+Branch `s1-sporsmalsbank`. Miljø: Node 24.21.0, npm, Linux (WSL2). Testdata: `tests/fixtures/questions-valid.json` (75 testspørsmål, fem testkategorier, kilder på `example.org`). Produksjonsbank: `data/questions.json` (godkjent P1-bank, 120 spørsmål, lagt inn i `84716c0` og korrigert etter K01-kontrollen i `da4c957`).
 
 ### Automatiske tester
 
@@ -88,6 +88,8 @@ Kjørt av Claude Code 13.12.2026 på ren klon av `fda72d57265914ca700fcb18683e66
 
 ### Godkjent spørsmålsbank (K01, K02)
 
+Avsnittet beskriver banken slik den ble lagt inn i `84716c0`. Korrigeringen etter K01-kontrollen står i neste avsnitt.
+
 **Fil:** `data/questions.json` er en kopi byte for byte av «questions final.json», som Mads godkjente 13.12.2026 (S1-09). sha256 `7099d1f9af7b5ff0922cb118465cadbcd78f2f883a94500e0805fe4051a9c11f`, både lokalt og i commit `84716c0`. Prettier formaterer ikke `data/` (S1-07).
 
 **Kontroll mot forrige versjon (S1-10):** Claude Code sammenlignet filen med den eldre «questions.json» felt for felt per ID. Begge har 120 spørsmål med samme ID-er i samme rekkefølge. `id`, `category` og `difficulty` er uendret for alle 120. Det er nøyaktig fire feltendringer:
@@ -120,7 +122,47 @@ Valgbare kategorier | 6      | 6         | 6
 
 **Faglig kildekontroll (K01, faglig del):** ChatGPTs kontrollrapport fra P1 ligger ordrett i [p1-kildekontroll.md](p1-kildekontroll.md). Konklusjonen der er: teknisk datakvalitet bestått, faglig kildekontroll **delvis verifisert** og datadekning bestått. De tre korrigerte kildene (Q065, Q072 og Q098) er åpnet og bestått. De øvrige 117 kildene er ikke åpnet individuelt, og opphavet til KI-genererte tillegg er ikke verifisert. Endelig faglig godkjenning av K01 ligger hos Mads.
 
+### K01-korrigering og full faglig kontroll (13.12.2026)
+
+**Grunnlag:** ChatGPT kontrollerte alle 120 spørsmål faglig i seks kategorirapporter, og prosjektlederchatten sammenstilte dem i en samlet sluttrapport. Rapportene ligger i [p1-kontroll/](p1-kontroll/README.md). Mads godkjente de ti nødvendige korrigeringene og den valgfrie presiseringen HIS-03 (S1-11).
+
+**Filidentitet før endring:** sha256 for `data/questions.json` i PR #5 (`418b2a6`) var `7099d1f9af7b5ff0922cb118465cadbcd78f2f883a94500e0805fe4051a9c11f`. Den er lik kontrollgrunnlaget i alle seks rapporter, så det var ikke nødvendig å stoppe.
+
+**Korrigering:** commit `da4c957`. Ny sha256 er `120ca113936e9b0101f3405216535f28c268082ca59ee354ad0925f6233cdd95`. Den semantiske diffen står i [p1-kontroll/korrigering-2026-12-13.md](p1-kontroll/korrigering-2026-12-13.md). Felt-for-felt-sammenligningen av alle 120 spørsmål viste dette:
+
+| Kontroll | Resultat |
+| --- | --- |
+| Antall spørsmål og ID-rekkefølge | Uendret (120) |
+| `id`, `category`, `difficulty`, `answer` | Uendret for alle 120 |
+| Feltnavn og feltrekkefølge | Uendret |
+| Endrede felt | 15 (8 `question`, 7 `source_url`) i 11 ID-er: Q020, Q028, Q033, Q035, Q044, Q057, Q071, Q074, Q088, Q091, Q096 |
+| Samsvar med godkjent liste | Eksakt |
+| Andre spørsmål endret | Ingen |
+
+**Kontroll av arkiveringen:** Spørsmålsteksten og den oppgitte kilden i alle 120 rader i de arkiverte kategorirapportene ble sammenlignet maskinelt med banken rapportene ble skrevet mot. Det var 0 avvik.
+
+**Ren klon av `da4c957`** (Claude Code 13.12.2026 kl. 19.28, Node v24.21.0, ingen `.env`):
+
+| Steg | Resultat |
+| --- | --- |
+| sha256 for `data/questions.json` i klonen | `120ca113…cdd95` |
+| `npm ci` | 66 pakker, 0 sårbarheter |
+| `npm test` | 90 tester, 90 bestått, 0 feilet, 0 hoppet over (12 suiter) |
+| Portavhengige servertester (4) | Alle bestått |
+| `PORT=3951 npm start` | «Importerte 120 spørsmål», dekningsmatrise 7/7/6 i alle seks kategorier, 6 valgbare kategorier per nivå |
+| `GET /` | HTTP 200 |
+| Importkontroll i `var/pubquiz.db` | 120 spørsmål og 6 kategorier. Databasen er lik filen felt for felt for alle 120, og de korrigerte verdiene i blant annet Q020, Q074 og Q096 er importert. |
+| Kategorier × nivå i databasen | Filmregissører, Geografi, Historie, Litteratur, Musikk og Sport har hver 7/7/6 |
+| Ny oppstart | «Spørsmålsbanken finnes fra før (120 spørsmål). Ingen ny import.» |
+
+**Kildefordeling etter korrigering:** 110 `en.wikipedia.org`, 6 `snl.no`, og én hver på `www.vikingeskibsmuseet.dk`, `bandyforbundet.no`, `old.travsport.no` og `www.handball.no`.
+
+**Faglig status ifølge sluttrapporten:** 120 av 120 tiltenkte fasiter er bekreftet. 118 av 120 opprinnelige URL-er er åpnet, og 113 var tilstrekkelige alene. Utilgjengelige og utilstrekkelige kilder er erstattet gjennom korrigeringene. Opphav: 117 spørsmål er sporbare til originalbanken, og tre er rapporterte KI-tillegg (Q098–Q100). Begrensninger: underliggende Wikipedia-referanser er ikke revidert, vanskelighetsgraden er ikke testet empirisk, og genereringshistorikken til Q098–Q100 er ikke verifisert. Claude Code har ikke åpnet kildene og bekrefter ikke det faglige innholdet.
+
+**Produkteierens lokale kontroll:** dokumentert i [p1-kontroll/produkteier-kontrollbevis.md](p1-kontroll/produkteier-kontrollbevis.md). Skjermbildene er ikke tilgjengelige for Claude Code og er ikke arkivert.
+
 ### Gjenstår før S1 kan lukkes
 
-- K01, faglig del: Mads tar stilling til om delvis verifisert kildekontroll og manglende oversikt over KI-tillagte spørsmål er tilstrekkelig (se [p1-kildekontroll.md](p1-kildekontroll.md)).
-- Samlet Codex-kontroll og merge av Mads.
+- Uavhengig etterkontroll fra Codex av `da4c957` og dokumentasjonen.
+- Mads' endelige godkjenning av datasettet (K01, faglig del) og merge.
+- Valgfritt: skjermbildene fra produkteierens lokale kontroll arkiveres i `docs/p1-kontroll/bevis/`.

@@ -104,6 +104,13 @@ Konsekvens: Den automatiske kontrollen fanger færre duplikater enn i Claude Cod
 | S1-09 | Mads godkjente P1-banken og valgte filen «questions final.json» som `data/questions.json`. | Notion hadde ingen godkjent JSON-blokk, og to ulike filer lå lokalt. Claude Code stoppet og meldte avviket i stedet for å velge selv (CLAUDE.md). |
 | S1-10 | Forutsetning fra Mads: forskjellene fra den eldre «questions.json» skulle bare være tre kildejusteringer og omformuleringen av Hellemyrsfolket, og ID-er, kategorier og vanskelighetsgrader skulle være uendret. | Claude Code sammenlignet filene felt for felt per ID. Resultat: nøyaktig fire feltendringer, ellers identisk (se `docs/testresultater.md`). Kontrollen besto, og filen ble lagt inn byte for byte (`84716c0`). |
 
+### K01-korrigering (13.12.2026)
+
+| ID | Beslutning | Grunnlag |
+| --- | --- | --- |
+| S1-11 | Mads godkjente de ti nødvendige korrigeringene (GEO-01, HIS-01, HIS-02, MUS-01, MUS-02, SPO-01, SPO-02, LIT-01, LIT-02, LIT-03) og den valgfrie presiseringen HIS-03. ID-er, fasiter, kategorier og vanskelighetsgrader beholdes, og ingen andre innholdsendringer gjøres. | Samlet K01-sluttrapport fra P1 ([p1-kontroll/00-samlet-sluttrapport.md](p1-kontroll/00-samlet-sluttrapport.md)). Gjennomført i `da4c957`. |
+| S1-12 | Lenken til det private Google-regnearket med originalbanken er sladdet i de arkiverte rapportene. Fane- og radreferansene er beholdt. | Valg av Claude Code etter regelen i CLAUDE.md om sensitiv informasjon. Regnearket er Mads' private dokument. **Til bekreftelse hos Mads.** Lenken kan settes inn igjen hvis han ønsker det. |
+
 ### Korrigerte KI-forslag i S1
 
 - **S1-05 (13.12.2026):** Claude Code foreslo å fjerne både tegnsetting og symboler ved duplikatkontroll. Mads godkjente med justering: meningsbærende symboler som `+` i C++ skal bevares, og normaliseringen skal være konservativ. Rettet i S1.

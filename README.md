@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon, PubQuiz v2, og dokumentasjon av utviklin
 
 En lokal quizapp der en vennegjeng lager en quiz med 20 kontrollerte spørsmål, deler den med en kode og ser fasit med kilder. Appen kjører lokalt og krever verken konto, nøkler, Docker, internett eller eksterne tjenester.
 
-Status: S1 (spørsmålsbank, database og import) er klar for kontroll. Den godkjente spørsmålsbanken har 120 spørsmål i seks kategorier på tre nivåer. Opprettelse, deling, spill og fasit kommer i S2–S4.
+Status: S1 (spørsmålsbank, database og import) er klar for etterkontroll. Den godkjente spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier på tre nivåer. Opprettelse, deling, spill og fasit kommer i S2–S4.
 
 ### Krav
 
@@ -48,7 +48,7 @@ Importen skjer bare når databasen er tom. Senere oppstarter leser ikke filen og
 
 **Ny import:** Stopp appen, slett den lokale databasefilen (`var/pubquiz.db`) og start appen igjen. **Dette sletter også alle tidligere opprettede quizer og tilgangskoder.**
 
-Banken er laget i P1 og godkjent av Mads. Kontrollrapporten fra P1, med omfang og begrensninger for den faglige kildekontrollen, ligger i [docs/p1-kildekontroll.md](docs/p1-kildekontroll.md). Appens egne kontroller står i [docs/testresultater.md](docs/testresultater.md). For å prøve appen med testdata i stedet for den ekte banken:
+Banken er laget i P1 og godkjent av Mads. Den faglige kontrollen av alle 120 spørsmål, med korrigeringer, opphav og begrensninger, ligger i [docs/p1-kontroll/](docs/p1-kontroll/README.md). Appens egne kontroller står i [docs/testresultater.md](docs/testresultater.md). For å prøve appen med testdata i stedet for den ekte banken:
 
 ```sh
 PUBQUIZ_QUESTIONS=tests/fixtures/questions-valid.json PUBQUIZ_DB=var/test.db npm start
