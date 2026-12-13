@@ -12,7 +12,37 @@ Repoet inneholder gruppens applikasjon, PubQuiz v2, og dokumentasjon av utviklin
 
 En lokal quizapp der en vennegjeng lager en quiz med 20 kontrollerte spørsmål, deler den med en kode og ser fasit med kilder. Appen kjører lokalt og krever verken konto, nøkler, Docker, internett eller eksterne tjenester.
 
-Status: S1 (spørsmålsbank, database og import) er godkjent. Den godkjente spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier på tre nivåer. S2 (opprett quiz) er godkjent: velg nivå og fire kategorier, eller «Godt og blandet», på <http://localhost:3000/#/lag> og få en tilgangskode på seks tegn. S3 (åpne quiz med koden på forsiden) er til kontroll. Quizspiller og fasit kommer i S4.
+Spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier (Filmregissører, Geografi, Historie, Litteratur, Musikk og Sport) på tre nivåer.
+
+### Slik bruker du appen
+
+1. **Forside.** Velg «Lag en quiz», eller skriv inn en kode du har fått og velg «Bli med på quiz».
+2. **Oppsett.** Velg nivå (Lett, Middels eller Vanskelig) og fire av de seks kategoriene, og velg «Lag quiz». «Godt og blandet» lager en quiz på valgt nivå uten at du velger kategorier. Quizen får 20 spørsmål: fem fra hver av fire kategorier, i tilfeldig rekkefølge. Rekkefølgen lagres, så samme kode gir alltid samme quiz.
+3. **Quizkode.** Du får en kode på seks tegn. «Kopier koden» legger den på utklippstavlen, og «Start quiz» åpner spørsmål 1.
+4. **Spiller.** Ett spørsmål om gangen med «Forrige» og «Neste». Piltastene venstre og høyre gjør det samme. Fremdriften er din egen: den lagres i nettleserfanen, så en annen deltaker med samme kode har sin egen fremdrift. På spørsmål 20 blir «Neste» til «Se fasit».
+5. **Fasit.** Alle 20 spørsmål med svar og en lenke til kilden, i lagret rekkefølge. Kildene åpnes i ny fane.
+
+**Deling.** Quizen deles med koden. Den som får koden, skriver den inn på forsiden og får de samme 20 spørsmålene i samme rekkefølge. Koden hører til databasen på maskinen der appen kjører, så den virker bare mot samme instans (se «Flere enheter»).
+
+### Skjermbilder
+
+Skjermbildene tas av produkteier etter kontroll i nettleser og legges i [docs/skjermbilder/](docs/skjermbilder/README.md) med filnavnene under. De er ikke lagt inn ennå.
+
+| Visning | Fil |
+| --- | --- |
+| 1 Forside | `docs/skjermbilder/1-forside.png` |
+| 2 Oppsett | `docs/skjermbilder/2-oppsett.png` |
+| 3 Quizkode | `docs/skjermbilder/3-quizkode.png` |
+| 4 Spiller | `docs/skjermbilder/4-spiller.png` |
+| 5 Fasit | `docs/skjermbilder/5-fasit.png` |
+
+<!-- Når filene finnes, erstatt tabellen med for eksempel:
+![Forside](docs/skjermbilder/1-forside.png)
+-->
+
+### Pubfoto
+
+Forsiden er laget for ett pubfoto (KI-generert av ChatGPT, bruk godkjent av produkteier). Filen er ikke lagt i repoet ennå. Inntil videre vises en varm lysflate på samme plass, og appen virker som vanlig. For å legge inn bildet: legg filen i `public/img/pub.jpg` og sett `--hero-image: url("img/pub.jpg");` i `:root` i `public/styles.css`.
 
 ### Krav
 
@@ -38,7 +68,9 @@ npm test
 
 Testene bruker egne testdata i `tests/fixtures/` og egne midlertidige databaser. De rører ikke `var/pubquiz.db`. Datatesten (`tests/data.test.js`) leser den faktiske spørsmålsbanken `data/questions.json`, kontrollerer at den følger datakontrakten og at alle tre nivåene har minst fire valgbare kategorier, og importerer den i en midlertidig database.
 
-Formatering: `npm run format` (Prettier).
+Testene dekker databasen og importen, API-et, quizmotoren, valideringen og klienten. Klienten kjøres uten nettleser i en liten simulert DOM (`tests/dom.js`), og CSS-en kontrolleres statisk (kontrast, trykkflater, layout). De erstatter ikke en kontroll i ekte nettleser. Faktisk resultat står i [docs/testresultater.md](docs/testresultater.md).
+
+Formatering: `npm run format` (Prettier). Kontroll uten å endre filer: `npm run format:check`.
 
 ### Spørsmålsbanken og ny import
 
@@ -67,6 +99,10 @@ Tre miljøvariabler har standardverdier og trengs ikke (se `.env.example`). Appe
 ### Flere enheter
 
 Appen kjører som én lokal instans og gjør ingen kall til internett. To nettleservinduer på samme maskin (for eksempel en vanlig og en privat fane) bruker samme instans via `http://localhost:3000`. Andre enheter, som mobiler, kan bare bruke appen hvis de har lokal nettverkstilgang til maskinen som kjører den. Appen publiseres ikke.
+
+### Tilgjengelighet og design
+
+Designet er mørkt (svart, koksgrått, kremhvitt og ravgult), med lokal SVG og systemfonter, og laster ingenting utenfra. Det er laget for mobil først (360 px), skal virke uten vannrett rulling ved 200 % zoom, har synlig tastaturfokus og trykkflater på minst 48 px. Se [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/DESIGN.md) og [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md).
 
 ### Dokumentasjon
 
