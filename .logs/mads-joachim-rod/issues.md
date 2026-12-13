@@ -30,3 +30,4 @@
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Manuell nettlesertest av S4 (360 px/desktop, tastatur, fokus, skjermleser)
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — README med skjermbilde (FR-10) mangler
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Codex kontrollerer S4-PR
+- [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Codex etterkontrollerer rettingen av issue #12 (31b4f6c)
