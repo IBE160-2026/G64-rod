@@ -1,5 +1,23 @@
 # PubQuiz – planlegging av versjon 2
 
+> **Historisk notat – erstattet 13.12.2026.** Notatet ble skrevet før P0 og beskriver ikke lenger gjeldende krav. Det beholdes uendret nedenfor som dokumentasjon av hvordan planen utviklet seg.
+>
+> **Gjeldende dokumenter:**
+>
+> - Krav og omfang: [revidert brief for v2](../_bmad-output/planning-artifacts/briefs/brief-PubQuiz-2026-12-13/brief.md) og [PRD for v2](../_bmad-output/planning-artifacts/prds/prd-PubQuiz-2026-12-13/prd.md).
+> - Suksesskriterier: K01–K10 slik Mads godkjente dem 13.12.2026, gjengitt ordrett i [plangrunnlaget](../_bmad-output/planning-artifacts/inputs/godkjent-plan-v2-2026-12-13.md).
+> - Roller, kontroll og rapportering: [`CLAUDE.md`](../CLAUDE.md) og [`AGENTS.md`](../AGENTS.md).
+>
+> **Hva som er endret siden notatet:**
+>
+> - **All betaling utgår, også simulert kjøp.** Notatet nevner simulert kjøp i punkt 1 og i K03–K04. Faglærer foreslo dette 06.10 som en forenkling av ekte betaling. I den låste planen 13.12 vedtok Mads at all betaling utgår. Et kjøpssteg uten betaling gir ingen funksjon som kan testes mot K01–K10, og det gir en ekstra skjerm og tilstand. Tiden brukes heller på kvalitet i kjerneflyten. Se tabellen over fjernede funksjoner i den reviderte briefen.
+> - **K03–K04 gjelder nå:** K03 Gyldige valg (nøyaktig fire ulike kategorier og ett gyldig nivå, «Godt og blandet» og randomisering). K04 Quizgenerering (20 unike spørsmål, fem per kategori på valgt nivå, lagret rekkefølge og unik seks tegns kode uten 0/O/1/I). Notatets K01–K02 og K05–K10 er presisert tilsvarende i 02.
+> - **Begreper:** «tema» heter nå «kategori», og kategoriene avledes fra spørsmålsbanken.
+> - **Rapportering:** Claude Code rapporterer med PR og en kort status i Notion 09. Codex rapporterer kontrollen som PR-kommentar, vesentlige avvik som GitHub-issues og en kort lenke i Notion 10. Codex leverer sesjonslogg som tekst og committer ikke. Claude Code arkiverer loggen ved behov. GitHub er autoritativ kilde, og Notion oppdateres etter GitHub.
+> - **Faser:** P1 er spørsmålsbanken (ChatGPT, parallelt). P2 er BMAD-revisjonen. Implementeringen skjer deretter i fire stories (S1–S4), med én PR per story.
+
+---
+
 13. desember 2026 · G64 · IBE160
 
 Dette er et prosessnotat utarbeidet med ChatGPT etter Mads sine beslutninger. Notatet beskriver planlegging før P0. Ingen implementering eller testresultater rapporteres her.

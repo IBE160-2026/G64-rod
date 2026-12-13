@@ -7,6 +7,8 @@ updated: 2026-09-27
 
 # Produktbeskrivelse: PubQuiz
 
+> **Historisk – erstattet 13.12.2026** av [briefen for PubQuiz v2](../brief-PubQuiz-2026-12-13/brief.md) etter faglærers tilbakemelding 06.10. Teksten nedenfor er uendret og beskriver den kommersielle visjonen.
+
 ## Idé og verdi
 
 PubQuiz på pubquiz.no skal gjøre det enkelt for små grupper å få en god quiz raskt, med en tilpasset pubrunde som mulig del av opplevelsen. Kunden velger temaer og vanskelighetsgrad, får ferdig innhold på mobilen og kan dele det med andre. En nedlastbar PDF gir kunden en kopi å beholde. Verdien ligger i gode spørsmål, pålitelig fasit, enkel gjennomføring og mindre planlegging.
