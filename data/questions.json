@@ -155,9 +155,9 @@
     "id": "Q020",
     "category": "Geografi",
     "difficulty": 3,
-    "question": "Hva heter kraftmagasinet som forsyner Ulla-Førre-anlegget?",
+    "question": "Hva heter hovedmagasinet for Ulla-Førre-kraftverkene?",
     "answer": "Blåsjø",
-    "source_url": "https://en.wikipedia.org/wiki/Bl%C3%A5sj%C3%B8"
+    "source_url": "https://snl.no/Bl%C3%A5sj%C3%B8"
   },
   {
     "id": "Q021",
@@ -219,9 +219,9 @@
     "id": "Q028",
     "category": "Historie",
     "difficulty": 2,
-    "question": "Hvilken irsk hovedstad etablerte vikinger en befestet base i i 841?",
+    "question": "I hvilken av dagens europeiske hovedsteder etablerte vikinger en base (longphort) i 841?",
     "answer": "Dublin",
-    "source_url": "https://en.wikipedia.org/wiki/History_of_Dublin"
+    "source_url": "https://www.vikingeskibsmuseet.dk/en/professions/education/the-viking-age-geography/the-vikings-in-the-west/ireland/the-city-of-dublin"
   },
   {
     "id": "Q029",
@@ -259,7 +259,7 @@
     "id": "Q033",
     "category": "Historie",
     "difficulty": 2,
-    "question": "Hva het den tyske krypteringsmaskinen som de allierte arbeidet med å dekode under andre verdenskrig?",
+    "question": "Hva het den tyske krypteringsmaskinen som de allierte arbeidet med å dekryptere meldinger fra under andre verdenskrig?",
     "answer": "Enigma",
     "source_url": "https://en.wikipedia.org/wiki/Enigma_machine"
   },
@@ -275,7 +275,7 @@
     "id": "Q035",
     "category": "Historie",
     "difficulty": 3,
-    "question": "Hvilken konge av Wessex forsvarte riket mot vikinger på slutten av 800-tallet?",
+    "question": "Hvilken konge av Wessex beseiret vikingene ved Edington i 878?",
     "answer": "Alfred den store",
     "source_url": "https://en.wikipedia.org/wiki/Alfred_the_Great"
   },
@@ -347,7 +347,7 @@
     "id": "Q044",
     "category": "Musikk",
     "difficulty": 1,
-    "question": "Hvilket band bestod av Beyoncé, Kelly Rowland og Michelle Williams fra 2000?",
+    "question": "Hvilken jentegruppe bestod av Beyoncé, Kelly Rowland og Michelle Williams etter at Farrah Franklin sluttet i 2000?",
     "answer": "Destiny’s Child",
     "source_url": "https://en.wikipedia.org/wiki/Destiny%27s_Child"
   },
@@ -451,7 +451,7 @@
     "id": "Q057",
     "category": "Musikk",
     "difficulty": 3,
-    "question": "Hvilken gruppe ga ut In the Summertime i 1970?",
+    "question": "Hvilken britisk gruppe ga ut originalversjonen av In the Summertime i 1970?",
     "answer": "Mungo Jerry",
     "source_url": "https://en.wikipedia.org/wiki/In_the_Summertime"
   },
@@ -565,7 +565,7 @@
     "difficulty": 2,
     "question": "I hvilken friidrettsøvelse var Mette Bergmann norsk mester en rekke ganger?",
     "answer": "Diskos",
-    "source_url": "https://en.wikipedia.org/wiki/Mette_Bergmann"
+    "source_url": "https://snl.no/Mette_Bergmann"
   },
   {
     "id": "Q072",
@@ -587,9 +587,9 @@
     "id": "Q074",
     "category": "Sport",
     "difficulty": 2,
-    "question": "Hva heter den norske håndballmålvakten som debuterte på landslaget i 2002 og passerte Karoline Dyhre Breivangs landskamprekord i 2021?",
+    "question": "Hvilken norsk håndballmålvakt debuterte på landslaget i 2002 og hadde spilt 309 landskamper per 5. juli 2021?",
     "answer": "Katrine Lunde",
-    "source_url": "https://en.wikipedia.org/wiki/Katrine_Lunde"
+    "source_url": "https://www.handball.no/nyheter/2021/06/lunde---mitt-fjerde-ol---og-det-blir-det-siste/"
   },
   {
     "id": "Q075",
@@ -701,7 +701,7 @@
     "difficulty": 2,
     "question": "I hvilken by foregår Knut Hamsuns roman Sult?",
     "answer": "Kristiania (Oslo)",
-    "source_url": "https://en.wikipedia.org/wiki/Hunger_(Hamsun_novel)"
+    "source_url": "https://snl.no/Sult_-_roman"
   },
   {
     "id": "Q089",
@@ -725,7 +725,7 @@
     "difficulty": 2,
     "question": "Hvem skrev diktet Det er den draumen?",
     "answer": "Olav H. Hauge",
-    "source_url": "https://en.wikipedia.org/wiki/Olav_H._Hauge"
+    "source_url": "https://snl.no/Olav_H._Hauge"
   },
   {
     "id": "Q092",
@@ -763,9 +763,9 @@
     "id": "Q096",
     "category": "Litteratur",
     "difficulty": 3,
-    "question": "Hvem skrev romanen Lajla, også kjent som Fra Finnmarken?",
+    "question": "Hvem skrev verket Lajla, opprinnelig utgitt som Fra Finmarken. Skildringer i 1881?",
     "answer": "J.A. Friis",
-    "source_url": "https://en.wikipedia.org/wiki/Jens_Andreas_Friis"
+    "source_url": "https://snl.no/Jens_Andreas_Friis"
   },
   {
     "id": "Q097",
