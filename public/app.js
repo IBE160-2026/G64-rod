@@ -3,6 +3,8 @@
 // Forsiden med kodefelt kommer i S3, og quizspiller og fasit i S4.
 // Alt innhold settes med textContent, aldri innerHTML (arkitektur, konvensjoner).
 
+import { createQuiz } from "./quiz-client.js";
+
 const app = document.getElementById("app");
 const MAX_CATEGORIES = 4;
 const CODE_PATTERN = /^[A-HJ-NP-Z2-9]{6}$/;
@@ -188,12 +190,16 @@ async function showSetup() {
     message.textContent = "";
     status.textContent = "Henter …";
     try {
-      created = await api("/api/quizzes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      created.label = current().label;
+      created = await createQuiz(
+        (payload) =>
+          api("/api/quizzes", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          }),
+        body,
+        data.difficulties,
+      );
       location.hash = `#/kode/${created.code}`;
     } catch (error) {
       status.textContent = "";
