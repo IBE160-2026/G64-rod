@@ -33,6 +33,6 @@
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Codex etterkontrollerer rettingen av issue #12 (31b4f6c)
 - [x] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Mads leverer originalt pubfoto (KI-generert, bruk godkjent) og legger det inn via `--hero-image` (README, «Pubfoto») (løst 2026-12-13: lagt inn som public/img/pub.webp)
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Manuell nettleserkontroll av godkjent design: tastatur forside→fasit, skjermleser, ekte 200 % zoom, lange spørsmål, forside med foto (bildet er nå lagt inn)
-- [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Mads tar README-skjermbilder (`docs/skjermbilder/1-forside.png` … `5-fasit.png`) etter nettleserkontroll
+- [x] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Mads tar README-skjermbilder (`docs/skjermbilder/1-forside.png` … `5-fasit.png`) etter nettleserkontroll (løst 2026-12-14: lagt inn)
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Mads avgjør foreslått oppdatering av godkjent-plan-v2 linje 99 (gammel designramme) og S4-10 (overskrift «Sett opp quiz», knapperekkefølge)
 - [ ] 2026-12-14 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Codex etterkontrollerer #13-rettingen og kontrasttesten (kontrast.test.js)
