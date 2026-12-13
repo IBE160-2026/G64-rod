@@ -22,3 +22,4 @@
 - [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — Legg full eksport av Claude Code-økten for S2 i docs/ki-okter/
 - [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — S3: erstatt midlertidig startvisning med forsiden (S2-08)
 - [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — S4: «Start quiz» i visning 3 og visning av valg etter ny innlasting (S2-08)
+- [ ] 2026-12-13 [s2-quizmotor](996-2026-12-13-20-08-58-s2-quizmotor.md) — Codex etterkontrollerer rettingen av issue #8 (772a20a)
