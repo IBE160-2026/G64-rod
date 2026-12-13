@@ -30,6 +30,7 @@ const FOUR = [
 const FIELDS = ["id", "question", "answer", "source"];
 const APP = new URL("../public/app.js", import.meta.url);
 const CLIENT = new URL("../public/quiz-client.js", import.meta.url);
+const ICONS = new URL("../public/icons.js", import.meta.url);
 
 function storedQuiz() {
   const db = openDatabase(":memory:");
@@ -239,6 +240,7 @@ describe("K08: rendret fasit mot lagrede data (issue #12)", () => {
       );
       const dir = tempDir(t);
       copyFileSync(CLIENT, join(dir, "quiz-client.js"));
+      copyFileSync(ICONS, join(dir, "icons.js"));
       writeFileSync(
         join(dir, "app.js"),
         source.replace(from, () => to),
@@ -260,6 +262,7 @@ describe("K08: rendret fasit mot lagrede data (issue #12)", () => {
   test("kontroll: umutert kopi av visningskoden gir ingen avvik", async (t) => {
     const dir = tempDir(t);
     copyFileSync(CLIENT, join(dir, "quiz-client.js"));
+    copyFileSync(ICONS, join(dir, "icons.js"));
     copyFileSync(APP, join(dir, "app.js"));
     const rows = await renderFasit(
       t,

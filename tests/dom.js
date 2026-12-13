@@ -88,6 +88,7 @@ export async function startClient(t, initialHash, { appUrl } = {}) {
   set("document", {
     ...doc,
     createElement: (tag) => new Node(tag),
+    createElementNS: (_ns, tag) => new Node(tag),
     createRange: () => ({ selectNodeContents() {} }),
   });
   Object.defineProperty(globalThis.document, "title", {

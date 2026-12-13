@@ -1,16 +1,20 @@
-/* PubQuiz v2 – stil etter DESIGN.md. Fargene må være de samme som i DESIGN.md
-   (kontrolleres av tests/tilgjengelighet.test.js). */
+/* PubQuiz v2 – stil etter DESIGN.md (godkjent femvisningsdesign, 13.12). Fargene må være
+   de samme som i DESIGN.md (kontrolleres av tests/tilgjengelighet.test.js). Ingen
+   grønnfarge, ingen eksterne ressurser. */
 
 :root {
-  --surface-base: #fbf7ee;
-  --surface-raised: #ffffff;
-  --ink-primary: #1f4d3a;
-  --ink-secondary: #4a5d52;
-  --accent: #c9a227;
-  --error: #9b2c2c;
-  --border: #d9d2c3;
+  --surface-base: #171717;
+  --surface-raised: #292522;
+  --ink-primary: #fff5e3;
+  --ink-secondary: #a49a8c;
+  --ink-on-accent: #171717;
+  --accent: #f4bb55;
+  --error: #ff9a8f;
+  --border: #494037;
+  --border-strong: #857462;
   --radius-sm: 6px;
   --radius-md: 12px;
+  --radius-lg: 16px;
   font-family:
     system-ui,
     -apple-system,
@@ -21,6 +25,8 @@
   line-height: 1.5;
   color: var(--ink-primary);
   background: var(--surface-base);
+  /* Pubfoto (kun forsiden): legg filen i public/img/ og sett for eksempel
+     --hero-image: url("img/pub.jpg"); Se README. Uten bilde vises en varm lysflate. */
 }
 
 *,
@@ -31,13 +37,98 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Felles toppfelt og bunntekst ---- */
+
+.site-header {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  border-bottom: 1px solid var(--ink-on-accent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  min-height: 56px;
+  margin: 0 auto 0 0;
+  padding: 8px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo-mark {
+  flex: none;
+  width: 52px;
+  height: auto;
+}
+
+.logo-mark .bubble {
+  fill: var(--ink-on-accent);
+  stroke: none;
+}
+
+.logo-mark .bubble.outlined {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.logo-mark .glyph {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo-mark .dot {
+  fill: var(--accent);
+}
+
+.divider {
+  align-self: stretch;
+  width: 2px;
+  margin: 4px 0;
+  background: var(--ink-on-accent);
+}
+
+.wordmark {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.site-footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--ink-secondary);
 }
 
 main {
-  max-width: 40rem;
+  flex: 1;
+  width: 100%;
+  max-width: 600px;
   margin: 0 auto;
   padding: 24px 16px 32px;
   overflow-wrap: anywhere;
+}
+
+main[data-view="setup"],
+main[data-view="code"] {
+  max-width: 520px;
+}
+
+main[data-view="home"] {
+  max-width: 1040px;
+  padding-top: 16px;
 }
 
 h1 {
@@ -49,6 +140,58 @@ h1 {
 h1:focus {
   outline: none;
 }
+
+.lead {
+  color: var(--ink-secondary);
+  margin: 0 0 24px;
+}
+
+/* ---- Forside ---- */
+
+.home-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.hero {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    var(--hero-image, linear-gradient(transparent, transparent)),
+    radial-gradient(ellipse at 30% 20%, rgb(244 187 85 / 35%), transparent 60%),
+    var(--surface-raised);
+  background-size: cover;
+  background-position: center;
+}
+
+.home-panel h1 {
+  font-size: 32px;
+}
+
+.or {
+  margin: 4px 0 16px;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 800px) {
+  .home-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero {
+    aspect-ratio: 4 / 5;
+  }
+
+  .home-panel h1 {
+    font-size: 40px;
+  }
+}
+
+/* ---- Navigasjon, knapper og skjemaelementer ---- */
 
 .topbar {
   display: flex;
@@ -64,7 +207,7 @@ h1:focus {
 .back {
   align-self: flex-start;
   color: var(--ink-primary);
-  min-height: 44px;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
 }
@@ -73,6 +216,7 @@ fieldset {
   border: 0;
   margin: 0 0 24px;
   padding: 0;
+  min-width: 0;
 }
 
 legend {
@@ -81,69 +225,36 @@ legend {
   padding: 0;
 }
 
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-}
-
-.choice input {
-  width: 24px;
-  height: 24px;
-  margin: 0;
-  flex: none;
-  accent-color: var(--ink-primary);
-}
-
-.choice.selected {
-  background: var(--ink-primary);
-  color: var(--surface-base);
-  border-color: var(--ink-primary);
-  box-shadow: inset 6px 0 0 var(--accent);
-}
-
-.choice.disabled {
-  color: var(--ink-secondary);
-  border-style: dashed;
-  cursor: not-allowed;
-}
-
 .button {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 48px;
+  min-height: 52px;
   padding: 8px 16px;
   margin-bottom: 12px;
   border-radius: var(--radius-md);
   font: inherit;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .button.primary {
-  background: var(--ink-primary);
-  color: var(--surface-base);
-  border: 2px solid var(--ink-primary);
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  border: 2px solid var(--accent);
 }
 
 .button.secondary {
-  background: var(--surface-base);
+  background: transparent;
   color: var(--ink-primary);
-  border: 2px solid var(--ink-primary);
+  border: 2px solid var(--border-strong);
 }
 
 .button[aria-disabled="true"] {
-  background: var(--surface-base);
+  background: transparent;
   color: var(--ink-secondary);
   border: 2px dashed var(--ink-secondary);
   cursor: not-allowed;
@@ -152,8 +263,14 @@ legend {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--ink-primary);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* På ravgul flate er fokusringen svart, siden ravgult ikke synes mot ravgult. */
+.site-header a:focus-visible {
+  outline-color: var(--ink-on-accent);
+  outline-offset: -4px;
 }
 
 .error {
@@ -167,32 +284,14 @@ input:focus-visible {
 }
 
 .status,
-.summary,
-.lead {
+.summary {
   color: var(--ink-secondary);
 }
 
-.code {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: 0.4em;
-  text-align: center;
-  margin: 16px 0 24px;
-  padding: 12px;
-  background: var(--surface-raised);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  user-select: all;
-}
-
-/* Forside med kodefelt (S3). */
 .code-form {
-  margin-top: 32px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  align-items: flex-start;
 }
 
 .code-form label {
@@ -200,15 +299,14 @@ input:focus-visible {
 }
 
 .code-form input {
-  min-height: 48px;
+  min-height: 52px;
   width: 100%;
-  max-width: 16rem;
   padding: 8px 12px;
   font: inherit;
   font-size: 22px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  border: 2px solid var(--border);
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--ink-primary);
@@ -218,30 +316,181 @@ input:focus-visible {
   border-color: var(--error);
 }
 
-.question {
-  font-size: 22px;
+.code-form .button {
+  margin-top: 4px;
+}
+
+/* ---- Oppsett: nivå og kategorier ---- */
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px;
+  background: var(--surface-raised);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+/* Det opprinnelige valgfeltet ligger over hele kortet: synlig for skjermleser og tastatur,
+   med kortet som trykkflate. Valgt-markeringen tegnes på kortet. */
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choice:has(input:checked),
+.choice.selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.choice.disabled {
+  color: var(--ink-secondary);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.levels .choice {
+  justify-content: center;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.levels .choice:has(input:checked) {
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-weight: 700;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.category {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 84px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.category .icon {
+  color: var(--accent);
+}
+
+.category.disabled .icon {
+  color: var(--ink-secondary);
+}
+
+/* Hake i hjørnet på valgt kategori. Betydningen står også i valgfeltet (checked). */
+.category.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Tilgangskode ---- */
+
+main[data-view="code"] {
+  text-align: center;
+}
+
+.hero-icon {
+  width: 56px;
+  height: 56px;
+  margin: 8px auto 12px;
+  display: block;
+  color: var(--accent);
+}
+
+.code-card {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  /* Bredden kompenserer for avstanden etter siste tegn, så koden står midt i kortet. */
+  padding-left: 0.25em;
+  margin: 0 0 16px;
+  color: var(--accent);
+  user-select: all;
+}
+
+.code-card .button {
+  margin-bottom: 0;
+}
+
+.code-card .status {
+  margin: 8px 0 0;
+}
+
+.summary {
   margin: 0 0 24px;
 }
 
-.question:focus {
-  outline: none;
-}
+/* ---- Spiller ---- */
 
-.q-category {
+.progress {
+  font-size: 18px;
+  font-weight: 400;
   color: var(--ink-secondary);
-  font-weight: 700;
-  margin: 0 0 8px;
-  text-transform: uppercase;
-  font-size: 15px;
-  letter-spacing: 0.05em;
+  margin-bottom: 8px;
 }
 
-/* Fremdrift: gullfyll på mørkegrønn bakgrunn (bare ikke-tekst, DESIGN.md). */
 .bar {
-  height: 12px;
+  height: 6px;
   margin-bottom: 16px;
-  background: var(--ink-primary);
-  border-radius: var(--radius-sm);
+  background: var(--border);
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -250,10 +499,39 @@ input:focus-visible {
   background: var(--accent);
 }
 
-.progress {
-  font-size: 18px;
-  color: var(--ink-secondary);
-  margin-bottom: 8px;
+.question-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 12rem;
+  padding: 20px 16px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.q-category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+.question {
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.question:focus {
+  outline: none;
 }
 
 /* Forrige og Neste side om side. min-width: 0 hindrer vannrett rulling. */
@@ -267,20 +545,27 @@ input:focus-visible {
   flex: 1 1 0;
   min-width: 0;
   margin-bottom: 0;
-  text-align: center;
 }
 
-/* Fasit (visning 5). */
+.actions.stacked {
+  flex-direction: column;
+  margin-top: 0;
+}
+
+/* ---- Fasit ---- */
+
 .answers {
   margin: 0 0 24px;
   padding: 0;
   list-style: none;
+  counter-reset: item 0;
 }
 
 .answer-row {
   display: block;
+  counter-increment: item;
   margin-bottom: 12px;
-  padding: 12px 16px 12px 48px;
+  padding: 12px 16px 12px 56px;
   position: relative;
   background: var(--surface-raised);
   border: 1px solid var(--border);
@@ -291,21 +576,21 @@ input:focus-visible {
   content: counter(item);
   position: absolute;
   left: 12px;
+  top: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--surface-base);
+  border: 1px solid var(--border-strong);
+  font-size: 15px;
   font-weight: 700;
-  color: var(--ink-secondary);
-}
-
-.answers {
-  counter-reset: item 0;
-}
-
-.answer-row {
-  counter-increment: item;
+  line-height: 28px;
+  text-align: center;
 }
 
 .answer-row .question {
   font-size: 18px;
-  font-weight: 700;
+  text-align: left;
   margin: 0 0 4px;
 }
 
@@ -315,6 +600,7 @@ input:focus-visible {
 
 .answer {
   font-weight: 700;
+  color: var(--accent);
 }
 
 .source {
@@ -323,8 +609,14 @@ input:focus-visible {
 }
 
 .source a {
-  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 700;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .sr-only {
@@ -337,4 +629,26 @@ input:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* 200 % zoom på en 360 px bred skjerm gir ca. 180 px bredde: toppfeltet krymper, og nivå og
+   kategorier legges i én kolonne i stedet for å bli trange. */
+@media (max-width: 260px) {
+  .brand {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .logo-mark {
+    width: 36px;
+  }
+
+  .wordmark {
+    font-size: 20px;
+  }
+
+  .levels,
+  .categories {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

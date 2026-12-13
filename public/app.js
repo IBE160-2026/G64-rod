@@ -15,6 +15,7 @@ import {
   resolveQuestion,
   sourceLink,
 } from "./quiz-client.js";
+import { icon } from "./icons.js";
 
 const app = document.getElementById("app");
 const MAX_CATEGORIES = 4;
@@ -34,7 +35,9 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-function render(...children) {
+// `view` styrer bredde og oppsett i styles.css (main[data-view="…"]).
+function render(view, ...children) {
+  app.setAttribute("data-view", view);
   app.replaceChildren(...children);
   const heading = app.querySelector("h1");
   if (heading) {
@@ -105,22 +108,41 @@ function showHome(notice = "", isCurrent = () => true) {
     }
   }
 
+  // Fotoplassen er dekor (DESIGN.md): pubfoto kun her, lagt inn som bakgrunn i CSS.
   render(
-    el("h1", { text: "PubQuiz" }),
-    el("p", { class: "lead", text: "Lag quiz, del koden." }),
-    el("a", { class: "button primary", href: "#/lag", text: "Lag quiz" }),
+    "home",
     el(
-      "form",
-      { class: "code-form", novalidate: true, onsubmit: open },
-      el("label", { for: "code-input", text: "Har du en kode?" }),
-      input,
-      message,
-      status,
-      el("button", {
-        type: "submit",
-        class: "button secondary",
-        text: "Åpne quiz",
-      }),
+      "div",
+      { class: "home-grid" },
+      el("div", { class: "hero", "aria-hidden": "true" }),
+      el(
+        "div",
+        { class: "home-panel" },
+        el("h1", { text: "En god kveld. En god quiz." }),
+        el("p", {
+          class: "lead",
+          text: "Lag en quiz og del koden med gjengen.",
+        }),
+        el("a", {
+          class: "button primary",
+          href: "#/lag",
+          text: "Lag en quiz",
+        }),
+        el("p", { class: "or", text: "eller" }),
+        el(
+          "form",
+          { class: "code-form", novalidate: true, onsubmit: open },
+          el("label", { for: "code-input", text: "Har du en kode?" }),
+          input,
+          message,
+          status,
+          el("button", {
+            type: "submit",
+            class: "button secondary",
+            text: "Bli med på quiz",
+          }),
+        ),
+      ),
     ),
   );
   if (notice) input.setAttribute("aria-invalid", "true");
@@ -158,7 +180,11 @@ async function getOptions() {
 async function showQuestion(code, requested, isCurrent) {
   document.title = `Quiz ${code} – PubQuiz`;
   player = null;
-  render(el("h1", { text: "PubQuiz" }), el("p", { text: "Henter …" }));
+  render(
+    "player",
+    el("h1", { text: "PubQuiz" }),
+    el("p", { text: "Henter …" }),
+  );
   // Et utdatert svar gir null og endrer hverken visning, adresse eller fremdrift.
   const result = await resolveQuestion({
     isCurrent,
@@ -212,6 +238,7 @@ async function showQuestion(code, requested, isCurrent) {
     text: question.question,
   });
   render(
+    "player",
     el("h1", { class: "progress", text: progress }),
     el(
       "div",
@@ -221,8 +248,17 @@ async function showQuestion(code, requested, isCurrent) {
         style: `width: ${Math.round((position / total) * 100)}%`,
       }),
     ),
-    el("p", { class: "q-category", text: question.category }),
-    questionNode,
+    el(
+      "div",
+      { class: "question-card" },
+      el(
+        "p",
+        { class: "q-category" },
+        icon(question.category),
+        el("span", { text: question.category }),
+      ),
+      questionNode,
+    ),
     el("div", { class: "actions" }, previous, next),
     el("a", { class: "button secondary", href: "#/", text: "Til forsiden" }),
   );
@@ -236,7 +272,11 @@ async function showQuestion(code, requested, isCurrent) {
 async function showAnswers(code, isCurrent) {
   document.title = `Fasit ${code} – PubQuiz`;
   player = null;
-  render(el("h1", { text: `Fasit · ${code}` }), el("p", { text: "Henter …" }));
+  render(
+    "answers",
+    el("h1", { text: `Fasit · ${code}` }),
+    el("p", { text: "Henter …" }),
+  );
   let quiz;
   try {
     quiz = await getQuiz(code);
@@ -272,6 +312,7 @@ async function showAnswers(code, isCurrent) {
     );
   });
   render(
+    "answers",
     el("h1", { text: `Fasit · ${code}` }),
     el("ol", { class: "answers", role: "list" }, ...items),
     el("a", {
@@ -286,19 +327,22 @@ async function showAnswers(code, isCurrent) {
 // Visning 2: Oppsett (K03, K02).
 async function showSetup(isCurrent) {
   document.title = "Lag quiz – PubQuiz";
-  render(header("Lag quiz"), el("p", { text: "Henter …" }));
+  render("setup", header("Sett opp quiz"), el("p", { text: "Henter …" }));
   let data;
   try {
     data = await api("/api/options");
   } catch (error) {
-    if (isCurrent()) render(header("Lag quiz"), alertBox(error.message));
+    if (isCurrent()) {
+      render("setup", header("Sett opp quiz"), alertBox(error.message));
+    }
     return;
   }
   if (!isCurrent()) return;
   const usable = data.difficulties.filter((d) => d.usable);
   if (usable.length === 0) {
     render(
-      header("Lag quiz"),
+      "setup",
+      header("Sett opp quiz"),
       alertBox("Spørsmålsbanken har for få spørsmål til å lage en quiz."),
     );
     return;
@@ -313,31 +357,35 @@ async function showSetup(isCurrent) {
     "fieldset",
     {},
     el("legend", { text: "Nivå" }),
-    ...data.difficulties.map((d) =>
-      el(
-        "label",
-        { class: d.usable ? "choice" : "choice disabled" },
-        el("input", {
-          type: "radio",
-          name: "difficulty",
-          value: String(d.level),
-          checked: d.level === state.level,
-          disabled: !d.usable,
-          onchange: () => {
-            state.level = d.level;
-            // Valg som fortsatt er gyldige på nytt nivå, beholdes.
-            const selectable = new Set(
-              current()
-                .categories.filter((c) => c.selectable)
-                .map((c) => c.name),
-            );
-            state.selected = state.selected.filter((n) => selectable.has(n));
-            drawCategories();
-          },
-        }),
-        el("span", {
-          text: d.usable ? d.label : `${d.label} (for få kategorier)`,
-        }),
+    el(
+      "div",
+      { class: "levels" },
+      ...data.difficulties.map((d) =>
+        el(
+          "label",
+          { class: d.usable ? "choice" : "choice disabled" },
+          el("input", {
+            type: "radio",
+            name: "difficulty",
+            value: String(d.level),
+            checked: d.level === state.level,
+            disabled: !d.usable,
+            onchange: () => {
+              state.level = d.level;
+              // Valg som fortsatt er gyldige på nytt nivå, beholdes.
+              const selectable = new Set(
+                current()
+                  .categories.filter((c) => c.selectable)
+                  .map((c) => c.name),
+              );
+              state.selected = state.selected.filter((n) => selectable.has(n));
+              drawCategories();
+            },
+          }),
+          el("span", {
+            text: d.usable ? d.label : `${d.label} (for få kategorier)`,
+          }),
+        ),
       ),
     ),
   );
@@ -351,7 +399,7 @@ async function showSetup(isCurrent) {
   const createButton = el("button", {
     type: "button",
     class: "button primary",
-    text: "Opprett quiz",
+    text: "Lag quiz",
     onclick: () => {
       if (state.selected.length !== MAX_CATEGORIES) {
         message.textContent = "Velg fire kategorier først.";
@@ -402,6 +450,7 @@ async function showSetup(isCurrent) {
                 ?.focus();
             },
           }),
+          icon(c.name),
           el("span", { text: c.selectable ? c.name : `${c.name} (for få)` }),
         );
       }),
@@ -440,12 +489,13 @@ async function showSetup(isCurrent) {
 
   drawCategories();
   render(
-    header("Lag quiz"),
+    "setup",
+    header("Sett opp quiz"),
     levelFieldset,
     categoryFieldset,
     message,
     status,
-    el("div", { class: "actions" }, mixedButton, createButton),
+    el("div", { class: "actions stacked" }, createButton, mixedButton),
   );
 }
 
@@ -461,8 +511,8 @@ async function showCode(code, isCurrent) {
   const copyStatus = el("p", { class: "status", "aria-live": "polite" });
   const copyButton = el("button", {
     type: "button",
-    class: "button primary",
-    text: "Kopier",
+    class: "button secondary",
+    text: "Kopier koden",
     onclick: async () => {
       try {
         await navigator.clipboard.writeText(code);
@@ -481,11 +531,11 @@ async function showCode(code, isCurrent) {
   });
   const summary = el("p", { class: "summary" });
   render(
-    el("h1", { text: "Quizen er klar" }),
-    el("p", { text: "Del koden med gjengen:" }),
-    codeText,
-    copyButton,
-    copyStatus,
+    "code",
+    icon("check", "icon hero-icon"),
+    el("h1", { text: "Quizen er klar!" }),
+    el("p", { class: "lead", text: "Del koden med gjengen:" }),
+    el("div", { class: "code-card" }, codeText, copyButton, copyStatus),
     summary,
     el("a", {
       class: "button primary",
