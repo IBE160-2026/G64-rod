@@ -214,3 +214,25 @@ De 90 testene fra S1 består uendret (regresjon). Nye testfiler: `tests/quizmoto
 ### Ikke kjørt
 
 - **Visning 2 og 3 i nettleser.** Miljøet til Claude Code har ingen nettleser. Klikkflyten er ikke prøvd av Claude Code: nivåvalg, deaktivering ved fire valgte, telleren 0–4, «Godt og blandet», kopiering og feilmeldinger. Den må kontrolleres manuelt av Mads eller Codex. Full kontroll av 360 px, tastatur og kontrast hører til S4 (K07).
+
+### Etter Codex' kontroll av `71abbc3` (issue #8, 13.12.2026)
+
+**Avvik:** Kodevisningen kunne vise feil nivå. Etiketten ble satt med `current().label` etter at svaret på `POST /api/quizzes` kom. Byttet brukeren nivå mens forespørselen ventet, viste visningen det nye nivået, mens quizen var lagret med det opprinnelige.
+
+**Retting (`772a20a`):** Etiketten utledes nå fra `difficulty` i serverens svar, med `createQuiz` og `levelLabel` i den nye rene modulen `public/quiz-client.js`. `public/app.js` bruker modulen. Ingen andre funksjonsendringer.
+
+**Regresjonstest (`tests/klient.test.js`, 3 tester):** Den kontrollerte forespørselen holdes ventende. Skjemaet bytter fra Lett til Middels, og deretter kommer svaret med `difficulty: 1`. Testen krever at forespørselen ble sendt med nivå 1 og at etiketten er «Lett», ikke etiketten for nivået som er valgt nå. I tillegg: etiketten følger serverens nivå for alle tre nivåene, og en feil fra forespørselen sendes videre. Testen kjører den rene modulen uten DOM. Visningen i nettleser er fortsatt ikke kjørt av Claude Code.
+
+Kommando: `npm test`. Resultat på `772a20a`:
+
+```text
+ℹ tests 147
+ℹ suites 23
+ℹ pass 147
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+```
+
+`npm run format:check`: «All matched files use Prettier code style!». `/quiz-client.js` serveres med 200 og `text/javascript`.

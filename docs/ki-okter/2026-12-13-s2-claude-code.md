@@ -50,6 +50,29 @@ Prompt 2 (avgjørelser, ordrett):
 
 Etter prompt 2 oppdaterte Claude Code bare dokumentasjonen: `docs/beslutninger.md` (godkjent status), API-tabellen og feilformatet i arkitekturen, tilstandene og avsnittet om midlertidig avvik i `EXPERIENCE.md`, oppfølgingen under S3 og S4 i `epics.md` og `.memlog.md` i begge BMAD-mappene. Ingen kode ble endret, og testene ble ikke kjørt på nytt.
 
+Prompt 3 (korrigering, ordrett):
+
+> **Korrigering av issue #8 – S2**
+>
+> Les:
+> https://github.com/IBE160-2026/G64-rod/issues/8
+>
+> Kontrollgrunnlag: 71abbc3c38c4ea92257663dfa5368107aaa38c14.
+>
+> Korriger nivåinformasjonen i kodevisningen slik at den utledes fra serverens returnerte difficulty, ikke brukerens gjeldende valg etter at forespørselen er sendt.
+>
+> Legg til en deterministisk regresjonstest som simulerer nivåendring mens POST-forespørselen venter.
+>
+> Kjør full testsuite og formatkontroll.
+>
+> Oppdater også den utdaterte PR-beskrivelsen slik at S2-04, S2-08 og S2-09 fremgår som godkjent.
+>
+> Dokumenter korrigeringen, commit og push til eksisterende PR #7. Rapporter ny SHA og testresultat i Notion 09.
+>
+> Ingen øvrige funksjonsendringer. Ingen merge. Ikke start S3. Ikke gjenta tidligere dokumentasjonsarbeid.
+
+Etter prompt 3 flyttet Claude Code utledningen av nivåetiketten til den rene modulen `public/quiz-client.js`, slik at den kan testes uten DOM. Claude Code la til `tests/klient.test.js` og rettet `public/app.js` (`772a20a`). `npm test` ga 147/147. PR-beskrivelsen ble oppdatert.
+
 ## Hva Claude Code leste
 
 `CLAUDE.md`, story S2 i `epics.md`, arkitekturen (AD-4 til AD-7, API og konvensjoner), PRD FR-4 og FR-5, `EXPERIENCE.md` og `DESIGN.md`, eksisterende `src/` og `tests/`, `docs/beslutninger.md` og Notion 06 og 09. Historiske K01-rapporter ble ikke lest.

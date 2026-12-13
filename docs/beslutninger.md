@@ -138,4 +138,5 @@ Ingen nye avhengigheter. Ingen endring i `src/schema.sql`.
 ### Korrigerte KI-forslag i S2
 
 - Claude Code skrev først en forventet verdi for `pickMixed` i testen uten å regne den ut (`C E A F`). Den uavhengige Python-referansen og en håndsporing ga `F C E A`. Testen ble rettet før commit. Feilen viser hvorfor forventede permutasjoner må regnes ut utenfor koden som testes.
+- **Issue #8 (Codex, kontroll av `71abbc3`):** Claude Codes `submit` i `public/app.js` hentet nivåetiketten fra skjemaets gjeldende valg etter at svaret kom, i stedet for fra nivået serveren returnerte. Mads ba om retting. Etiketten utledes nå fra serverens `difficulty` i `public/quiz-client.js`, med deterministisk regresjonstest (`772a20a`).
 - En test brukte koden `QUIZ23`, som inneholder bokstaven I. `saveQuiz` avviste den riktig med 500, og testen ble rettet til `QWXZ23`.
