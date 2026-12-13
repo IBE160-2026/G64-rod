@@ -82,9 +82,9 @@ Valgbare kategorier | 6      | 6         | 6
 
 **Kildefordeling:** 117 kilder på `en.wikipedia.org`, én på `bandyforbundet.no`, én på `old.travsport.no` og én på `snl.no`. Appen henter ikke kildene. Den kontrollerer bare URL-formatet.
 
-**Faglig kildekontroll (K01, faglig del):** Gjøres i P1 og dokumenteres av ChatGPT. Rapporten legges inn ordrett med ChatGPT som opphav i `docs/p1-kildekontroll.md`. **Mangler ennå.** Mads leverer den.
+**Faglig kildekontroll (K01, faglig del):** ChatGPTs kontrollrapport fra P1 ligger ordrett i [p1-kildekontroll.md](p1-kildekontroll.md). Konklusjonen der er: teknisk datakvalitet bestått, faglig kildekontroll **delvis verifisert** og datadekning bestått. De tre korrigerte kildene (Q065, Q072 og Q098) er åpnet og bestått. De øvrige 117 kildene er ikke åpnet individuelt, og opphavet til KI-genererte tillegg er ikke verifisert. Endelig faglig godkjenning av K01 ligger hos Mads.
 
 ### Gjenstår før S1 kan lukkes
 
-- K01, faglig del: ChatGPTs rapport om kildekontroll, avvik, begrensninger og KI-tillagte spørsmål legges inn i `docs/p1-kildekontroll.md`.
+- K01, faglig del: Mads tar stilling til om delvis verifisert kildekontroll og manglende oversikt over KI-tillagte spørsmål er tilstrekkelig (se [p1-kildekontroll.md](p1-kildekontroll.md)).
 - Samlet Codex-kontroll og merge av Mads.
