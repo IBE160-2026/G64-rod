@@ -29,6 +29,16 @@
 >
 > Rapporter resultat, teststatus, eventuelle blokkeringer og nødvendige beslutninger.
 
+Prompt 2 (avgjørelser, ordrett):
+
+> S1-04 og S1-06 godkjennes.
+>
+> S1-05 godkjennes med justering: Bevar meningsbærende symboler ved duplikatkontroll, eksempelvis + i C++. Bruk konservativ normalisering og dokumenter valget.
+>
+> Vi gjennomfører én samlet Codex-kontroll etter at den endelige P1-banken er importert og samtlige S1-tester er kjørt.
+>
+> Behold eksisterende branch og PR #5. Ikke start S2.
+
 ## Hva Claude Code gjorde
 
 1. Synkroniserte `main` (fast-forward til `8d947e4`) og opprettet `s1-sporsmalsbank`.
@@ -37,6 +47,7 @@
 4. Implementerte oppsett, skjema, validering, import, dekning og minimal server etter arkitekturen. Genererte en fixture med 75 tydelig merkede testspørsmål med et engangsskript utenfor repoet. Fixturen dekker 4, 5 og 6 spørsmål per kategori og nivå.
 5. Skrev tester for alle akseptansetestene i S1 som kan kjøres uten den faktiske banken, kjørte `npm run format` og `npm test`, og kontrollerte en ren klon.
 6. Skrev README, rettet AD-referansen i `epics.md` og dokumenterte implementeringsvalg (S1-01–S1-08) og testresultater.
+7. Etter prompt 2: endret normaliseringen til konservativ (fjerner bare setningstegnsetting rundt ord, bevarer `+`, `#`, `-`, `/`, `%` og tegn inne i ord og tall), la til tester for C++, C#, 2+2, 3.5 med flere og førte Mads' avgjørelser i `docs/beslutninger.md`.
 
 ## Commits
 
@@ -45,13 +56,17 @@
 | `0e7afea` | feat: Node 24-oppsett med Express, Prettier og testskript (S1, K09) |
 | `103df3b` | feat: skjema, validering, automatisk import og dekningsmatrise (S1, K01, K02) |
 | `45980a8` | test: validering, valgbarhet, import, omstart og oppstart med fixture (S1) |
+| `400d6ed` | docs: README for lokal oppstart, beslutninger og testresultater for S1, rett AD-referanse i epics |
+| `c7febbd` | fix: konservativ normalisering ved duplikatkontroll, bevar meningsbærende tegn (S1-05, K01) |
+| `4f1b992` | docs: Mads' avgjørelser av S1-04–S1-06 og konservativ normalisering |
 
 Dokumentasjonscommiten og sesjonsloggen kommer etter disse. Se PR-en for fullstendig liste.
 
 ## Beslutninger og forslag
 
-- Implementeringsvalg S1-01–S1-08 i `docs/beslutninger.md`. S1-04 (trimming), S1-05 (normalisering med symboler) og S1-06 (tom array avvises) er til bekreftelse hos Mads.
-- Ingen KI-forslag er avvist i økten.
+- Implementeringsvalg S1-01–S1-08 i `docs/beslutninger.md`. Mads godkjente S1-04 og S1-06.
+- S1-05 ble korrigert av Mads: meningsbærende symboler skal bevares, og normaliseringen skal være konservativ.
+- Mads avgjorde at Codex kontrollerer S1 samlet etter at den endelige P1-banken er importert og alle S1-tester er kjørt.
 
 ## Mangler
 
