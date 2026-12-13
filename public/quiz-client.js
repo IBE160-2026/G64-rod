@@ -100,3 +100,63 @@ export async function resolveQuestion({
   savePosition(storage, code, position);
   return { quiz, position, total };
 }
+
+// ---- S4: quizspiller og fasit (K07, K08) ----
+
+// Kategoriene i en quiz, i rekkefølgen de først forekommer. Brukes av visning 3 etter ny
+// innlasting, siden serveren ikke lagrer kategorivalget separat (S2-08, S4-01).
+export function quizCategories(quiz) {
+  return [...new Set(quiz.questions.map((q) => q.category))];
+}
+
+// Oppsummeringen «Middels · Geografi, Historie, Sport, Musikk». Uten nivåliste (for
+// eksempel hvis /api/options feilet) vises bare kategoriene.
+export function quizSummary(quiz, difficulties = []) {
+  const label = levelLabel(difficulties, quiz.difficulty);
+  const categories = quizCategories(quiz).join(", ");
+  return label ? `${label} · ${categories}` : categories;
+}
+
+// Kilden som lenke med domenet som tekst (EXPERIENCE.md). Bare http og https får en
+// klikkbar adresse. Alt annet vises som ren tekst, aldri som href.
+export function sourceLink(url) {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return {
+        href: parsed.href,
+        label: parsed.hostname.replace(/^www\./, ""),
+      };
+    }
+  } catch {
+    // Ugyldig adresse faller ned til ren tekst.
+  }
+  return { href: null, label: String(url) };
+}
+
+// Fasiten: én rad per spørsmål, i lagret rekkefølge (K08). Ingen sortering eller
+// utvalg, slik at en test kan sammenligne rad for rad med de lagrede dataene.
+export function answerRows(quiz) {
+  return quiz.questions.map((q, i) => ({
+    number: i + 1,
+    id: q.id,
+    question: q.question,
+    answer: q.answer,
+    source: q.source_url,
+  }));
+}
+
+// Piltastene venstre og høyre er «Forrige» og «Neste» når fokus ikke står i et felt.
+// Gir ny posisjon, eller null hvis tasten ikke skal håndteres (K07).
+export function keyTarget(event, position, total) {
+  if (event.defaultPrevented) return null;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+    return null;
+  }
+  const tag = String(event.target?.tagName ?? "").toUpperCase();
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return null;
+  if (event.target?.isContentEditable) return null;
+  if (event.key === "ArrowLeft" && position > 1) return position - 1;
+  if (event.key === "ArrowRight" && position < total) return position + 1;
+  return null;
+}

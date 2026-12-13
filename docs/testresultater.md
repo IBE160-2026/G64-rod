@@ -337,3 +337,163 @@ Kommando: `npm test`. Resultat:
 `npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
 
 Begrensning: Testene bruker en simulert DOM og en simulert hendelsesrekkefølge, ikke en faktisk nettleser. Nettlesertest gjenstår hos produkteier.
+
+## S4 – Quizspiller og fasit (K07, K08)
+
+Branch `s4-quizspiller` fra `56c2516` (godkjent `main`). Miljø: Node 24.21.0, Linux (WSL2).
+
+### Automatiske tester
+
+Kommando: `npm test`. Resultat:
+
+```text
+ℹ tests 208
+ℹ suites 33
+ℹ pass 208
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+```
+
+Før S4: 177 tester. Nye: 31 (`tests/spiller.test.js` 21, `tests/tilgjengelighet.test.js` 10). `tests/klientflyt.test.js` er uendret i innhold (9 tester), og hjelperen er flyttet til `tests/dom.js` (S4-05). `npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
+
+| K-ID | Akseptansetest | Test | Resultat |
+| --- | --- | --- | --- |
+| K07 | Ett spørsmål, kategori og «Spørsmål x av 20» | `visning 4 … viser ett spørsmål` | Bestått |
+| K07 | «Forrige» deaktivert på 1, «Se fasit» på 20 | `spørsmål 1 …`, `spørsmål 20 …` | Bestått |
+| K07 | Fokus til spørsmålsteksten, piltaster | `fokus flyttes …`, `piltaster …`, `keyTarget …` | Bestått |
+| K07 | Kontrast WCAG 2.1 AA fra DESIGN.md | `tilgjengelighet.test.js`: 7 tekstpar ≥ 4,5:1, fokusring ≥ 3:1, gull mot mørkegrønn ≥ 3:1, gull på krem brukes ikke | Bestått. Målt: mørkegrønn på krem 9,01, dempet på krem 6,59, dempet på hvit 7,05, feil på krem 7,04, gull på mørkegrønn 3,98, gull på krem 2,26 |
+| K08 | Fasit med 20 rader i lagret rekkefølge | `20 rader i lagret rekkefølge …` (simulert DOM) | Bestått |
+| K08 | Spørsmåls-ID, tekst, svar og kilde per posisjon 1–20 mot lagrede data (issue #3, B-22) | `sammenligning med lagrede data …`: ekte server og database, `answerRows` mot `loadQuiz`. Et avvik i ett av de fire feltene på rad 12 gir feil, og byttet rekkefølge gir feil | Bestått |
+| K05/#10 | Individuell fremdrift og utdaterte svar | `fremdriften er individuell …`, `utdatert quizsvar i spilleren …`, `utdatert fasitsvar …`, `utdatert oppsummering …` | Bestått |
+| S2-08 | «Start quiz» og oppsummering etter ny innlasting | tre tester under `visning 3` | Bestått |
+
+### Manuelle kontroller (Claude Code, 13.12.2026)
+
+| Kontroll | Resultat |
+| --- | --- |
+| `node src/server.js`, `/` og `/styles.css` inneholder `#announce` og `.sr-only`. `POST /api/quizzes` `{"difficulty":1,"mixed":true}` | 201, kode `ALSXLD` |
+
+### Ikke kjørt
+
+- **Nettleser.** Miljøet har ingen nettleser. Ikke kontrollert av Claude Code: 360 px og desktop uten vannrett rulling med lange spørsmål og URL-er i alle fem visninger (K07, manuelt), bare tastatur fra forside til fasit med synlig fokus (K07, manuelt), skjermleseroppleselse av `#announce`, 200 % forstørrelse, og utseendet (fremdriftslinje, fasitkort). Visningene er testet mot en simulert DOM, ikke ekte layout. Må kontrolleres av Mads eller Codex.
+- **README med skjermbilde (FR-10).** Ikke laget, fordi skjermbilde krever nettleser. Ikke del av denne arbeidsordren, og K09 kontrolleres i sluttkontrollen.
+- Kontrasten er beregnet fra fargekodene, ikke målt på rendret skjerm.
+
+### Etter Codex' kontroll av `313d80e` (issue #12, 13.12.2026)
+
+**Avvik:** Visningstesten for fasiten brukte `assert.match` uten sluttanker, så et feil vist svar («svar + FEIL») passerte. Databasetesten sammenlignet `answerRows`, ikke rendret tekst.
+
+**Retting (bare tester, pluss et skjult `data-id` på hver fasitrad):** Ny `tests/fasit.test.js` leser de 20 rendrerte radene ut av DOM-treet og sammenligner dem eksakt (`===`) med forventede verdier fra egen SQL mot SQLite (ikke `loadQuiz` eller `answerRows`), per posisjon: posisjon, ID, spørsmål, svar (`Svar: …`), kildelenke og synlig kildetekst. Den svake visningstesten i `tests/spiller.test.js` er fjernet. HTTP-testen mot lagrede data er beholdt. Den nye testen binder ingen port.
+
+**Mutasjonstester (faktisk resultat, alle oppdaget):**
+
+| Mutasjon | Antall | Resultat |
+| --- | --- | --- |
+| Data: ID, spørsmål, svar og kilde, hvert felt på hver posisjon 1–20 | 80 | 80 av 80 oppdaget, og avviket peker på riktig posisjon |
+| Data: bytte av nabopar (1/2 … 19/20) | 19 | 19 av 19 oppdaget |
+| Data: omvendt rekkefølge | 1 | Oppdaget |
+| Visningskode (`public/app.js` i midlertidig kopi): svar + « FEIL» (issuets mutasjon), svar uten prefiks, spørsmål + « FEIL», ID endret, kildelenke endret, kilde fra feil verdi, rad 1 og 2 byttet, omvendt rekkefølge, siste rad utelatt | 9 | 9 av 9 oppdaget, hver med avvik i forventet felt |
+| Kontroll: umutert kopi av visningskoden | 1 | Ingen avvik |
+
+Hver kodemutasjon må treffe nøyaktig ett sted i `app.js`, ellers feiler testen.
+
+Kommando: `npm test`. Resultat:
+
+```text
+ℹ tests 221
+ℹ suites 34
+ℹ pass 221
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+```
+
+`npm run format:check`: «All matched files use Prettier code style!». `node --check public/app.js`: OK.
+
+Begrensning: Testen kjører i simulert DOM, ikke i nettleser. Ingen designendring. README-skjermbilde og manuelle nettleserkontroller gjenstår som før.
+
+## S4 ferdigstilt: godkjent frontenddesign (13.12.2026)
+
+Utgangspunkt: `c19db06` (PR #11-head før denne økten, 221/221). Miljø: Linux (WSL2), Node v24.21.0. Ingen testfiltrering: alle kommandoene under kjørte hele suiten.
+
+| Kommando | Resultat |
+| --- | --- |
+| `npm ci` | Fullført, `found 0 vulnerabilities` |
+| `npm test` | `tests 259`, `suites 42`, `pass 259`, `fail 0`, `cancelled 0`, `skipped 0` |
+| `npm run format:check` | «All matched files use Prettier code style!» |
+| `npm start` | Startet på `http://localhost:3000`. Databasen fantes fra før (120 spørsmål), dekningsmatrisen ble skrevet. `GET /api/options` og `POST /api/quizzes` svarte. Stoppet etterpå |
+
+Endring i antall: 221 → 259 (+38). `tests/tilgjengelighet.test.js` 12 → 39 (+27, omskrevet til endelig palett), nye `tests/design.test.js` (+11). Ingen tester er fjernet for å få grønn suite. Fargetestene i `tilgjengelighet.test.js` beskrev den gamle paletten (mørkegrønn, krem, «gull på krem er forbudt») og er erstattet av tester for den godkjente paletten, med flere og strengere sjekker (12 → 39). Alle andre testfiler er uendret, bortsett fra tillegget i `tests/dom.js` og `tests/fasit.test.js` (S4-12). De 9 kodemutasjonene og de 100 datamutasjonene i `tests/fasit.test.js` er uendret og består (14 tester). Eneste endring der er at `icons.js` kopieres med til den midlertidige mappen.
+
+### Nye og endrede kontroller per K-ID
+
+| K-ID | Kontroll | Test | Resultat |
+| --- | --- | --- | --- |
+| K07 | Kontrast av faktiske kombinasjoner: tekst 9 par ≥ 4,5:1, grenser og fokus 7 par ≥ 3:1. Målt: krem/svart 16,6, krem/koksgrå 14,1, dempet/svart 6,5, dempet/koksgrå 5,5, svart/ravgul 10,3, ravgul/svart 10,3, ravgul/koksgrå 8,8, korall/svart 8,8, korall/koksgrå 7,4, `border-strong`/svart 4,0, `border-strong`/koksgrå 3,4 | `tilgjengelighet.test.js` | Bestått |
+| K07 | `styles.css` har nøyaktig fargene i DESIGN.md, ingen andre heksverdier, ingen grønnfarge, tabellen i DESIGN.md oppgir de beregnede forholdene | samme | Bestått |
+| K07 | Fokusring 3 px (ravgul, svart i toppfeltet), valgfelt over kortet og ikke `display: none`, trykkflater ≥ 48 px (kildelenker ≥ 44 px), ingen faste bredder > 360 px, `min-width: 0` og `minmax(0, 1fr)`, kort uten fast høyde, `@media (max-width: 260px)`, ingen animasjoner | samme. **Statisk lesing av CSS, ikke layout** | Bestått |
+| K07 | Ingen eksterne ressurser: ingen `http(s)` i HTML og CSS, ingen `url()` eller `@font-face`, `icons.js` nevner bare SVG-navnerommet | samme | Bestått |
+| K07 | Fem visninger: struktur, `data-view`, ikoner `aria-hidden`, fokus på overskrift, forsidens foto er dekor uten `img`, oppsettets teller og sperre ved fire, kodevisning, spillerens kategoriikon og fremdriftslinje | `design.test.js` (simulert DOM) | Bestått |
+| K08 / #12 | 20 nummererte kort, kildelenkenes `target="_blank"` og `rel` med `noopener` og `noreferrer`, tilbakelenke `#/quiz/<kode>/20`, forsidelenke `#/`, ikke-http-kilde blir aldri lenke | `design.test.js` | Bestått. Mutasjonskontroll under |
+| K08 / #12 | Eksakt rendret fasit mot SQLite per posisjon, 80 datafelt, 19 nabobytter, omvendt rekkefølge, 9 kodemutasjoner, umutert kontroll | `fasit.test.js` (uendret) | Bestått |
+
+**Mutasjonskontroll av de gjeninnførte sjekkene (manuelt, midlertidig endring i `public/app.js`, tilbakestilt):** `target: "_blank"` → `"_self"` gir `Expected values to be strictly equal: actual '_self', expected '_blank'`. `rel: "noopener noreferrer"` → `"noopener"` gir `assert.ok(rel.includes("noreferrer"))` falsk. Begge oppdaget. Første forsøk var ugyldig (testen feilet allerede av en annen grunn, et ledende mellomrom i tekstsammenligningen), ble oppdaget og rettet, og mutasjonene ble kjørt på nytt med riktig feilmelding.
+
+### Måling i ekte nettleser (Microsoft Edge, headless, automatisert)
+
+Miljøet har Edge (`msedge.exe`) på Windows-siden. `npm start` kjørte i WSL, og Edge åpnet `http://localhost:…` med en hjelpeside utenfor repoet (iframe i faste bredder, same-origin via en liten proxy i scratch-mappen, ikke committet). Per visning og bredde ble `scrollWidth` mot `clientWidth` og størrelsen på alle lenker, knapper og valgkort målt (25 målinger: 5 visninger × bredde 180, 320, 360, 640 og 1280 px; 180 og 640 tilsvarer 200 % zoom av 360 og 1280).
+
+| Resultat | |
+| --- | --- |
+| Før retting | Ved 180 px: vannrett rulling (ordmerket 201 px i et felt på 165 px) og nivåknapper på 39 px. Kildelenker i fasit 24 px høye |
+| Etter retting (S4-14) | **0 av 25 med vannrett rulling. 0 trykkflater under 44 px.** (Forskjellen mellom `scrollWidth` og vindusbredden på fasit er rullefeltet) |
+
+I tillegg: skjermbilder tatt og sett gjennom i 360 px bredde for alle fem visninger, oppsett med fire valgte kategorier og nivå Middels, og forsiden på 1000 px. Utseendet samsvarer med designbeskrivelsen. Skjermbildene er **ikke** committet og er ikke README-bildene.
+
+### Ikke kontrollert (gjenstår for produkteier)
+
+- **Manuell kontroll i vanlig nettleser med mus og tastatur.** Fokusringen er sett på et kort med programmatisk `focus()`, ikke med en ekte tabulatorsekvens. Hele tastaturflyten fra forside til fasit er ikke gått gjennom for hånd.
+- **Skjermleser** (oppleselse av `#announce`, valgkort, ikoner) er ikke prøvd.
+- **Ekte 200 % zoom** er etterlignet med 180 px bred visningsflate, ikke med nettleserens zoom. Ingen måling med lange spørsmål i nettleser (lange spørsmål er bare sjekket statisk og i simulert DOM).
+- Safari, Firefox og mobil er ikke prøvd. `:has()` er nødvendig for nivåvalgets markering (S4-11).
+- Kontrast er beregnet fra fargekodene, ikke målt på rendret skjerm.
+- Samlet Codex-kontroll og produkteiers lokale fulltest på endelig SHA.
+
+### Pubfoto lagt inn (13.12.2026, senere samme kveld)
+
+Mads leverte originalfilen. Lagt inn uendret som `public/img/pub.webp` (264 846 byte, `Content-Type: image/webp` fra `npm start`) og koblet til forsidens `.hero` via `--hero-image`.
+
+| Kommando | Resultat |
+| --- | --- |
+| `npm test` | `tests 260`, `pass 260`, `fail 0` (ny test: filen er WebP og er bare koblet til `.hero`; testen om eksterne ressurser tillater nå bare `url("img/pub.webp")`) |
+| `npm run format:check` | OK |
+| Edge (headless), samme 25 målinger | 0 med vannrett rulling, 0 trykkflater under 44 px |
+
+Forsiden er sett med bildet i Edge på 360 px (foto 16:9 over overskriften) og 1000 px (foto til venstre, handlinger til høyre). Fortsatt ikke kontrollert: manuell nettleserkontroll med mus og tastatur, skjermleser og ekte zoom (som over).
+
+## Retting etter Codex' kontroll av `d60e45b` (issue #13 og kontrastdekning)
+
+Utgangspunkt `d60e45b`, 260/260. Node v24.21.0, ingen filtrering.
+
+| Kommando | Resultat |
+| --- | --- |
+| `npm test` | `tests 293`, `suites 46`, `pass 293`, `fail 0`, `cancelled 0`, `skipped 0` |
+| `npm run format:check` | «All matched files use Prettier code style!» |
+| `git diff --check` | Ingen funn |
+
+260 → 293 (+33): `tests/ikoner.test.js` 7, `tests/kontrast.test.js` 26. Ingen eksisterende test er endret, fjernet eller svekket. `tests/fasit.test.js` (issue #12, alle mutasjoner) består uendret.
+
+**Issue #13.** Regresjonstestene kjører `icon()` direkte (8 arvede navn: `__proto__`, `constructor`, `toString`, `hasOwnProperty`, `valueOf`, `isPrototypeOf`, `toLocaleString`, `__defineGetter__`, og 6 vanlige ukjente navn inkludert tom streng, `fallback` og `check`), og gjennom oppsettvisningen (seks kort, valg og teller) og spillervisningen (fire spørsmål i `__proto__`, `constructor`, `toString` og et ordinært ukjent navn). De definerte kategoriene beholder egne, forskjellige ikoner.
+
+**Bekreftet at testene fanger den opprinnelige feilen:** `public/icons.js` og `public/app.js` ble midlertidig satt tilbake til `d60e45b`, og `tests/ikoner.test.js` kjørt: **6 feilet, 1 bestod**. Fem av de seks feilet med `TypeError: spec.d is not iterable` (direkte oppslag, dekor-test, oppsett ×2, spiller). Den sjette (hakeikonet) feilet fordi `checkIcon` ikke fantes i den gamle koden, altså av en annen grunn, og regnes ikke som bevis. Testen som bestod, er den om definerte kategorier. Rettelsen ble så gjenopprettet: 7 av 7.
+
+**Kontrastdekning.** Codex' eksakte mutasjon (`.answer { color: var(--accent) }` → `var(--surface-raised)`) ble gjort i selve `public/styles.css`: den gamle `tilgjengelighet.test.js` bestod fortsatt (40/40, som Codex rapporterte for 39), mens den nye `kontrast.test.js` feilet med «fasit: svar: surface-raised mot surface-raised er 1.00:1, kreves 4.5:1». CSS-en ble gjenopprettet og er uendret i commit. I tillegg 20 mutasjoner på parse-nivå (svar, kildelenke, kildetekst, kategori på spørsmålskort, kode, primærknapp ×2, fasitkort, spørsmålskort, deaktivert valg, feil, ingress, valgkortkant, kodefeltkant, fokus på kort, fokus i toppfelt, fremdriftsfyll, valgt nivå, hake, logo): alle 20 oppdaget med forventet melding. Dekningstesten fanger en ny, ikke vurdert fargedeklarasjon (`.ny-komponent { color: accent }`).
+
+**Ikke kontrollert:** ingen ny nettleserkjøring. Pubfoto, design og fargeverdier er uendret, så Edge-målingene fra forrige runde gjelder fortsatt, men er ikke gjentatt. Manuell kontroll hos produkteier gjenstår som før.
+
+## README-skjermbilder (14.12.2026)
+
+Ingen produktkode, design eller funksjon er endret. Fem skjermbilder av den kjørende appen er lagret i `docs/skjermbilder/` og vist i README (relative filbaner). Fire er tatt av Claude Code med Edge (headless) mot appen på port 3000 (en `npm start` som produkteier allerede kjørte på denne arbeidskopien, med den godkjente banken, 120 spørsmål). Spilleren er produkteiers eget skjermbilde, lagt inn uendret. Detaljer i `docs/skjermbilder/README.md`. Quizen FGHFB9 ble laget i den lokale databasen `var/pubquiz.db`, som er git-ignorert.
+
+`npm run format:check`: OK. Observasjon (ikke endret, design låst): ikonene for Sport og Geografi ligner hverandre (begge sirkel med linjer).
