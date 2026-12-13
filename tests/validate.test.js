@@ -161,13 +161,51 @@ describe("fil og toppnivå", () => {
   });
 });
 
-test("normalisering: små bokstaver, tegnsetting, mellomrom", () => {
-  assert.equal(
-    normalizeQuestionText("  Hva   heter, «Norge»s hovedstad?! "),
-    "hva heter norge s hovedstad",
-  );
-  assert.equal(
-    normalizeQuestionText("Hva er 2+2?"),
-    normalizeQuestionText("hva er 2 2"),
-  );
+describe("konservativ normalisering (S1-05)", () => {
+  test("små bokstaver, setningstegnsetting og mellomrom fjernes", () => {
+    assert.equal(
+      normalizeQuestionText("  Hva   heter, «Norges» hovedstad?! "),
+      "hva heter norges hovedstad",
+    );
+    assert.equal(
+      normalizeQuestionText("Hva heter hovedstaden (i Norge)?"),
+      normalizeQuestionText("hva heter hovedstaden i norge"),
+    );
+  });
+
+  const kept = [
+    ["Hvem laget C++?", "hvem laget c++"],
+    ["Hvem laget C#?", "hvem laget c#"],
+    ["Hva er 2+2?", "hva er 2+2"],
+    ["Hva er 3.5 ganger 2?", "hva er 3.5 ganger 2"],
+    ["Hvem er AC/DC?", "hvem er ac/dc"],
+    ["Hva er e-post?", "hva er e-post"],
+    ["Hva er 50 % av 10?", "hva er 50 % av 10"],
+    ["Hvem sang «Don't Stop Me Now»?", "hvem sang don't stop me now"],
+  ];
+  for (const [input, expected] of kept) {
+    test(`meningsbærende tegn bevares: ${input}`, () => {
+      assert.equal(normalizeQuestionText(input), expected);
+    });
+  }
+
+  test("spørsmål som bare skiller seg i meningsbærende tegn, er ikke duplikater", () => {
+    for (const [a, b] of [
+      ["Hvem laget C++?", "Hvem laget C?"],
+      ["Hvem laget C#?", "Hvem laget C?"],
+      ["Hva er 2+2?", "Hva er 22?"],
+      ["Hva er 3.5 ganger 2?", "Hva er 35 ganger 2?"],
+    ]) {
+      assert.notEqual(normalizeQuestionText(a), normalizeQuestionText(b));
+    }
+  });
+
+  test("validering godtar C++ og C# som ulike spørsmål", () => {
+    const result = withChange((d) => {
+      d[0].question = "Hvem laget programmeringsspråket C++?";
+      d[1].question = "Hvem laget programmeringsspråket C#?";
+      d[2].question = "Hvem laget programmeringsspråket C?";
+    });
+    assert.equal(result.ok, true, JSON.stringify(result.errors));
+  });
 });

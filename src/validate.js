@@ -13,12 +13,22 @@ export const DIFFICULTIES = [1, 2, 3];
 
 const TEXT_FIELDS = ["id", "category", "question", "answer", "source_url"];
 
-// Normalisering for duplikatkontroll (FR-1): små bokstaver, fjernet tegnsetting,
-// trimmet og sammenslåtte mellomrom.
+// Konservativ normalisering for duplikatkontroll (FR-1, S1-05 godkjent med justering):
+// små bokstaver, trimmet, sammenslåtte mellomrom og fjernet setningstegnsetting.
+// Bare tegnene i SENTENCE_PUNCTUATION fjernes, og bare når de ikke står mellom to
+// bokstaver eller sifre. Meningsbærende tegn bevares: «C++», «C#», «3.5», «AC/DC»,
+// «e-post», «50 %» og «Don't» endres ikke.
+const SENTENCE_PUNCTUATION = ".,;:!?¡¿…\"'«»“”„‘’()[]{}";
+const PUNCT = `[${SENTENCE_PUNCTUATION.replace(/[\]\\[]/g, "\\$&")}]`;
+const STRIP_PUNCTUATION = new RegExp(
+  `(?<![\\p{L}\\p{N}])${PUNCT}|${PUNCT}(?![\\p{L}\\p{N}])`,
+  "gu",
+);
+
 export function normalizeQuestionText(text) {
   return text
     .toLowerCase()
-    .replace(/[\p{P}\p{S}]/gu, " ")
+    .replace(STRIP_PUNCTUATION, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
