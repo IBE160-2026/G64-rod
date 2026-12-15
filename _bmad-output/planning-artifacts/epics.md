@@ -6,13 +6,13 @@ inputDocuments:
   - ux-designs/ux-PubQuiz-2026-12-13/DESIGN.md
   - ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md
   - inputs/godkjent-plan-v2-2026-12-13.md
-status: draft
-updated: 2026-12-13
+status: implementert og merget
+updated: 2026-12-15
 ---
 
 # PubQuiz v2 – epic og stories
 
-Status: utkast til godkjenning av Mads (P2). Ingen story er startet. Inndelingen i fire stories med K-ID-er er låst i den godkjente planen. Dokumentet legger til akseptansetester, avhengigheter og definisjon av ferdig.
+Status 15.12.2026: godkjent og gjennomført. S1–S4 er implementert og merget (PR #5, #7, #9 og #11). Teksten under er beholdt som planleggingsgrunnlag. Opprinnelig status: utkast til godkjenning av Mads (P2), ingen story startet. Inndelingen i fire stories med K-ID-er er låst i den godkjente planen. Dokumentet legger til akseptansetester, avhengigheter og definisjon av ferdig.
 
 ## Kravoversikt
 

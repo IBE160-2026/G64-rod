@@ -66,7 +66,7 @@ Kjørt på `ed59aff` før dokumentasjonsendringene: Node v24.21.0, `npm run form
 
 S4 krever i `epics.md` en manuell tastaturflyt fra forside til fasit med synlig fokus, og kontroll av alle fem visninger med lange spørsmål og URL-er ved 360 px og desktop uten vannrett rulling. Disse prøvene er ikke dokumentert på slutt-SHA. Codex har registrert dette som [issue #14](https://github.com/IBE160-2026/G64-rod/issues/14), et kontrollavvik og ikke en påvist programfeil.
 
-**Beslutning (Mads, 15.12.2026):** Produkteier har gjennomført gjentatte manuelle kontroller, men gjentar ikke samtlige akseptansetester på slutt-SHA. Issue #14 holdes åpent som dokumentert kontrollbegrensning. Resultater som ikke er dokumentert, rekonstrueres ikke.
+**Beslutning (Mads, 15.12.2026, L-01, godkjent):** Produkteier har gjennomført gjentatte manuelle kontroller, men gjentar ikke samtlige akseptansetester på slutt-SHA. Issue #14 holdes åpent som dokumentert kontrollbegrensning. Resultater som ikke er dokumentert, rekonstrueres ikke.
 
 Det som finnes av nettleserbevis, er Claude Codes automatiserte Edge-målinger (headless, 25 målinger: 5 visninger × 5 bredder, 0 med vannrett rulling, 0 trykkflater under 44 px) og et skjermbilde fra produkteier. Målingene ble tatt før kontrastrettingen og er ikke gjentatt. De er ikke en erstatning for de manuelle prøvene. Ikke verifisert i det hele tatt: skjermleser, ekte 200 % zoom, Safari, Firefox og mobil. Kontrast er beregnet fra fargekodene, ikke målt på rendret skjerm. En direkte CSS-overstyring med kontrast 1:1 kan fortsatt passere kontrasttestene (Codex, 4001f28).
 
@@ -78,14 +78,14 @@ Det som finnes av nettleserbevis, er Claude Codes automatiserte Edge-målinger (
 - **S2–S4, nettleser.** Claude Codes miljø hadde ingen nettleser da S2 og S3 ble laget. Klikkflyt for visning 1–3, kopiering, feilmeldinger og K05 med to faner er dokumentert som «ikke kjørt» i `docs/testresultater.md`. Klienten er testet mot en simulert DOM (`tests/dom.js`) og mot simulert `sessionStorage`. Kontrollen på slutt-SHA er den i 3.1–3.3 og i 4.1.
 - **Codex-kontrollene** gjelder de SHA-ene som står i hver rapport, ikke automatisk slutt-SHA. Flere rapporter har fått portfrie utvalg fordi sandkassen ikke tillot lokal lytting.
 - **README-skjermbilder.** Fire er tatt av Claude Code med Edge (headless), det femte (spilleren) er produkteiers eget. Se [docs/skjermbilder/README.md](skjermbilder/README.md).
-- **Planlegging.** `epics.md` har fortsatt `status: draft` og teksten «Ingen story er startet», selv om S1–S4 er merget. Dokumentet er et godkjent planleggingsdokument og er ikke endret i denne PR-en. Oppdatering av statuslinjen foreslås for Mads (se 6). Den gamle designrammen i planen er historisk (se `docs/beslutninger.md`).
+- **Planlegging.** `epics.md` har fortsatt `status: draft` og teksten «Ingen story er startet», selv om S1–S4 er merget. Statuslinjen i `epics.md` er oppdatert etter Mads' godkjenning 15.12.2026 (L-04). Ingen krav, stories eller akseptansetester er endret. Den gamle designrammen i planen er historisk (se `docs/beslutninger.md`).
 - **Arbeidslogg.** `.logs/mads-joachim-rod/issues.md` er en løpende arbeidslogg. Flere punkter der er løst uten å være avkrysset. Gjeldende åpne punkter ved leveransen er de som står i dette dokumentet.
 
 ### 4.3 KI-økter og eksport (K10)
 
 De arkiverte øktene i `docs/ki-okter/` er sammenfatninger med ordrette utdrag av promptene, ikke fullstendige eksporter. Ordlyden og fullstendigheten kan derfor ikke bekreftes uavhengig. Codex' egne sesjonslogger er levert som tekst i kontrollrapportene og ligger ikke som egne filer. Se [docs/ki-okter/README.md](ki-okter/README.md), avsnittet «Fullstendige eksporter».
 
-**Kan autentiske økter eksporteres og arkiveres uten sensitiv informasjon?** Kontrollert 15.12.2026: ikke uten sladding og Mads' gjennomgang. Rå transkripsjoner finnes lokalt, men er ikke lagt inn i repoet. Begrunnelsen står i `docs/ki-okter/README.md`.
+**Kan autentiske økter eksporteres og arkiveres uten sensitiv informasjon?** Kontrollert 15.12.2026: ikke uten sladding og Mads' gjennomgang. Rå transkripsjoner finnes lokalt, men er ikke lagt inn i repoet. **Beslutning (Mads, 15.12.2026, L-03, godkjent):** rå transkripsjoner arkiveres ikke i repoet, av hensyn til personvern og tredjepartsinformasjon. Eksisterende autentisk dokumentasjon beholdes. Begrunnelsen står i `docs/ki-okter/README.md`.
 
 ### 4.4 Formelle krav
 
@@ -95,13 +95,16 @@ Faglærers tilbakemelding gjengir vurderingskriteriene for del 1. Den fullstendi
 
 Ingen funn som hindrer at appen kan kjøres, installeres eller testes: `npm ci`, `npm test` (293/293) og `npm start` er bekreftet av Codex, produkteier og Claude Code.
 
-Følgende er åpne og avgjøres av Mads, ikke av Claude Code:
+Følgende er åpne eller avgjort som begrensninger av Mads:
 
 1. **Issue #14 (K07).** Codex anbefaler ikke å attestere alle akseptansekriterier før de manuelle prøvene er dokumentert. Produkteier har besluttet å holde det åpent som kontrollbegrensning (4.1).
-2. **Fullstendige KI-eksporter (K10).** Mangler i repoet. Se 4.3.
+2. **Fullstendige KI-eksporter (K10).** Mangler i repoet, og skal ikke arkiveres (L-03). Se 4.3.
 3. **Sensorveiledning, eksamensinstruks og innlevering.** Ikke verifisert (4.4).
 
-## 6. Forslag til Mads (ikke utført)
+## 6. Beslutninger fra Mads 15.12.2026
 
-- Oppdatere statuslinjen i `_bmad-output/planning-artifacts/epics.md` (`status: draft`, «Ingen story er startet») slik at den viser at S1–S4 er merget. Foreslått tekst: «Status: implementert og merget (S1–S4, PR #5, #7, #9, #11). Dokumentet er beholdt som planleggingsgrunnlag». Ikke gjort, fordi dokumentet er et godkjent planleggingsdokument.
-- Beslutte om og hvordan de rå Claude Code-transkripsjonene skal sladdes og arkiveres (4.3).
+- **L-01:** Issue #14 beholdes åpent som dokumentert kontrollbegrensning (4.1).
+- **L-03:** Rå Claude-transkripsjoner arkiveres ikke i repoet (4.3).
+- **L-04:** Statuslinjen i `epics.md` er oppdatert til å gjenspeile gjennomført utvikling og merge (4.2).
+
+Se `docs/beslutninger.md`.
