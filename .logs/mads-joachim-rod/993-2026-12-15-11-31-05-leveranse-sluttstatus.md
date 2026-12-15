@@ -36,3 +36,34 @@ Registrere Mads' godkjenning av L-01, L-03 og L-04, og oppdatere statuslinjen i 
 
 ### Åpne punkter
 - Issue #14 (K07) åpent som dokumentert kontrollbegrensning (L-01). Sensorveiledning og innlevering uverifisert.
+
+## 2026-12-15 kl. 11:45 — Mads Joachim Rød
+
+### Oppgave
+Dokumentasjonsfinpuss for KI-basert sensorvurdering: kontroll mot sesjonslogg-skillen, avstemming av issues.md, leserveiledning i README og retting av selvmotsigelsen om epics.md i sluttstatus 4.2 (ny PR, siden PR #15 er merget).
+
+### Plan
+- Sammenligne loggene med skillen (.claude/skills/sesjonslogg/SKILL.md, uendret siden Bård Pettersens commit db39c20).
+- Avstemme åpne punkter mot Codex' K10-rapport, lukkede issues og beslutninger.md. Ingen nye testbevis, transkripsjoner eller kodeendringer.
+
+### Resultat
+- Loggene følger skillens format (nedtellende nummer, brukermappe, fire seksjoner, utfører i overskriften). issues.md er avstemt: 15 punkter lukket med begrunnelse, historikken beholdt. Fem punkter er åpne.
+- README har en kronologisk leserveiledning. Sluttstatus 4.2 er rettet. format:check og git diff --check uten funn.
+
+### Åpne punkter
+- Issue #14 (K07) åpent som dokumentert kontrollbegrensning, også som to S4-punkter i issues.md.
+- S1-12 (bekreftelse av sladding) og godkjent-plan linje 99/S4-10 er uten dokumentert beslutning fra Mads.
+
+## 2026-12-15 kl. 11:50 — Mads Joachim Rød
+
+### Oppgave
+Registrere Mads' godkjenning av S1-12 og S4-10, og at den opprinnelige designplanen beholdes som historisk dokumentasjon.
+
+### Plan
+- Føre L-05 og L-06 i `docs/beslutninger.md` (uten å endre tidligere rader), lukke de to punktene i issues.md, committe og pushe til PR #16.
+
+### Resultat
+- L-05 og L-06 registrert. `_bmad-output/planning-artifacts/inputs/godkjent-plan-v2-2026-12-13.md` er ikke endret. Ingen øvrige endringer. Ikke merget.
+
+### Åpne punkter
+- Issue #14 (K07) åpent som dokumentert kontrollbegrensning, også som to S4-punkter i issues.md.
