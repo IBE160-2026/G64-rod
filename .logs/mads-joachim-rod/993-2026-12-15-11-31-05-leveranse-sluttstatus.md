@@ -60,10 +60,10 @@ Dokumentasjonsfinpuss for KI-basert sensorvurdering: kontroll mot sesjonslogg-sk
 Registrere Mads' godkjenning av S1-12 og S4-10, og at den opprinnelige designplanen beholdes som historisk dokumentasjon.
 
 ### Plan
-- Føre L-05 og L-06 i  (uten å endre tidligere rader), lukke de to punktene i issues.md, committe og pushe til PR #16.
+- Føre L-05 og L-06 i `docs/beslutninger.md` (uten å endre tidligere rader), lukke de to punktene i issues.md, committe og pushe til PR #16.
 
 ### Resultat
-- L-05 og L-06 registrert.  er ikke endret. Ingen øvrige endringer. Ikke merget.
+- L-05 og L-06 registrert. `_bmad-output/planning-artifacts/inputs/godkjent-plan-v2-2026-12-13.md` er ikke endret. Ingen øvrige endringer. Ikke merget.
 
 ### Åpne punkter
 - Issue #14 (K07) åpent som dokumentert kontrollbegrensning, også som to S4-punkter i issues.md.
