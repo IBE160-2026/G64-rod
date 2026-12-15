@@ -112,6 +112,19 @@ Appen kjører som én lokal instans og gjør ingen kall til internett. To nettle
 
 Designet er mørkt (svart, koksgrått, kremhvitt og ravgult), med lokal SVG og systemfonter, og laster ingenting utenfra. Det er laget for mobil først (360 px), skal virke uten vannrett rulling ved 200 % zoom, har synlig tastaturfokus og trykkflater på minst 48 px (kildelenkene i fasit minst 44 px). Nivåvalgets markering og fokusringen på valgkort bruker CSS `:has()`, som krever Chrome og Edge 105, Safari 15.4 eller Firefox 121 eller nyere. Se [DESIGN.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/DESIGN.md) og [EXPERIENCE.md](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md).
 
+### Leserveiledning (kronologisk)
+
+For å følge prosessen fra første idé til sluttkontroll. Alt ligger i GitHub.
+
+1. **Versjon 1 og faglærers tilbakemelding (høst 2026).** [Product brief v1](_bmad-output/planning-artifacts/briefs/brief-PubQuiz-2026-09-27/brief.md) med [addendum](_bmad-output/planning-artifacts/briefs/brief-PubQuiz-2026-09-27/addendum.md), og [faglærers tilbakemelding 6.10.2026](_bmad-output/planning-artifacts/briefs/brief-PubQuiz-2026-09-27/tilbakemelding-product-brief.md). Briefen var for stor og hadde ikke testbare kriterier. Notatet [docs/pubquiz-v2-prosess.md](docs/pubquiz-v2-prosess.md) er historisk.
+2. **KI-roller og arbeidsregler.** [CLAUDE.md](CLAUDE.md) (Claude Code, programmerer) og [AGENTS.md](AGENTS.md) (Codex, kontrollør). Produkteier Mads beslutter og merger. Pull request #1 (`docs: definer agentroller og arbeidsflyt`).
+3. **Plan med BMAD (13.12.2026, P2, PR #2).** [Godkjent plan med K01–K10](_bmad-output/planning-artifacts/inputs/godkjent-plan-v2-2026-12-13.md), [revidert brief](_bmad-output/planning-artifacts/briefs/brief-PubQuiz-2026-12-13/brief.md), [PRD](_bmad-output/planning-artifacts/prds/prd-PubQuiz-2026-12-13/prd.md), [arkitektur](_bmad-output/planning-artifacts/architecture/architecture-PubQuiz-2026-12-13/architecture.md), [DESIGN](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/DESIGN.md) og [EXPERIENCE](_bmad-output/planning-artifacts/ux-designs/ux-PubQuiz-2026-12-13/EXPERIENCE.md), og [stories i epics.md](_bmad-output/planning-artifacts/epics.md).
+4. **Spørsmålsbanken (P1, S1, PR #5).** [Faglig kontroll](docs/p1-kontroll/README.md) og [datakontrakt](docs/datakontrakt.md).
+5. **Implementering i fire stories med uavhengig kontroll.** S1 (PR #5), S2 quizmotor (PR #7), S3 deling (PR #9) og S4 quizspiller (PR #11). Hver PR er kontrollert av Codex, med avvik som issues (#3, #4, #6, #8, #10, #12, #13) som er rettet og lukket.
+6. **Beslutninger og tester.** [docs/beslutninger.md](docs/beslutninger.md) (hvem som besluttet hva) og [docs/testresultater.md](docs/testresultater.md) (faktiske resultater per K-ID).
+7. **KI-bruk og sesjonslogger.** [docs/ki-okter/](docs/ki-okter/README.md) (prompts og sammenfatninger av øktene) og [.logs/mads-joachim-rod/](.logs/mads-joachim-rod/) (sesjonslogg per økt og samlet [issues.md](.logs/mads-joachim-rod/issues.md)). Loggene følger skillen [.claude/skills/sesjonslogg/SKILL.md](.claude/skills/sesjonslogg/SKILL.md).
+8. **Sluttkontroll (15.12.2026).** Codex' K10-kontroll av `main` (293/293 tester, ren klon, sikkerhetssøk), produkteiers lokale fulltest og [sluttstatus med kjente begrensninger](docs/leveranse-sluttstatus.md) (PR #15). Issue #14 er åpent som dokumentert kontrollbegrensning. Rå Claude-transkripsjoner er ikke arkivert av hensyn til personvern.
+
 ### Dokumentasjon
 
 - Planlegging (BMAD): `_bmad-output/planning-artifacts/` (brief, PRD, UX, arkitektur og stories i `epics.md`)
