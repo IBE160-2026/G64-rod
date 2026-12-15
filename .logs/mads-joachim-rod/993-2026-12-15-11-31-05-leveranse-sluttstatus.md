@@ -22,3 +22,17 @@ Avsluttende dokumentasjonsbranch fra oppdatert `main`: dokumentere sluttstatus K
 - Mads beslutter om og hvordan rå Claude-transkripsjoner sladdes og arkiveres (`/export`), L-03.
 - Mads godkjenner eller avviser forslaget om å oppdatere statuslinjen i `epics.md`, L-04.
 - Issue #14 (K07) er åpent som dokumentert kontrollbegrensning. Sensorveiledning, eksamensinstruks og innlevering er ikke verifisert.
+
+## 2026-12-15 kl. 11:45 — Mads Joachim Rød
+
+### Oppgave
+Registrere Mads' godkjenning av L-01, L-03 og L-04, og oppdatere statuslinjen i `epics.md`.
+
+### Plan
+- Oppdatere `beslutninger.md`, `leveranse-sluttstatus.md`, `ki-okter/README.md` og `epics.md` (bare statuslinjen). Format og `git diff --check`, commit, push til PR #15.
+
+### Resultat
+- Commit med beslutningene og statuslinjen i `epics.md` pushet til PR #15. `format:check` OK, `git diff --check` uten funn. Ingen produktkode endret. Ikke merget.
+
+### Åpne punkter
+- Issue #14 (K07) åpent som dokumentert kontrollbegrensning (L-01). Sensorveiledning og innlevering uverifisert.
