@@ -497,3 +497,18 @@ Utgangspunkt `d60e45b`, 260/260. Node v24.21.0, ingen filtrering.
 Ingen produktkode, design eller funksjon er endret. Fem skjermbilder av den kjørende appen er lagret i `docs/skjermbilder/` og vist i README (relative filbaner). Fire er tatt av Claude Code med Edge (headless) mot appen på port 3000 (en `npm start` som produkteier allerede kjørte på denne arbeidskopien, med den godkjente banken, 120 spørsmål). Spilleren er produkteiers eget skjermbilde, lagt inn uendret. Detaljer i `docs/skjermbilder/README.md`. Quizen FGHFB9 ble laget i den lokale databasen `var/pubquiz.db`, som er git-ignorert.
 
 `npm run format:check`: OK. Observasjon (ikke endret, design låst): ikonene for Sport og Geografi ligner hverandre (begge sirkel med linjer).
+
+## Sluttkontroll og leveranseklargjøring (15.12.2026)
+
+Dokumentasjonsbranch `docs-leveranse-sluttstatus` fra `main` (`ed59aff4a3425365abc6b56c0bff36aa4b7d88cb`). Ingen produktkode, design eller krav er endret. Samlet status for K01–K10 og alle kjente begrensninger står i [leveranse-sluttstatus.md](leveranse-sluttstatus.md).
+
+| Kontroll | Utført av | Resultat |
+| --- | --- | --- |
+| Ren klon av `ed59aff`, `npm ci`, `npm test`, oppstart på alternativ port, mønstersøk gjennom 504 Git-blober ([PR #11](https://github.com/IBE160-2026/G64-rod/pull/11#issuecomment-7731726039)) | Codex | `npm test` 293/293. `GET /` HTTP 200 på `PORT=39761`. Ingen treff i mønstersøket. Ikke en fullstendig hemmelighetsrevisjon |
+| Lokal fulltest på `ed59aff`: Node v24.21.0, `npm ci`, `npm test`, formatkontroll, serveroppstart (databasen fantes fra før) | Mads (produkteier), opplyst 15.12.2026 | `npm ci` vellykket. `npm test` 293/293. Formatkontroll og oppstart bestått |
+| `npm run format:check` og `npm test` på `ed59aff` før dokumentasjonsendringene | Claude Code | «All matched files use Prettier code style!». `tests 293`, `suites 46`, `pass 293`, `fail 0`, `cancelled 0`, `skipped 0` |
+| Søk i sporede filer etter private e-postadresser, regnearklenker, GitHub-/AWS-tokener, API-nøkler og private nøkler | Claude Code | Ingen treff |
+
+**Manuelle akseptansetester på slutt-SHA:** Produkteier har gjennomført gjentatte manuelle kontroller, men har besluttet å ikke gjenta samtlige akseptansetester på slutt-SHA. De manuelle S4-prøvene (bare tastatur fra forside til fasit, lange spørsmål ved 360 px og desktop) er derfor ikke dokumentert på slutt-SHA. Issue [#14](https://github.com/IBE160-2026/G64-rod/issues/14) holdes åpent som dokumentert kontrollbegrensning. Ingen gamle testbevis er rekonstruert.
+
+Kommandoene etter dokumentasjonsendringene (`npm run format:check`, `git diff --check`) er ført i PR-beskrivelsen.

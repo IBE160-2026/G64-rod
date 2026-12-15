@@ -207,3 +207,12 @@ Arbeidsordre fra Mads (via prosjektleder): implementer det låste designet i eks
 Begrensning (S4-16): CSS-leseren er ikke en full kaskade (ingen spesifisitet; siste regel som nevner velgeren vinner) og kjenner ikke til farger satt andre steder enn i `styles.css`. Pubfotoet er unntatt, siden ingen tekst ligger over det. Ekte rendret kontrast er ikke målt.
 
 Kompatibilitet (Codex' merknad): README oppgir nå minimumsversjonene for `:has()` (Chrome/Edge 105, Safari 15.4, Firefox 121). Ingen fallback er lagt inn, fordi designet er låst og ordren ikke ba om det. README presiserer også at kildelenker er minst 44 px mens øvrige trykkflater er minst 48 px.
+
+## Leveranseklargjøring, 15.12.2026
+
+| ID | Beslutning | Begrunnelse | Besluttet av |
+| --- | --- | --- | --- |
+| L-01 | Issue #14 (K07, manuelle S4-prøver på slutt-SHA) holdes åpent som dokumentert kontrollbegrensning. Produkteier gjentar ikke samtlige akseptansetester på slutt-SHA | Produkteier har gjennomført gjentatte manuelle kontroller underveis. Repoet låses i dag. Manglende bevis rekonstrueres ikke | Mads (arbeidsordre og godkjenning 15.12.2026) |
+| L-02 | Manglende KI-eksporter og historiske testbevis dokumenteres som begrensninger og rekonstrueres ikke | Autentisitet. Se `docs/leveranse-sluttstatus.md` | Mads (arbeidsordre 15.12.2026) |
+| L-03 | Rå Claude-transkripsjoner arkiveres ikke i repoet. Eksisterende autentisk dokumentasjon beholdes, og begrensningen beskrives | Personvern og tredjepartsinformasjon: transkripsjonene inneholder private e-postadresser, lenker til private dokumenter, tredjepartsinformasjon fra Notion og lokale filstier. Se `docs/ki-okter/README.md` | Mads (godkjent 15.12.2026, etter forslag fra Claude Code) |
+| L-04 | Statuslinjen i `epics.md` oppdateres til å gjenspeile gjennomført utvikling og merge (S1–S4, PR #5, #7, #9, #11). Ellers uendret | `epics.md` sto som «draft» og «Ingen story er startet» etter at alle stories var merget. Ingen krav, stories eller akseptansetester er endret | Mads (godkjent 15.12.2026, etter forslag fra Claude Code) |

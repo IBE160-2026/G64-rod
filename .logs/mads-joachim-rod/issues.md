@@ -36,3 +36,6 @@
 - [x] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Mads tar README-skjermbilder (`docs/skjermbilder/1-forside.png` … `5-fasit.png`) etter nettleserkontroll (løst 2026-12-14: lagt inn)
 - [ ] 2026-12-13 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Mads avgjør foreslått oppdatering av godkjent-plan-v2 linje 99 (gammel designramme) og S4-10 (overskrift «Sett opp quiz», knapperekkefølge)
 - [ ] 2026-12-14 [s4-quizspiller](994-2026-12-13-22-01-00-s4-quizspiller.md) — Codex etterkontrollerer #13-rettingen og kontrasttesten (kontrast.test.js)
+- [x] 2026-12-15 [leveranse-sluttstatus](993-2026-12-15-11-31-05-leveranse-sluttstatus.md) — Mads beslutter sladding og arkivering av rå Claude-transkripsjoner (K10, L-03) (løst 2026-12-15: arkiveres ikke)
+- [x] 2026-12-15 [leveranse-sluttstatus](993-2026-12-15-11-31-05-leveranse-sluttstatus.md) — Mads godkjenner oppdatert statuslinje i epics.md (L-04) (løst 2026-12-15)
+- [ ] 2026-12-15 [leveranse-sluttstatus](993-2026-12-15-11-31-05-leveranse-sluttstatus.md) — Issue #14 (K07) åpent som kontrollbegrensning. Sensorveiledning og innlevering uverifisert
