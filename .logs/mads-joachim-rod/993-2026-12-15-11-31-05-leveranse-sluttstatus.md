@@ -1,0 +1,24 @@
+# Leveranse: sluttstatus
+
+## 2026-12-15 kl. 11:31 — Mads Joachim Rød
+
+### Oppgave
+Avsluttende dokumentasjonsbranch fra oppdatert `main`: dokumentere sluttstatus K01–K10, Codex' og produkteiers fulltester på slutt-SHA, issue #14 som kontrollbegrensning og historiske begrensninger; kontrollere om Claude-økter kan eksporteres uten sensitiv informasjon; kontrollere konsistens i README og leveransedokumentasjon. Ingen endring i produktkode, design eller krav.
+
+### Plan
+- Les K10-rapporten (Notion 10 og PR #11-kommentaren), issue #14 og eksisterende docs.
+- Skrive `docs/leveranse-sluttstatus.md`, føre testresultater og beslutninger L-01–L-04, oppdatere `docs/ki-okter/README.md` og lenke fra README.
+- Skanne lokale Claude-transkripsjoner (uten å gjengi innhold) og sporede filer.
+- `format:check`, `git diff --check`, commit, push, PR. Ikke merge.
+
+### Resultat
+- Branch `docs-leveranse-sluttstatus` fra `ed59aff`, commit `838f269`.
+- `npm test` 293/293 og `format:check` OK på `ed59aff` før endringene. `git diff --check` uten funn.
+- Åtte rå transkripsjoner finnes lokalt (ca. 19 MB). De inneholder private e-postadresser, lenker til private dokumenter, tredjepartsinformasjon fra Notion og lokale filstier. Ingen er arkivert. Ingen tokens eller passord funnet.
+- Sporede filer: ingen treff på hemmeligheter eller private adresser.
+- `epics.md` er ikke endret (statuslinjen står som draft), foreslått for Mads.
+
+### Åpne punkter
+- Mads beslutter om og hvordan rå Claude-transkripsjoner sladdes og arkiveres (`/export`), L-03.
+- Mads godkjenner eller avviser forslaget om å oppdatere statuslinjen i `epics.md`, L-04.
+- Issue #14 (K07) er åpent som dokumentert kontrollbegrensning. Sensorveiledning, eksamensinstruks og innlevering er ikke verifisert.
