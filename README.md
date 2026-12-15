@@ -12,7 +12,7 @@ Repoet inneholder gruppens applikasjon, PubQuiz v2, og dokumentasjon av utviklin
 
 En lokal quizapp der en vennegjeng lager en quiz med 20 kontrollerte spørsmål, deler den med en kode og ser fasit med kilder. Appen kjører lokalt og krever verken konto, nøkler, Docker, internett eller eksterne tjenester.
 
-Spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier (Filmregissører, Geografi, Historie, Litteratur, Musikk og Sport) på tre nivåer.
+Spørsmålsbanken har 120 faglig kontrollerte spørsmål i seks kategorier (Filmregissører, Geografi, Historie, Litteratur, Musikk og Sport) på tre nivåer. Den faglige kontrollen har dokumenterte begrensninger, se [docs/leveranse-sluttstatus.md](docs/leveranse-sluttstatus.md).
 
 ### Slik bruker du appen
 
@@ -117,4 +117,5 @@ Designet er mørkt (svart, koksgrått, kremhvitt og ravgult), med lokal SVG og s
 - Planlegging (BMAD): `_bmad-output/planning-artifacts/` (brief, PRD, UX, arkitektur og stories i `epics.md`)
 - Beslutninger: [docs/beslutninger.md](docs/beslutninger.md)
 - Testresultater per K-ID: [docs/testresultater.md](docs/testresultater.md)
+- Sluttstatus for K01–K10, sluttkontroller og kjente begrensninger: [docs/leveranse-sluttstatus.md](docs/leveranse-sluttstatus.md)
 - KI-økter og prompts: [docs/ki-okter/](docs/ki-okter/README.md)

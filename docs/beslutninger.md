@@ -207,3 +207,12 @@ Arbeidsordre fra Mads (via prosjektleder): implementer det låste designet i eks
 Begrensning (S4-16): CSS-leseren er ikke en full kaskade (ingen spesifisitet; siste regel som nevner velgeren vinner) og kjenner ikke til farger satt andre steder enn i `styles.css`. Pubfotoet er unntatt, siden ingen tekst ligger over det. Ekte rendret kontrast er ikke målt.
 
 Kompatibilitet (Codex' merknad): README oppgir nå minimumsversjonene for `:has()` (Chrome/Edge 105, Safari 15.4, Firefox 121). Ingen fallback er lagt inn, fordi designet er låst og ordren ikke ba om det. README presiserer også at kildelenker er minst 44 px mens øvrige trykkflater er minst 48 px.
+
+## Leveranseklargjøring, 15.12.2026
+
+| ID | Beslutning | Begrunnelse | Besluttet av |
+| --- | --- | --- | --- |
+| L-01 | Issue #14 (K07, manuelle S4-prøver på slutt-SHA) holdes åpent som dokumentert kontrollbegrensning. Produkteier gjentar ikke samtlige akseptansetester på slutt-SHA | Produkteier har gjennomført gjentatte manuelle kontroller underveis. Repoet låses i dag. Manglende bevis rekonstrueres ikke | Mads (arbeidsordre 15.12.2026) |
+| L-02 | Manglende KI-eksporter og historiske testbevis dokumenteres som begrensninger og rekonstrueres ikke | Autentisitet. Se `docs/leveranse-sluttstatus.md` | Mads (arbeidsordre 15.12.2026) |
+| L-03 | Claude Code arkiverer ingen rå Claude-transkripsjoner i denne PR-en | Transkripsjonene inneholder private e-postadresser, lenker til private dokumenter, tredjepartsinformasjon fra Notion og lokale filstier. De krever sladding og Mads' gjennomgang (CLAUDE.md, «Kontroll før commit»). Se `docs/ki-okter/README.md` | Claude Code (forslag). Venter på Mads |
+| L-04 | `epics.md` er ikke endret. Oppdatering av statuslinjen foreslås | Godkjent planleggingsdokument. Endring krever Mads' godkjenning | Claude Code (forslag). Venter på Mads |
