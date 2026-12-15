@@ -53,3 +53,17 @@ Dokumentasjonsfinpuss for KI-basert sensorvurdering: kontroll mot sesjonslogg-sk
 ### Åpne punkter
 - Issue #14 (K07) åpent som dokumentert kontrollbegrensning, også som to S4-punkter i issues.md.
 - S1-12 (bekreftelse av sladding) og godkjent-plan linje 99/S4-10 er uten dokumentert beslutning fra Mads.
+
+## 2026-12-15 kl. 11:50 — Mads Joachim Rød
+
+### Oppgave
+Registrere Mads' godkjenning av S1-12 og S4-10, og at den opprinnelige designplanen beholdes som historisk dokumentasjon.
+
+### Plan
+- Føre L-05 og L-06 i  (uten å endre tidligere rader), lukke de to punktene i issues.md, committe og pushe til PR #16.
+
+### Resultat
+- L-05 og L-06 registrert.  er ikke endret. Ingen øvrige endringer. Ikke merget.
+
+### Åpne punkter
+- Issue #14 (K07) åpent som dokumentert kontrollbegrensning, også som to S4-punkter i issues.md.
